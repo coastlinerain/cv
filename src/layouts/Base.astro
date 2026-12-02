@@ -65,5 +65,38 @@ const websiteJsonLd = {
     <main id="content">
       <slot />
     </main>
+
+    <script>
+      import { createKonamiListener } from '../lib/konami';
+
+      // ── console-easter-egg ─────────────────────────────────────────────
+      // TODO(user): replace this placeholder ASCII banner with your own art.
+      const banner = [
+        '+--------------------------------------+',
+        '|            PORTFOLIO                 |',
+        '|        terminal // online            |',
+        '|                                      |',
+        '|  welcome, operator.                  |',
+        '|  try the konami code.                |',
+        '+--------------------------------------+',
+      ].join('\n');
+
+      console.log(`%c${banner}`, 'color: #00ff88; font-family: monospace;');
+      console.log(
+        '%cWelcome to the terminal. Try the Konami code.',
+        'color: #888899; font-family: monospace;',
+      );
+
+      // Open the easter-egg link once, after a short delay.
+      let linkOpened = false;
+      window.setTimeout(() => {
+        if (linkOpened) return;
+        linkOpened = true;
+        window.open('https://youtu.be/dQw4w9WgXcQ', '_blank');
+      }, 3000);
+      // ────────────────────────────────────────────────────────────────────
+
+      createKonamiListener(() => location.assign('/secret'));
+    </script>
   </body>
 </html>
