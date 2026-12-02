@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/islands/Hero';
 import ProjectCarousel from '../components/islands/ProjectCarousel';
+import SkillOrbit from '../components/islands/SkillOrbit';
 import TerminalCLI from '../components/islands/TerminalCLI';
 
 const projects = (await getCollection('projects')).map((entry) => entry.data);
@@ -14,5 +15,6 @@ const projects = (await getCollection('projects')).map((entry) => entry.data);
 >
   <Hero client:load />
   <ProjectCarousel client:visible projects={projects} />
+  <SkillOrbit client:idle />
   <TerminalCLI client:visible projects={projects} />
 </Base>

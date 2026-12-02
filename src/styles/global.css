@@ -70,6 +70,27 @@
   }
 }
 
+/* Manual high-contrast preview.
+ * `ThemeToggle` sets `data-high-contrast` on <html> to preview the forced-colors
+ * look without enabling the OS setting. Explicit ink/paper values are used
+ * because the `Canvas*` system colors above only resolve meaningfully under a
+ * real `forced-colors: active` context. */
+:root[data-high-contrast] {
+  --color-bg: #ffffff;
+  --color-bg-elevated: #ffffff;
+  --color-border: #000000;
+  --color-border-hover: #000000;
+  --color-fg: #000000;
+  --color-fg-muted: #1a1a1a;
+  --color-fg-subtle: #333333;
+  --color-accent: #000000;
+  --color-accent-dim: #0000001a;
+  --color-accent-bg: #ffffff;
+  --color-amber: #000000;
+  --color-amber-dim: #0000001a;
+  --color-amber-bg: #ffffff;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
