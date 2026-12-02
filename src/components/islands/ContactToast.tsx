@@ -3,20 +3,17 @@ import { useCallback, useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 /**
- * Public contract for the contact-submit toast. `status` selects the accent
- * (green success / red error), `message` is the line shown to the user, and
+ * Contract for the contact-submit toast. `status` selects the accent (green
+ * success / red error), `message` is the line shown to the user, and
  * `onDismiss` closes the toast (called by the close button and on auto-dismiss).
+ *
+ * These are the real props of the presentational `ContactToast` below — passing
+ * `{ status, message, onDismiss }` renders the toast.
  */
 export interface Props {
   status: 'success' | 'error';
   message: string;
   onDismiss: () => void;
-}
-
-/** Payload the contact form's submit handler dispatches on `contact:result`. */
-interface ContactResultDetail {
-  status: Props['status'];
-  message: Props['message'];
 }
 
 /** Window event the inline form script fires after a submit attempt. */
@@ -26,34 +23,82 @@ const RESULT_EVENT = 'contact:result';
 const AUTO_DISMISS_MS = 6000;
 
 /**
- * Non-critical toast island (`client:idle`). It has no required props: the
- * static contact form is a plain HTML form, so the island self-manages its
- * visibility by listening for the `contact:result` window event that the
- * form's inline submit handler dispatches. `Props` above is the shape of the
- * toast state — the component folds the event payload plus an internal
- * dismiss callback into it.
+ * Type guard for the `contact:result` payload. The event arrives from a plain
+ * inline `<script>`, so its detail is untrusted; narrow `unknown` to the toast
+ * content shape before reading it.
  */
-export default function ContactToast() {
+function isContactResult(value: unknown): value is Omit<Props, 'onDismiss'> {
+  if (typeof value !== 'object' || value === null) return false;
+  const candidate = value as Record<string, unknown>;
+  return (
+    (candidate.status === 'success' || candidate.status === 'error') &&
+    typeof candidate.message === 'string'
+  );
+}
+
+/**
+ * Presentational toast. Renders a Framer Motion toast for the given status and
+ * message, animating in/out (unless reduced motion is preferred). The caller
+ * owns visibility and dismiss — this component just paints it.
+ */
+export function ContactToast({ status, message, onDismiss }: Props) {
   const reduce = Boolean(useReducedMotion());
-  const [toast, setToast] = useState<Props | null>(null);
+  const isSuccess = status === 'success';
+
+  return (
+    <motion.div
+      role="status"
+      aria-live="polite"
+      initial={reduce ? false : { opacity: 0, y: 16, scale: 0.97 }}
+      animate={reduce ? false : { opacity: 1, y: 0, scale: 1 }}
+      exit={reduce ? undefined : { opacity: 0, y: 8, scale: 0.97 }}
+      transition={{ duration: 0.25, ease: 'easeOut' }}
+      className={cn(
+        'fixed bottom-6 right-6 z-50 flex max-w-sm items-start gap-3 rounded-md border bg-elevated px-4 py-3 font-mono text-sm shadow-lg',
+        isSuccess ? 'border-accent/40' : 'border-error/40',
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className={isSuccess ? 'text-accent' : 'text-error'}
+      >
+        {isSuccess ? '✓' : '✕'}
+      </span>
+      <span className="flex-1 text-foreground">{message}</span>
+      <button
+        type="button"
+        onClick={onDismiss}
+        aria-label="Dismiss notification"
+        className="rounded-sm text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      >
+        ✕
+      </button>
+    </motion.div>
+  );
+}
+
+/**
+ * Self-managing toast island (`client:idle`). The static contact form can't
+ * pass runtime props to an island, so this wrapper listens for the
+ * `contact:result` event the form's inline submit handler dispatches, validates
+ * its payload, and hands it to the presentational `ContactToast` above.
+ */
+export default function ContactToastManager() {
+  const [toast, setToast] = useState<Omit<Props, 'onDismiss'> | null>(null);
 
   const dismiss = useCallback(() => setToast(null), []);
 
   useEffect(() => {
     const onResult = (event: Event) => {
       if (!(event instanceof CustomEvent)) return;
-      const detail = event.detail as ContactResultDetail | null;
-      if (!detail) return;
-      setToast({
-        status: detail.status,
-        message: detail.message,
-        onDismiss: dismiss,
-      });
+      const detail: unknown = event.detail;
+      if (!isContactResult(detail)) return;
+      setToast({ status: detail.status, message: detail.message });
     };
 
     window.addEventListener(RESULT_EVENT, onResult);
     return () => window.removeEventListener(RESULT_EVENT, onResult);
-  }, [dismiss]);
+  }, []);
 
   useEffect(() => {
     if (!toast) return;
@@ -61,39 +106,14 @@ export default function ContactToast() {
     return () => window.clearTimeout(id);
   }, [toast, dismiss]);
 
-  const isSuccess = toast?.status === 'success';
-
   return (
     <AnimatePresence>
       {toast && (
-        <motion.div
-          role="status"
-          aria-live="polite"
-          initial={reduce ? false : { opacity: 0, y: 16, scale: 0.97 }}
-          animate={reduce ? false : { opacity: 1, y: 0, scale: 1 }}
-          exit={reduce ? undefined : { opacity: 0, y: 8, scale: 0.97 }}
-          transition={{ duration: 0.25, ease: 'easeOut' }}
-          className={cn(
-            'fixed bottom-6 right-6 z-50 flex max-w-sm items-start gap-3 rounded-md border bg-elevated px-4 py-3 font-mono text-sm shadow-lg',
-            isSuccess ? 'border-accent/40' : 'border-error/40',
-          )}
-        >
-          <span
-            aria-hidden="true"
-            className={isSuccess ? 'text-accent' : 'text-error'}
-          >
-            {isSuccess ? '✓' : '✕'}
-          </span>
-          <span className="flex-1 text-foreground">{toast.message}</span>
-          <button
-            type="button"
-            onClick={toast.onDismiss}
-            aria-label="Dismiss notification"
-            className="rounded-sm text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            ✕
-          </button>
-        </motion.div>
+        <ContactToast
+          status={toast.status}
+          message={toast.message}
+          onDismiss={dismiss}
+        />
       )}
     </AnimatePresence>
   );
