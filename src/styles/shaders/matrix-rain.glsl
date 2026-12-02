@@ -19,12 +19,12 @@ void main() {
 
   float seed = hash(cx);
   float speed = 0.4 + seed * 0.8;
-  float head = fract(uTime * speed * 0.3 + seed) * (cells + 10.0);
+  float head = fract(seed - uTime * speed * 0.3) * (cells + 10.0);
 
-  float trail = clamp(1.0 + (cy - head) * 0.3, 0.0, 1.0) * step(cy, head);
+  float trail = clamp(1.0 - (cy - head) * 0.3, 0.0, 1.0) * step(head, cy);
   float glyph = step(
     0.85,
-    hash(cx * 7.3 + cy * 13.1 + floor(uTime * 4.0 + seed * 50.0)),
+    hash(cx * 7.3 + cy * 13.1 + floor(uTime * 4.0 + seed * 50.0))
   );
 
   vec3 color = uGridColor * glyph * trail;
