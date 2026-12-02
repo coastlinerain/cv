@@ -14,8 +14,8 @@ describe('Hero', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: /coastlinerain/i }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: /enter terminal/i }),
-    ).toBeInTheDocument();
+    const cta = screen.getByRole('link', { name: /enter terminal/i });
+    expect(cta).toBeInTheDocument();
+    expect(cta).toHaveAttribute('href', '/tty');
   });
 });
