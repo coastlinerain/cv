@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/islands/Hero';
+import TerminalCLI from '../components/islands/TerminalCLI';
 ---
 
 <Base
@@ -8,4 +9,5 @@ import Hero from '../components/islands/Hero';
   description="Portfolio of Your Name, a software engineer building things for the web."
 >
   <Hero client:load />
+  <TerminalCLI client:visible projects={[]} />
 </Base>
