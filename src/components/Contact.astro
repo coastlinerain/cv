@@ -1,0 +1,145 @@
+---
+import ContactToast from './islands/ContactToast';
+---
+
+<section class="border-t border-border bg-background" aria-label="Contact">
+  <div class="mx-auto max-w-4xl px-6 py-20">
+    <div class="mb-12 text-center">
+      <p class="mb-2 font-mono text-sm text-accent" aria-hidden="true">
+        $ mail --to you
+      </p>
+      <h2
+        class="font-sans text-3xl font-bold tracking-tight text-foreground md:text-4xl"
+      >
+        Contact
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-muted">
+        Have a project in mind, or just want to say hi? Drop me a line.
+      </p>
+    </div>
+
+    <form
+      name="contact"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      action="/"
+      class="mx-auto max-w-xl space-y-6"
+    >
+      <input type="hidden" name="form-name" value="contact" />
+
+      <p class="hidden" aria-hidden="true">
+        <label>
+          Don't fill this out if you're human:
+          <input name="bot-field" tabindex="-1" autocomplete="off" />
+        </label>
+      </p>
+
+      <div>
+        <label
+          for="contact-name"
+          class="mb-2 block font-mono text-sm text-muted"
+        >
+          name
+        </label>
+        <input
+          id="contact-name"
+          name="name"
+          type="text"
+          required
+          autocomplete="name"
+          placeholder="Ada Lovelace"
+          class="w-full rounded-md border border-border bg-elevated px-4 py-2 text-foreground placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
+        />
+      </div>
+
+      <div>
+        <label
+          for="contact-email"
+          class="mb-2 block font-mono text-sm text-muted"
+        >
+          email
+        </label>
+        <input
+          id="contact-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="ada@example.com"
+          class="w-full rounded-md border border-border bg-elevated px-4 py-2 text-foreground placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
+        />
+      </div>
+
+      <div>
+        <label
+          for="contact-message"
+          class="mb-2 block font-mono text-sm text-muted"
+        >
+          message
+        </label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows="5"
+          required
+          placeholder="Let's build something..."
+          class="w-full rounded-md border border-border bg-elevated px-4 py-2 text-foreground placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="inline-flex items-center gap-2 rounded-md border border-accent/40 bg-accent/10 px-6 py-3 font-mono text-sm text-accent transition-colors hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      >
+        Send message
+      </button>
+    </form>
+  </div>
+
+  <ContactToast client:idle />
+
+  <script is:inline>
+    // Netlify Forms: submit via fetch (so we can show a toast instead of a
+    // page redirect), then notify the <ContactToast> island. The form still
+    // carries the static `data-netlify`/`name`/`netlify-honeypot` attributes
+    // Netlify needs to register it, and `action="/"` is the no-JS fallback.
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.querySelector('form[name="contact"]');
+      if (!form) return;
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const body = new URLSearchParams(new FormData(form)).toString();
+        try {
+          const res = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body,
+          });
+          if (!res.ok) throw new Error('Request failed');
+
+          window.dispatchEvent(
+            new CustomEvent('contact:result', {
+              detail: {
+                status: 'success',
+                message: 'Message sent — thanks for reaching out!',
+              },
+            }),
+          );
+          form.reset();
+        } catch {
+          window.dispatchEvent(
+            new CustomEvent('contact:result', {
+              detail: {
+                status: 'error',
+                message: 'Something went wrong — please try again.',
+              },
+            }),
+          );
+        }
+      });
+    });
+  </script>
+</section>

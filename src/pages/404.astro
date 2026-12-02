@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+
+const ascii404 = [
+  '   _  _     ___   _  _  ',
+  '  | || |   / _ \\ | || | ',
+  '  | || |_ | (_) | | || |_',
+  '  |_||_(_) \\___/ |_||_(_)',
+].join('\n');
+---
+
+<Base
+  title="404 — Command Not Found"
+  description="Page not found. That command doesn't exist on this machine."
+>
+  <section class="min-h-screen bg-background text-foreground">
+    <div class="mx-auto max-w-2xl px-6 py-16 font-mono">
+      <pre
+        class="overflow-x-auto text-sm leading-relaxed text-accent"
+        aria-hidden="true">
+{ascii404}</pre>
+
+      <p class="mt-6 text-sm text-muted">
+        zsh: command not found: <span id="missing-path" class="text-amber"
+          >/404</span
+        >
+      </p>
+
+      <div class="mt-10 flex items-center gap-6 text-sm">
+        <a
+          href="/"
+          class="rounded-sm border border-border px-4 py-2 text-accent transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          ~$ cd ..
+        </a>
+        <span class="text-subtle">// back to the surface</span>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    // A static 404 can't know the requested path at build time, so patch the
+    // missing path in from the browser URL once the page is parsed.
+    const missing = document.getElementById('missing-path');
+    if (missing) {
+      missing.textContent = window.location.pathname || '/';
+    }
+  </script>
+</Base>

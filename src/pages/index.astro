@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
 import Hero from '../components/islands/Hero';
 import ProjectCarousel from '../components/islands/ProjectCarousel';
 import Tools from '../components/ui/Tools.astro';
@@ -34,5 +35,6 @@ const projects = (await getCollection('projects')).map((entry) => entry.data);
     </div>
   </section>
   <Tools />
+  <Contact />
   <ProjectCarousel client:visible projects={projects} />
 </Base>
