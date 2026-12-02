@@ -186,14 +186,6 @@ export default function Hero() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [demoId]);
 
-  const handleEnterTerminal = () => {
-    const cli = document.getElementById('cli');
-    if (cli) {
-      cli.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      cli.focus();
-    }
-  };
-
   // Dev-only indicator data, gated so `SHADER_DEMOS` stays unreferenced in prod.
   let demoIndex = 0;
   let demoCount = 1;
@@ -249,14 +241,13 @@ export default function Hero() {
           I do things, mostly for fun or education
         </motion.p>
 
-        <motion.button
-          type="button"
+        <motion.a
+          href="/tty"
           variants={itemVariants}
-          onClick={handleEnterTerminal}
           className="mt-10 inline-flex items-center gap-2 rounded-md border border-accent/40 bg-accent/10 px-6 py-3 font-mono text-sm text-accent transition-colors hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           Enter Terminal
-        </motion.button>
+        </motion.a>
       </motion.div>
 
       {import.meta.env.DEV && (
