@@ -2,6 +2,38 @@
 import '@fontsource-variable/jetbrains-mono';
 import '@fontsource-variable/space-grotesk';
 import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+
+const site = Astro.site;
+const canonicalURL = site ? new URL(Astro.url.pathname, site) : undefined;
+
+// Portfolio owner placeholders (user fills later).
+const owner = {
+  name: 'Your Name',
+  jobTitle: 'Software Engineer',
+  url: site?.toString() ?? 'https://your-domain.netlify.app',
+};
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: owner.name,
+  jobTitle: owner.jobTitle,
+  url: owner.url,
+};
+
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: owner.name,
+  url: owner.url,
+};
 ---
 
 <!doctype html>
@@ -9,8 +41,29 @@ import '../styles/global.css';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {
+      canonicalURL && (
+        <link rel="canonical" href={canonicalURL.toString()} />
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={owner.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonicalURL && <meta property="og:url" content={canonicalURL.toString()} />}
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/og-image.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
   </head>
   <body>
-    <slot />
+    <main id="content">
+      <slot />
+    </main>
   </body>
 </html>
