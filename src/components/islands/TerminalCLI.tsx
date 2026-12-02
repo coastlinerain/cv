@@ -41,7 +41,7 @@ const containerVariants: Variants = {
  * Below-the-fold terminal island. Renders a prompt, a single text input, a
  * scrollable output buffer, and command history, backed by the virtual
  * filesystem and command registry in `lib/cli`. Persists `cwd` and `history`
- * to `sessionStorage`. Opened/focused via the Hero CTA (focuses `#cli`) or
+ * to `sessionStorage`. Opened via the Hero CTA (links to `/tty`) or
  * `Cmd/Ctrl + K`. On touch devices, a successful `ls` renders tappable
  * entries that pre-fill the next command.
  */

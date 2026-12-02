@@ -71,10 +71,10 @@
 }
 
 /* Manual high-contrast preview.
- * `ThemeToggle` sets `data-high-contrast` on <html> to preview the forced-colors
- * look without enabling the OS setting. Explicit ink/paper values are used
- * because the `Canvas*` system colors above only resolve meaningfully under a
- * real `forced-colors: active` context. */
+ * Setting `data-high-contrast` on <html> previews the forced-colors look
+ * without enabling the OS setting. Explicit ink/paper values are used because
+ * the `Canvas*` system colors above only resolve meaningfully under a real
+ * `forced-colors: active` context. */
 :root[data-high-contrast] {
   --color-bg: #ffffff;
   --color-bg-elevated: #ffffff;
