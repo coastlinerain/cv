@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Badge from '../../components/ui/Badge.astro';
 import Button from '../../components/ui/Button.astro';
 import Separator from '../../components/ui/Separator.astro';
+import { SITE_OWNER } from '../../lib/site';
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
   '../../assets/projects/*.{png,jpg,jpeg,webp}',
@@ -45,7 +46,7 @@ const hero = resolved?.default
   : undefined;
 ---
 
-<Base title={`${title} — Your Name`} description={description}>
+<Base title={`${title} — ${SITE_OWNER.name}`} description={description}>
   <article class="min-h-screen bg-background text-foreground">
     <div class="mx-auto max-w-3xl px-6 py-16">
       <Button href="/projects" variant="ghost">← Back to projects</Button>

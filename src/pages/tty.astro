@@ -11,6 +11,7 @@ const projects = (await getCollection('projects')).map((entry) => entry.data);
   description="An interactive terminal easter egg. Type `help` to list commands."
 >
   <section class="min-h-screen bg-background text-foreground">
+    <h1 class="sr-only">Terminal</h1>
     <p class="mx-auto max-w-4xl px-6 pt-16 font-mono text-sm text-muted">
       <span class="text-accent" aria-hidden="true">~$</span> you've found the
       easter-egg terminal — type <span class="text-accent">help</span> to

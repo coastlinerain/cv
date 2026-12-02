@@ -5,13 +5,14 @@ import Contact from '../components/Contact.astro';
 import Hero from '../components/islands/Hero';
 import ProjectCarousel from '../components/islands/ProjectCarousel';
 import Tools from '../components/ui/Tools.astro';
+import { SITE_OWNER } from '../lib/site';
 
 const projects = (await getCollection('projects')).map((entry) => entry.data);
 ---
 
 <Base
-  title="Your Name — Software Engineer"
-  description="Portfolio of Your Name, a software engineer building things for the web."
+  title={`${SITE_OWNER.name} — ${SITE_OWNER.jobTitle}`}
+  description={`Portfolio of ${SITE_OWNER.name}, a ${SITE_OWNER.jobTitle.toLowerCase()} building things for the web.`}
 >
   <Hero client:load />
   <section class="border-t border-border bg-background" aria-label="About">

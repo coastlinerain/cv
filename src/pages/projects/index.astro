@@ -2,12 +2,13 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/ui/Card.astro';
+import { SITE_OWNER } from '../../lib/site';
 
 const projects = await getCollection('projects');
 ---
 
 <Base
-  title="Projects — Your Name"
+  title={`Projects — ${SITE_OWNER.name}`}
   description="A curated selection of projects and experiments, with the stack behind each one."
 >
   <section class="min-h-screen bg-background text-foreground">

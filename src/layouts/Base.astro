@@ -2,6 +2,7 @@
 import '@fontsource-variable/jetbrains-mono';
 import '@fontsource-variable/space-grotesk';
 import '../styles/global.css';
+import { SITE_OWNER } from '../lib/site';
 
 interface Props {
   title: string;
@@ -29,10 +30,11 @@ const plausibleHost =
   import.meta.env.PLAUSIBLE_API_HOST || 'https://plausible.io';
 const plausibleSrc = `${plausibleHost}/js/script.js`;
 
-// Portfolio owner placeholders (user fills later).
+// Portfolio owner identity, derived from the single source of truth in
+// `src/lib/site.ts`. `url` is resolved from the site config.
 const owner = {
-  name: 'CoastlineRain',
-  jobTitle: 'Tech Enthusiast',
+  name: SITE_OWNER.name,
+  jobTitle: SITE_OWNER.jobTitle,
   url: site?.toString() ?? 'https://your-domain.netlify.app',
 };
 
@@ -124,15 +126,6 @@ const websiteJsonLd = {
         '%cWelcome to the terminal. Try the Konami code.',
         'color: #888899; font-family: monospace;',
       );
-
-      // Open the easter-egg link once, after a short delay.
-      let linkOpened = false;
-      window.setTimeout(() => {
-        if (linkOpened) return;
-        linkOpened = true;
-        window.open('https://youtu.be/dQw4w9WgXcQ', '_blank');
-      }, 3000);
-      // ────────────────────────────────────────────────────────────────────
 
       createKonamiListener(() => location.assign('/secret'));
     </script>

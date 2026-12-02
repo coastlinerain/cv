@@ -4,6 +4,7 @@ import {
   type FSNode,
   type Project,
 } from './filesystem';
+import { SITE_OWNER } from '../site';
 
 /**
  * The mutable state a command may read while executing. `fs` is the virtual
@@ -47,13 +48,13 @@ export const COMMANDS: { name: string; description: string }[] = [
 ];
 
 /**
- * The identity printed by `whoami`. Placeholder values are replaced with real
- * personal details at content-authoring time.
+ * The identity printed by `whoami`. Derived from `SITE_OWNER` so it stays in
+ * sync with the hero, JSON-LD, and page metadata.
  */
 const IDENTITY: string[] = [
-  'name: CoastlineRain',
-  'role: Enthusiast',
-  'contact: enedev@proton.me',
+  `name: ${SITE_OWNER.name}`,
+  `role: ${SITE_OWNER.jobTitle}`,
+  `contact: ${SITE_OWNER.email}`,
 ];
 
 /**
