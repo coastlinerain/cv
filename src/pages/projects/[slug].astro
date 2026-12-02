@@ -23,11 +23,23 @@ const { Content } = await render(entry);
 
 const { title, description, stack, link, image } = entry.data;
 
-// Resolve the relative image filename to an imported ImageMetadata, then
-// optimize with explicit dimensions (800×420 preserves the 1200×630 source
-// aspect ratio) so the rendered `<img>` carries width/height for CLS.
-const imageModule = images[`../../assets/projects/${image}`];
+// Map each glob-imported asset to its basename so the schema's `image` field
+// (a filename relative to `src/assets/projects/`) resolves by basename, not by
+// directory-prefix string concatenation.
+const imagesByBasename = Object.fromEntries(
+  Object.keys(images).map((key) => [
+    key.slice(key.lastIndexOf('/') + 1),
+    images[key],
+  ]),
+);
+
+const imageModule = imagesByBasename[image];
+if (!imageModule) {
+  console.warn(`[projects] no asset found for image "${image}"`);
+}
 const resolved = imageModule ? await imageModule() : undefined;
+// Optimize with explicit dimensions (800×420 preserves the 1200×630 source
+// aspect ratio) so the rendered `<img>` carries width/height for CLS.
 const hero = resolved?.default
   ? await getImage({ src: resolved.default, width: 800, height: 420 })
   : undefined;
