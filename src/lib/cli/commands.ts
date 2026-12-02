@@ -51,9 +51,9 @@ export const COMMANDS: { name: string; description: string }[] = [
  * personal details at content-authoring time.
  */
 const IDENTITY: string[] = [
-  'name: Your Name',
-  'role: Software Engineer',
-  'contact: hello@example.com',
+  'name: CoastlineRain',
+  'role: Enthusiast',
+  'contact: enedev@proton.me',
 ];
 
 /**

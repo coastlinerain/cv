@@ -12,7 +12,7 @@ describe('Hero', () => {
     render(<Hero />);
 
     expect(
-      screen.getByRole('heading', { level: 1, name: /your name/i }),
+      screen.getByRole('heading', { level: 1, name: /coastlinerain/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: /enter terminal/i }),

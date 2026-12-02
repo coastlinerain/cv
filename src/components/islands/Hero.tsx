@@ -154,22 +154,21 @@ export default function Hero() {
           variants={itemVariants}
           className="font-sans text-5xl font-bold leading-tight tracking-tight md:text-7xl"
         >
-          Your Name
+          CoastlineRain
         </motion.h1>
 
         <motion.p
           variants={itemVariants}
           className="mt-4 font-mono text-lg text-muted md:text-xl"
         >
-          Software Engineer
+          Tech Enthusiast
         </motion.p>
 
         <motion.p
           variants={itemVariants}
           className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg"
         >
-          I build fast, accessible things for the web — where terminal green
-          meets the future.
+          I do things, mostly for fun or education
         </motion.p>
 
         <motion.button
