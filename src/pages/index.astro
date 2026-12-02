@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/islands/Hero';
+import ProjectCarousel from '../components/islands/ProjectCarousel';
 import TerminalCLI from '../components/islands/TerminalCLI';
 
 const projects = (await getCollection('projects')).map((entry) => entry.data);
@@ -12,5 +13,6 @@ const projects = (await getCollection('projects')).map((entry) => entry.data);
   description="Portfolio of Your Name, a software engineer building things for the web."
 >
   <Hero client:load />
+  <ProjectCarousel client:visible projects={projects} />
   <TerminalCLI client:visible projects={projects} />
 </Base>
