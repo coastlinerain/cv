@@ -6,12 +6,16 @@ export default {
     extend: {
       colors: {
         background: 'var(--color-bg)',
+        elevated: 'var(--color-bg-elevated)',
         foreground: 'var(--color-fg)',
         muted: 'var(--color-fg-muted)',
         subtle: 'var(--color-fg-subtle)',
         accent: 'var(--color-accent)',
+        'accent-dim': 'var(--color-accent-dim)',
+        'accent-bg': 'var(--color-accent-bg)',
         amber: 'var(--color-amber)',
         border: 'var(--color-border)',
+        'border-hover': 'var(--color-border-hover)',
         error: 'var(--color-error)',
       },
       fontFamily: {

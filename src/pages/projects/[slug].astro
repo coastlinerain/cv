@@ -1,0 +1,83 @@
+---
+import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Button from '../../components/ui/Button.astro';
+import Separator from '../../components/ui/Separator.astro';
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/projects/*.{png,jpg,jpeg,webp}',
+);
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects');
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const { title, description, stack, link, image } = entry.data;
+
+// Resolve the relative image filename to an imported ImageMetadata, then
+// optimize with explicit dimensions (800×420 preserves the 1200×630 source
+// aspect ratio) so the rendered `<img>` carries width/height for CLS.
+const imageModule = images[`../../assets/projects/${image}`];
+const resolved = imageModule ? await imageModule() : undefined;
+const hero = resolved?.default
+  ? await getImage({ src: resolved.default, width: 800, height: 420 })
+  : undefined;
+---
+
+<Base title={`${title} — Your Name`} description={description}>
+  <article class="min-h-screen bg-background text-foreground">
+    <div class="mx-auto max-w-3xl px-6 py-16">
+      <Button href="/projects" variant="ghost">← Back to projects</Button>
+
+      <header class="mt-8">
+        <h1
+          class="font-mono text-3xl font-semibold text-foreground md:text-4xl"
+        >
+          {title}
+        </h1>
+        <p class="mt-4 text-lg text-muted">{description}</p>
+        <ul class="mt-6 flex flex-wrap gap-2">
+          {
+            stack.map((item) => (
+              <li>
+                <Badge label={item} />
+              </li>
+            ))
+          }
+        </ul>
+      </header>
+
+      {
+        hero && (
+          <img
+            src={hero.src}
+            {...hero.attributes}
+            alt={`${title} preview`}
+            class="mt-10 h-auto w-full rounded-md border border-border"
+          />
+        )
+      }
+
+      <div class="mt-10 space-y-4 leading-relaxed text-muted">
+        <Content />
+      </div>
+
+      <div class="mt-12">
+        <Separator />
+      </div>
+
+      <footer class="mt-10 flex items-center gap-4">
+        <Button href={link} variant="primary">View project ↗</Button>
+      </footer>
+    </div>
+  </article>
+</Base>

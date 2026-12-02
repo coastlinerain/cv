@@ -1,0 +1,23 @@
+---
+import { cn } from '@/lib/utils';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+}
+
+const { href, variant = 'primary' } = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 font-mono text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+const variants = {
+  primary: 'bg-accent text-background hover:bg-accent/90',
+  secondary:
+    'border border-border bg-transparent text-foreground hover:border-border-hover hover:bg-elevated',
+  ghost: 'text-muted hover:text-foreground',
+};
+---
+
+<a href={href} class={cn(base, variants[variant])}>
+  <slot />
+</a>
