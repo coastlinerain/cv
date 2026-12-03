@@ -1,0 +1,65 @@
+---
+import { viewStore, type ViewType } from '@/lib/viewStore';
+import Resume from '@/components/ui/Resume.astro';
+import ProjectsView from './ProjectsView';
+import TerminalCLI from './TerminalCLI';
+import type { Project } from '@/lib/cli/filesystem';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+
+// Get initial active view from store
+const activeView: ViewType = viewStore.get();
+---
+
+<div id="view-switcher" data-active-view={activeView}>
+  <div data-view="resume" hidden={activeView !== 'resume'}>
+    <Resume />
+  </div>
+
+  <div data-view="projects" hidden={activeView !== 'projects'}>
+    <ProjectsView client:visible />
+  </div>
+
+  <div data-view="terminal" hidden={activeView !== 'terminal'}>
+    <TerminalCLI client:visible projects={projects} />
+  </div>
+
+  <script is:inline>
+    import { viewStore, type ViewType } from '@/lib/viewStore';
+
+    const root = document.getElementById('view-switcher');
+    if (!root) return;
+
+    const rootEl: HTMLElement = root;
+
+    function showView(view: ViewType) {
+      rootEl.dataset.activeView = view;
+      
+      // Hide all views
+      rootEl.querySelectorAll('[data-view]').forEach((el) => {
+        (el as HTMLElement).hidden = true;
+      });
+
+      // Show active view
+      const activeEl = rootEl.querySelector(`[data-view="${view}"]`);
+      if (activeEl) {
+        (activeEl as HTMLElement).hidden = false;
+      }
+    }
+
+    // Initial render
+    showView(viewStore.get());
+
+    // Subscribe to store changes
+    const unsubscribe = viewStore.subscribe((view: ViewType) => {
+      showView(view);
+    });
+
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', () => unsubscribe(), { once: true });
+  </script>
+</div>

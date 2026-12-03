@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ViewProvider from '../components/islands/ViewProvider';
+import ViewSwitcher from '../components/islands/ViewSwitcher.astro';
 import { SITE_OWNER } from '../lib/site';
 
 const projects = (await getCollection('projects')).map((entry) => entry.data);
@@ -11,5 +12,6 @@ const projects = (await getCollection('projects')).map((entry) => entry.data);
   title={`${SITE_OWNER.name} — ${SITE_OWNER.jobTitle}`}
   description={`Portfolio of ${SITE_OWNER.name}, a ${SITE_OWNER.jobTitle.toLowerCase()} building things for the web.`}
 >
-  <ViewProvider client:idle projects={projects} />
+  <ViewProvider client:idle />
+  <ViewSwitcher projects={projects} />
 </Base>
