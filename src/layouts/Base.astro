@@ -2,6 +2,7 @@
 import '@fontsource-variable/jetbrains-mono';
 import '@fontsource-variable/space-grotesk';
 import '../styles/global.css';
+import ShaderBackground from '../components/islands/ShaderBackground';
 import { SITE_OWNER } from '../lib/site';
 
 interface Props {
@@ -92,11 +93,23 @@ const websiteJsonLd = {
     />
   </head>
   <body>
-    <main id="content">
+    <!-- Fixed shader canvas (-z-10) paints behind everything; the scrim dims it
+         just enough for readable copy without hiding it. -->
+    <ShaderBackground client:load />
+    <div
+      aria-hidden="true"
+      class="shader-scrim pointer-events-none fixed inset-0 -z-[5]"
+    >
+    </div>
+
+    <!-- Content sits above the scrim and scrolls over the fixed background.
+         `body`/`html` stay transparent/opaque respectively: the scrim is the
+         only dimming layer, so no opaque wrapper hides the canvas. -->
+    <main id="content" class="relative z-0">
       <slot />
     </main>
 
-    <footer class="border-t border-border bg-background">
+    <footer class="relative z-0 border-t border-border">
       <div class="mx-auto flex max-w-4xl items-center justify-center px-6 py-6">
         <a
           href="/tty"
@@ -106,6 +119,32 @@ const websiteJsonLd = {
         </a>
       </div>
     </footer>
+
+    <style>
+      /* Scrim between the shader canvas (-z-10) and content (z-0). Uses the
+         base background token, so the palette owns the tint: ~58–70% opacity
+         plus a soft centre-out vignette keeps copy readable without erasing
+         the grid. Forced-colors mode drops the gradient for a solid Canvas. */
+      .shader-scrim {
+        background:
+          linear-gradient(
+            to bottom,
+            color-mix(in srgb, var(--color-bg) 58%, transparent),
+            color-mix(in srgb, var(--color-bg) 70%, transparent)
+          ),
+          radial-gradient(
+            ellipse at 50% 40%,
+            transparent 40%,
+            color-mix(in srgb, var(--color-bg) 55%, transparent) 100%
+          );
+      }
+
+      @media (forced-colors: active) {
+        .shader-scrim {
+          background: Canvas;
+        }
+      }
+    </style>
 
     <script>
       import { createKonamiListener } from '../lib/konami';

@@ -173,7 +173,7 @@ export default function TerminalCLI({ projects }: Props) {
       onFocus={focusInput}
       onClick={focusInput}
       aria-label="Terminal"
-      className="relative border-t border-border bg-background"
+      className="relative border-t border-border"
     >
       <motion.div
         variants={containerVariants}
