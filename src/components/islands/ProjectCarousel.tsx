@@ -127,7 +127,7 @@ export default function ProjectCarousel({ projects }: Props) {
               dragElastic={0.2}
               onDragEnd={handleDragEnd}
               whileHover={reduce ? undefined : { scale: 1.02, rotate: 0.5 }}
-              className="cursor-grab overflow-hidden rounded-lg border border-border bg-elevated shadow-lg active:cursor-grabbing"
+              className="glass cursor-grab overflow-hidden rounded-lg shadow-lg active:cursor-grabbing"
             >
               <div className="flex flex-col gap-6 p-8 sm:flex-row sm:items-start">
                 <div className="flex-1">

@@ -51,8 +51,8 @@ export default function NavDrawer() {
     const getFocusable = () =>
       Array.from(
         drawer.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        )
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
       );
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -124,7 +124,7 @@ export default function NavDrawer() {
             initial={reduce ? false : { opacity: 0 }}
             animate={reduce ? false : { opacity: 1 }}
             exit={reduce ? undefined : { opacity: 0 }}
-            className="fixed inset-0 z-40 bg-background/80"
+            className="fixed inset-0 z-40 bg-background"
           />
         )}
       </AnimatePresence>
@@ -143,7 +143,7 @@ export default function NavDrawer() {
             ? { duration: 0 }
             : { type: 'tween', duration: 0.25, ease: 'easeOut' }
         }
-        className="fixed top-0 right-0 z-50 flex h-full w-72 flex-col border-l border-border bg-elevated p-6 shadow-xl"
+        className="glass fixed top-0 right-0 z-50 flex h-full w-72 flex-col border-l p-6 shadow-xl"
       >
         <p className="mb-8 font-mono text-sm text-accent" aria-hidden="true">
           $ nav

@@ -22,7 +22,7 @@ export default function ProjectsView({}: Props) {
         {MOCK_PROJECTS.map((project: MockProject) => (
           <article
             key={project.title}
-            className="flex-1 flex flex-col gap-4 rounded-md border border-border bg-elevated p-6 transition-colors hover:border-border-hover"
+            className="glass flex-1 flex flex-col gap-4 rounded-md p-6 transition-colors hover:border-border-hover"
           >
             <header>
               <h3 className="font-mono text-lg font-semibold text-foreground">
