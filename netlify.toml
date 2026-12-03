@@ -27,3 +27,8 @@
   from = "/secret"
   to = "/secret/"
   status = 200
+
+[[redirects]]
+  from = "/Sup3r_s3Cr3T_p4G3"
+  to = "/Sup3r_s3Cr3T_p4G3/"
+  status = 200

@@ -17,7 +17,7 @@ const projects = (await getCollection('projects')).map((entry) => entry.data);
   <NavDrawer client:load />
   <Hero client:load />
   <Resume />
-  <section id="projects">
+  <section id="projects" aria-label="Projects">
     <ProjectCarousel client:visible projects={projects} />
   </section>
 </Base>
