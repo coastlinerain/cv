@@ -21,6 +21,7 @@ const SCANLINE_INTENSITY = 0.4;
 const DEFAULT_DEMO: ShaderDemo = {
   id: DEFAULT_DEMO_ID,
   label: 'Grid (static)',
+  color: '#0a84ff',
   source: gridStaticSource,
 };
 
