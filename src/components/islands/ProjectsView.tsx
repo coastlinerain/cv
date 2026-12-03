@@ -36,11 +36,16 @@ export default function ProjectsView({}: Props) {
                 </a>
               </h3>
             </header>
-            <p className="text-sm leading-relaxed text-muted">{project.description}</p>
-            <ul className="mt-auto flex flex-wrap gap-2" aria-label="Technology stack">
+            <p className="text-sm leading-relaxed text-muted">
+              {project.description}
+            </p>
+            <ul
+              className="mt-auto flex flex-wrap gap-2"
+              aria-label="Technology stack"
+            >
               {project.stack.map((tech) => (
                 <li key={tech}>
-                  <span className="inline-flex items-center rounded-sm bg-accent-dim px-2 py-1 font-mono text-xs text-accent">
+                  <span className="inline-flex items-center rounded-sm bg-accent-dim px-2 py-1 font-mono text-xs text-accent-hover">
                     {tech}
                   </span>
                 </li>

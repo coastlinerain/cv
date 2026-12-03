@@ -122,7 +122,7 @@ export default function NavBar({ activeView, onViewChange }: Props) {
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
               'transition-colors duration-150',
               isActive
-                ? 'text-accent bg-accent-dim'
+                ? 'text-accent-hover bg-accent-dim'
                 : 'text-muted hover:text-fg hover:bg-elevated',
               reduce && 'transition-none',
             )}

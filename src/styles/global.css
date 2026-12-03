@@ -22,7 +22,9 @@
   --color-error: #ff453a;
   --color-success: #30d158;
 
-  /* Amber aliases kept for existing components (404, secret, CLI) */
+  /* Amber aliases kept for existing components (404, secret, CLI).
+     --color-amber-dim is the 20% alpha of --color-warning (#ff9f0a);
+     keep the two in sync if the warning color is retuned. */
   --color-amber: var(--color-warning);
   --color-amber-dim: #ff9f0a33;
   --color-amber-bg: #1a1300;

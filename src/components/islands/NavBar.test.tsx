@@ -26,8 +26,12 @@ describe('NavBar', () => {
     render(<NavBar {...defaultProps} />);
 
     expect(screen.getByRole('button', { name: /résumé/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /projects/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /terminal/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /projects/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /terminal/i }),
+    ).toBeInTheDocument();
   });
 
   it('applies active state styling and aria-current="page" to active button', () => {
@@ -38,7 +42,7 @@ describe('NavBar', () => {
     const terminalBtn = screen.getByRole('button', { name: /terminal/i });
 
     expect(resumeBtn).toHaveAttribute('aria-current', 'page');
-    expect(resumeBtn).toHaveClass('text-accent'); // accent color for active
+    expect(resumeBtn).toHaveClass('text-accent-hover'); // AA on accent-dim chip
     expect(projectsBtn).not.toHaveAttribute('aria-current');
     expect(terminalBtn).not.toHaveAttribute('aria-current');
   });

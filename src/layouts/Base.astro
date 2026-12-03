@@ -59,7 +59,7 @@ const websiteJsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="theme-color" content="#0a0c14" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonicalURL && <link rel="canonical" href={canonicalURL.toString()} />}
@@ -123,8 +123,8 @@ const websiteJsonLd = {
       ].join('\n');
 
       console.log(`%c${banner}`, 'color: #00ff88; font-family: monospace;');
-    
-    createKonamiListener(() => location.assign('/Sup3r_s3Cr3T_p4G3'));
+
+      createKonamiListener(() => location.assign('/Sup3r_s3Cr3T_p4G3'));
     </script>
   </body>
 </html>

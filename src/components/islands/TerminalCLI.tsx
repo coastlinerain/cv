@@ -184,15 +184,15 @@ export default function TerminalCLI({ projects }: Props) {
         <div className="overflow-hidden rounded-lg border border-border bg-background">
           <div className="flex items-center gap-2 border-b border-border px-4 py-2">
             <span
-              className="h-3 w-3 rounded-full bg-error/70"
+              className="h-3 w-3 rounded-full bg-error opacity-70"
               aria-hidden="true"
             />
             <span
-              className="h-3 w-3 rounded-full bg-amber/70"
+              className="h-3 w-3 rounded-full bg-warning opacity-70"
               aria-hidden="true"
             />
             <span
-              className="h-3 w-3 rounded-full bg-accent/70"
+              className="h-3 w-3 rounded-full bg-success opacity-70"
               aria-hidden="true"
             />
             <span className="ml-2 font-mono text-xs text-muted">
