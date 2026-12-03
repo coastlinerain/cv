@@ -3,7 +3,10 @@
  * Zero dependencies, works in both React and Astro islands.
  */
 
-export type ViewType = 'resume' | 'projects' | 'terminal';
+import type { View } from './viewState';
+
+export type { View };
+export type ViewType = View;
 
 let activeView: ViewType = 'resume';
 const listeners = new Set<(view: ViewType) => void>();

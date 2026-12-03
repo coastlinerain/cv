@@ -11,20 +11,42 @@ interface Props {
 
 const { projects } = Astro.props;
 
-// Get initial active view from store
+// Initial view from the shared store. The inline script below re-reads
+// `?view=` on load, because a static build cannot know the query string.
 const activeView: ViewType = viewStore.get();
 ---
 
 <div id="view-switcher" data-active-view={activeView}>
-  <div data-view="resume" hidden={activeView !== 'resume'}>
+  <div
+    role="tabpanel"
+    id="panel-resume"
+    data-testid="panel-resume"
+    aria-labelledby="tab-resume"
+    data-view="resume"
+    hidden={activeView !== 'resume'}
+  >
     <Resume />
   </div>
 
-  <div data-view="projects" hidden={activeView !== 'projects'}>
+  <div
+    role="tabpanel"
+    id="panel-projects"
+    data-testid="panel-projects"
+    aria-labelledby="tab-projects"
+    data-view="projects"
+    hidden={activeView !== 'projects'}
+  >
     <ProjectsView client:visible />
   </div>
 
-  <div data-view="terminal" hidden={activeView !== 'terminal'}>
+  <div
+    role="tabpanel"
+    id="panel-terminal"
+    data-testid="panel-terminal"
+    aria-labelledby="tab-terminal"
+    data-view="terminal"
+    hidden={activeView !== 'terminal'}
+  >
     <TerminalCLI client:visible projects={projects} />
   </div>
 
@@ -33,28 +55,34 @@ const activeView: ViewType = viewStore.get();
       const root = document.getElementById('view-switcher');
       if (!root) return;
 
+      const views = ['resume', 'projects', 'terminal'];
+
+      function parseView() {
+        const candidate = new URLSearchParams(window.location.search).get(
+          'view',
+        );
+        return views.includes(candidate) ? candidate : 'resume';
+      }
+
       function showView(view) {
         root.dataset.activeView = view;
 
-        // Hide all views
         root.querySelectorAll('[data-view]').forEach((el) => {
           el.hidden = true;
         });
 
-        // Show active view
         const activeEl = root.querySelector(`[data-view="${view}"]`);
         if (activeEl) activeEl.hidden = false;
       }
 
-      // Initial render from the server-rendered attribute
-      showView(root.dataset.activeView || 'resume');
+      // Run before hydration so a `?view=` deep link never flashes the résumé.
+      showView(parseView());
 
-      // Bridge from the React navbar island via a shared window event.
-      // (Inline scripts cannot import modules, and a module singleton would
-      // be bundled twice — once for the React island, once here — so they
-      // would not share state. window is the one thing both bundles share.)
       window.addEventListener('viewchange', (event) => {
-        if (event && event.detail) showView(event.detail);
+        if (event && event.detail) {
+          showView(event.detail);
+          window.scrollTo(0, 0);
+        }
       });
     })();
   </script>

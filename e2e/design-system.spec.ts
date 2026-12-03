@@ -35,3 +35,50 @@ test('menu bar is present on every route', async ({ page }) => {
     ).toBeVisible();
   }
 });
+
+test('landing has exactly one h1 with the owner name', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'CoastlineRain',
+  );
+});
+
+test('deep link selects the terminal tab', async ({ page }) => {
+  await page.goto('/?view=terminal');
+  await expect(page.getByRole('tab', { name: 'Terminal' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(page.getByTestId('panel-terminal')).toBeVisible();
+});
+
+test('switching tabs updates the URL and Back restores the previous view', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('tab', { name: 'Projects' }).click();
+  await expect(page).toHaveURL(/view=projects/);
+  await page.goBack();
+  await expect(page.getByRole('tab', { name: 'Résumé' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+});
+
+test('status bar shows the count and GitHub only', async ({ page }) => {
+  await page.goto('/');
+  const bar = page.getByTestId('status-bar');
+  await expect(bar).toContainText('items');
+  await expect(bar.getByRole('link', { name: 'GitHub' })).toBeVisible();
+  await expect(bar.locator('a[href^="mailto:"]')).toHaveCount(0);
+  await expect(bar.locator('a[href="/tty"]')).toHaveCount(0);
+});
+
+test('switching views resets scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo(0, 800));
+  await page.getByRole('tab', { name: 'Terminal' }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
