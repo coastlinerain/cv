@@ -1,29 +1,34 @@
 /* src/styles/global.css */
 :root {
-  /* Base */
-  --color-bg: #0a0a0f;
-  --color-bg-elevated: #12121a;
-  --color-border: #1e1e2e;
-  --color-border-hover: #2a2a3a;
+  /* Base: cool-black, Aqua-era dark */
+  --color-bg: #0a0c14;
+  --color-bg-elevated: #12141c;
+  --color-border: #1e2230;
+  --color-border-hover: #2a3040;
 
   /* Text */
-  --color-fg: #f0f0f5;
-  --color-fg-muted: #888899;
-  --color-fg-subtle: #555566;
+  --color-fg: #eef2f8;
+  --color-fg-muted: #8b93a7;
+  --color-fg-subtle: #5a6178;
 
-  /* Accent: Terminal Green (AAA on --color-bg) */
-  --color-accent: #00ff88;
-  --color-accent-dim: #00ff8833;
-  --color-accent-bg: #001a0d;
+  /* Accent: Aqua blue */
+  --color-accent: #0a84ff;
+  --color-accent-hover: #3b9cff;
+  --color-accent-dim: #0a84ff33;
+  --color-accent-bg: #001a33;
 
-  /* Amber: Warnings, highlights, secondary actions */
-  --color-amber: #ffb000;
-  --color-amber-dim: #ffb00033;
+  /* Semantic: macOS traffic lights */
+  --color-warning: #ff9f0a;
+  --color-error: #ff453a;
+  --color-success: #30d158;
+
+  /* Amber aliases kept for existing components (404, secret, CLI) */
+  --color-amber: var(--color-warning);
+  --color-amber-dim: #ff9f0a33;
   --color-amber-bg: #1a1300;
 
-  /* Semantic */
-  --color-error: #ff4444;
-  --color-success: #00ff88;
+  /* Frosted surfaces */
+  --color-glass: rgba(18, 20, 28, 0.55);
 
   /* Typography */
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', monospace;
@@ -70,9 +75,11 @@ html {
 @media (forced-colors: active) {
   :root {
     --color-accent: CanvasText;
+    --color-warning: CanvasText;
     --color-amber: CanvasText;
     --color-bg: Canvas;
     --color-border: CanvasText;
+    --color-glass: Canvas;
   }
 }
 
@@ -89,3 +96,13 @@ html {
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  /* Frosted surface for cards/nav over the shader background */
+  .glass {
+    background: var(--color-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--color-border);
+  }
+}
