@@ -13,7 +13,7 @@ export default function ProjectsView({}: Props) {
   useReducedMotion(); // Respect prefers-reduced-motion; no animations in this component
 
   return (
-    <section aria-label="Projects" className="w-full">
+    <section id="projects" aria-label="Projects" className="w-full">
       <div
         data-testid="projects-container"
         className="flex flex-col gap-6 md:flex-row md:gap-8"

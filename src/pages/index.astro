@@ -1,11 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Hero from '../components/islands/Hero';
-import NavBar from '../components/islands/NavBar';
-import NavDrawer from '../components/islands/NavDrawer';
-import ProjectCarousel from '../components/islands/ProjectCarousel';
-import Resume from '../components/ui/Resume.astro';
+import ViewProvider from '../components/islands/ViewProvider';
 import { SITE_OWNER } from '../lib/site';
 
 const projects = (await getCollection('projects')).map((entry) => entry.data);
@@ -15,11 +11,5 @@ const projects = (await getCollection('projects')).map((entry) => entry.data);
   title={`${SITE_OWNER.name} — ${SITE_OWNER.jobTitle}`}
   description={`Portfolio of ${SITE_OWNER.name}, a ${SITE_OWNER.jobTitle.toLowerCase()} building things for the web.`}
 >
-  <NavBar client:load activeView="resume" onViewChange={() => {}} />
-  <NavDrawer client:load />
-  <Hero client:load />
-  <Resume />
-  <section id="projects" aria-label="Projects">
-    <ProjectCarousel client:visible projects={projects} />
-  </section>
+  <ViewProvider client:idle projects={projects} />
 </Base>
