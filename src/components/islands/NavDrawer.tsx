@@ -21,7 +21,10 @@ const NAV_ITEMS = [
 export default function NavDrawer() {
   const [open, setOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-  const reduce = Boolean(shouldReduceMotion);
+  // `useReducedMotion()` is `null` on the first render while it resolves the
+  // media query. Treat `null` as reduced so reduced-motion users don't get a
+  // one-frame animation flash before the preference is known.
+  const reduce = shouldReduceMotion !== false;
 
   const buttonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
@@ -36,6 +39,43 @@ export default function NavDrawer() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open]);
+
+  // Focus trap: while open, keep Tab / Shift+Tab cycling among the drawer's
+  // focusable elements so keyboard focus cannot escape into the page behind.
+  useEffect(() => {
+    if (!open) return;
+    const drawer = drawerRef.current;
+    if (!drawer) return;
+
+    const getFocusable = () =>
+      Array.from(
+        drawer.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return;
+      const focusable = getFocusable();
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+
+      if (event.shiftKey) {
+        if (!drawer.contains(active) || active === first) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (!drawer.contains(active) || active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    drawer.addEventListener('keydown', handleKeyDown);
+    return () => drawer.removeEventListener('keydown', handleKeyDown);
   }, [open]);
 
   // Keep the drawer inert while closed so its off-screen links are not
@@ -66,7 +106,7 @@ export default function NavDrawer() {
         aria-expanded={open}
         aria-controls="nav-drawer"
         aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-        className="fixed top-4 right-4 z-50 flex h-11 w-11 items-center justify-center rounded-md border border-border bg-elevated text-foreground transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="fixed top-4 right-4 z-[60] flex h-11 w-11 items-center justify-center rounded-md border border-border bg-elevated text-foreground transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         {open ? (
           <X className="h-5 w-5" aria-hidden="true" />
