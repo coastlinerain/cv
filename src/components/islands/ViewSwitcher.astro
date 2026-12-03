@@ -29,25 +29,25 @@ const activeView: ViewType = viewStore.get();
   </div>
 
   <script is:inline>
-    import { viewStore, type ViewType } from '@/lib/viewStore';
+    import { viewStore } from '@/lib/viewStore';
 
     const root = document.getElementById('view-switcher');
     if (!root) return;
 
-    const rootEl: HTMLElement = root;
+    const rootEl = root;
 
-    function showView(view: ViewType) {
+    function showView(view) {
       rootEl.dataset.activeView = view;
       
       // Hide all views
       rootEl.querySelectorAll('[data-view]').forEach((el) => {
-        (el as HTMLElement).hidden = true;
+        el.hidden = true;
       });
 
       // Show active view
       const activeEl = rootEl.querySelector(`[data-view="${view}"]`);
       if (activeEl) {
-        (activeEl as HTMLElement).hidden = false;
+        activeEl.hidden = false;
       }
     }
 
@@ -55,7 +55,7 @@ const activeView: ViewType = viewStore.get();
     showView(viewStore.get());
 
     // Subscribe to store changes
-    const unsubscribe = viewStore.subscribe((view: ViewType) => {
+    const unsubscribe = viewStore.subscribe((view) => {
       showView(view);
     });
 
