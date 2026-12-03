@@ -12,6 +12,6 @@ const projects = (await getCollection('projects')).map((entry) => entry.data);
   title={`${SITE_OWNER.name} — ${SITE_OWNER.jobTitle}`}
   description={`Portfolio of ${SITE_OWNER.name}, a ${SITE_OWNER.jobTitle.toLowerCase()} building things for the web.`}
 >
-  <ViewProvider client:idle />
+  <ViewProvider client:load />
   <ViewSwitcher projects={projects} />
 </Base>

@@ -89,10 +89,10 @@ export default function NavBar({ activeView, onViewChange }: Props) {
       role="navigation"
       aria-label="Main navigation"
       className={cn(
-        'fixed top-0 z-50 left-1/2 -translate-x-1/2',
+        'relative w-fit mx-auto mt-6',
         'flex items-center gap-2',
         'px-4 py-2',
-        'bg-bg/80 backdrop-blur-sm border-b border-border',
+        'bg-bg/80 backdrop-blur-sm border border-border',
         'rounded-full',
         reduce ? 'transition-none' : 'transition-all duration-200',
       )}

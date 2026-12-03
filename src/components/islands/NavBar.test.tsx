@@ -123,20 +123,19 @@ describe('NavBar', () => {
     expect(defaultProps.onViewChange).toHaveBeenCalledWith('terminal');
   });
 
-  it('has fixed top positioning with z-50', () => {
+  it('sits in normal document flow (not fixed)', () => {
     render(<NavBar {...defaultProps} />);
 
     const nav = screen.getByRole('navigation');
-    expect(nav).toHaveClass('fixed');
-    expect(nav).toHaveClass('top-0');
-    expect(nav).toHaveClass('z-50');
+    expect(nav).not.toHaveClass('fixed');
+    expect(nav).toHaveClass('relative');
   });
 
   it('is centered horizontally', () => {
     render(<NavBar {...defaultProps} />);
 
     const nav = screen.getByRole('navigation');
-    expect(nav).toHaveClass('left-1/2');
-    expect(nav).toHaveClass('-translate-x-1/2');
+    expect(nav).toHaveClass('w-fit');
+    expect(nav).toHaveClass('mx-auto');
   });
 });

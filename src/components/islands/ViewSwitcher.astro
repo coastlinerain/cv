@@ -29,37 +29,33 @@ const activeView: ViewType = viewStore.get();
   </div>
 
   <script is:inline>
-    import { viewStore } from '@/lib/viewStore';
+    (() => {
+      const root = document.getElementById('view-switcher');
+      if (!root) return;
 
-    const root = document.getElementById('view-switcher');
-    if (!root) return;
+      function showView(view) {
+        root.dataset.activeView = view;
 
-    const rootEl = root;
+        // Hide all views
+        root.querySelectorAll('[data-view]').forEach((el) => {
+          el.hidden = true;
+        });
 
-    function showView(view) {
-      rootEl.dataset.activeView = view;
-      
-      // Hide all views
-      rootEl.querySelectorAll('[data-view]').forEach((el) => {
-        el.hidden = true;
-      });
-
-      // Show active view
-      const activeEl = rootEl.querySelector(`[data-view="${view}"]`);
-      if (activeEl) {
-        activeEl.hidden = false;
+        // Show active view
+        const activeEl = root.querySelector(`[data-view="${view}"]`);
+        if (activeEl) activeEl.hidden = false;
       }
-    }
 
-    // Initial render
-    showView(viewStore.get());
+      // Initial render from the server-rendered attribute
+      showView(root.dataset.activeView || 'resume');
 
-    // Subscribe to store changes
-    const unsubscribe = viewStore.subscribe((view) => {
-      showView(view);
-    });
-
-    // Cleanup on page unload
-    window.addEventListener('beforeunload', () => unsubscribe(), { once: true });
+      // Bridge from the React navbar island via a shared window event.
+      // (Inline scripts cannot import modules, and a module singleton would
+      // be bundled twice — once for the React island, once here — so they
+      // would not share state. window is the one thing both bundles share.)
+      window.addEventListener('viewchange', (event) => {
+        if (event && event.detail) showView(event.detail);
+      });
+    })();
   </script>
 </div>

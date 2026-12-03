@@ -20,6 +20,12 @@ export default function ViewProvider() {
 
   const handleViewChange = (view: ViewType) => {
     viewStore.set(view);
+    // Notify the Astro-rendered ViewSwitcher's inline script. The module
+    // singleton is bundled separately per island, so it can't cross that
+    // boundary — but `window` is shared by every bundle on the page.
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('viewchange', { detail: view }));
+    }
   };
 
   return <NavBar activeView={activeView} onViewChange={handleViewChange} />;
