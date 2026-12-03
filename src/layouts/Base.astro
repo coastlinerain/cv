@@ -124,8 +124,12 @@ const websiteJsonLd = {
       /* Scrim between the shader canvas (-z-10) and content (z-0). Uses the
          base background token, so the palette owns the tint: ~58–70% opacity
          plus a soft centre-out vignette keeps copy readable without erasing
-         the grid. Forced-colors mode drops the gradient for a solid Canvas. */
+         the grid. The leading `background-color` is a flat fallback for
+         browsers without `color-mix()`; it is overridden by the gradient
+         shorthand where `color-mix()` parses. Forced-colors mode drops the
+         gradient for a solid Canvas. */
       .shader-scrim {
+        background-color: rgba(10, 12, 20, 0.65);
         background:
           linear-gradient(
             to bottom,
@@ -161,7 +165,7 @@ const websiteJsonLd = {
         '+--------------------------------------+',
       ].join('\n');
 
-      console.log(`%c${banner}`, 'color: #00ff88; font-family: monospace;');
+      console.log(`%c${banner}`, 'color: #0a84ff; font-family: monospace;');
 
       createKonamiListener(() => location.assign('/Sup3r_s3Cr3T_p4G3'));
     </script>
