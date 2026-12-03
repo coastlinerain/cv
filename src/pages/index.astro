@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/islands/Hero';
+import NavDrawer from '../components/islands/NavDrawer';
 import ProjectCarousel from '../components/islands/ProjectCarousel';
 import Resume from '../components/ui/Resume.astro';
 import { SITE_OWNER } from '../lib/site';
@@ -13,7 +14,10 @@ const projects = (await getCollection('projects')).map((entry) => entry.data);
   title={`${SITE_OWNER.name} — ${SITE_OWNER.jobTitle}`}
   description={`Portfolio of ${SITE_OWNER.name}, a ${SITE_OWNER.jobTitle.toLowerCase()} building things for the web.`}
 >
+  <NavDrawer client:load />
   <Hero client:load />
   <Resume />
-  <ProjectCarousel client:visible projects={projects} />
+  <section id="projects">
+    <ProjectCarousel client:visible projects={projects} />
+  </section>
 </Base>
