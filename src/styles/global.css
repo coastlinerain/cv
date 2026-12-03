@@ -23,8 +23,7 @@
   --crt-muted: #3fbf66;
 
   /* Typography */
-  --font-display:
-    'Silkscreen', 'ChicagoFLF', 'Chicago', system-ui, sans-serif;
+  --font-display: 'VT323', 'Monaco', 'Menlo', monospace;
   --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-mono: 'VT323', 'Monaco', 'Menlo', monospace;
 
