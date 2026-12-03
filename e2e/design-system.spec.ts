@@ -82,3 +82,26 @@ test('switching views resets scroll', async ({ page }) => {
   await page.getByRole('tab', { name: 'Terminal' }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
+
+test('prose is capped at 68 characters', async ({ page }) => {
+  await page.goto('/');
+  const { max, threshold } = await page
+    .getByTestId('content-column')
+    .evaluate((el) => {
+      // `ch` resolves to px at computed-value time, so measure one `ch` in the
+      // element's own font and compare the cap against it.
+      const probe = document.createElement('span');
+      probe.style.width = '1ch';
+      probe.style.position = 'absolute';
+      probe.style.visibility = 'hidden';
+      probe.style.font = getComputedStyle(el).font;
+      el.appendChild(probe);
+      const ch = probe.getBoundingClientRect().width;
+      probe.remove();
+      return {
+        max: Number.parseFloat(getComputedStyle(el).maxWidth),
+        threshold: ch * 68,
+      };
+    });
+  expect(max).toBeLessThanOrEqual(threshold + 1);
+});
