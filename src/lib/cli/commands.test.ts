@@ -24,7 +24,7 @@ function ctx(overrides: Partial<CommandContext> = {}): CommandContext {
 }
 
 describe('COMMANDS', () => {
-  it('registers all 8 commands', () => {
+  it('registers all 7 commands', () => {
     expect(COMMANDS.map((c) => c.name)).toEqual([
       'whoami',
       'help',
@@ -33,15 +33,14 @@ describe('COMMANDS', () => {
       'cat',
       'clear',
       'history',
-      'secret',
     ]);
   });
 });
 
 describe('executeCommand', () => {
-  it('help lists secret command', () => {
+  it('help does not list secret command', () => {
     const r = executeCommand('help', ctx());
-    expect(r.output.join('\n')).toMatch(/secret/);
+    expect(r.output.join('\n')).not.toMatch(/secret/);
   });
 
   it('unknown command returns a single zsh error line', () => {
@@ -119,13 +118,9 @@ describe('executeCommand', () => {
     expect(r.output).toEqual(['whoami', 'ls']);
   });
 
-  it('secret navigates to /secret', () => {
-    expect(executeCommand('secret', ctx()).navigateTo).toBe('/secret');
-  });
-
   it('matches commands case-insensitively', () => {
-    expect(executeCommand('HELP', ctx()).output.join('\n')).toMatch(/secret/);
-    expect(executeCommand('Secret', ctx()).navigateTo).toBe('/secret');
+    expect(executeCommand('HELP', ctx()).output.join('\n')).toMatch(/whoami/);
+    expect(executeCommand('WHoAmI', ctx()).output.join('\n')).toMatch(/name/i);
   });
 
   it('ignores empty input', () => {

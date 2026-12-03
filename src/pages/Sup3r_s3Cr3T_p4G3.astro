@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+
+const ascii = [
+  '                 _       _',
+  '   ___ _   _ ___| |_ ___| |_ _ __ ___ _ __ ___ ',
+  '  / __| | | / __| __/ _ \\ __| \'__/ _ \\ \'_ ` _ \\',
+  '  \\__ \\ |_| \\__ \\ ||  __/ |_| | |  __/ | | | | |',
+  '  |___/\\__,_|___/\\__\\___|\\__|_|  \\___|_| |_| |_|',
+  '',
+  '  > access level: ROOT',
+  '  > clearance: ████████████████ 100%',
+  '  > session: 0x00FF88 :: operator welcome',
+].join('\n');
+
+const playlist = [
+  ['01', 'Kraftwerk — The Robots', 'booting the mainframe'],
+  ['02', 'Daft Punk — Harder Better Faster Stronger', 'pump those bits'],
+  ['03', 'Kavinsky — Nightcall', 'driving through the subnet'],
+  ['04', 'Aphex Twin — Windowlicker', 'when the shaders compile'],
+  ['05', 'Vangelis — Blade Runner Blues', 'end of the sprint'],
+];
+
+const humor = [
+  'There are 10 kinds of people: those who understand binary, and those who',
+  'have a social life.',
+  '',
+  '// I\'d tell you a UDP joke, but you might not get it.',
+].join('\n');
+---
+
+<Base
+  title="Sup3r s3Cr3T — Root Access"
+  description="You entered the code. Welcome to the deepest layer."
+>
+  <section class="min-h-screen bg-background text-foreground">
+    <h1 class="sr-only">Sup3r s3Cr3T — Root Access</h1>
+    <div class="mx-auto max-w-2xl px-6 py-16 font-mono">
+      <p class="text-subtle">~$ sudo cat /etc/root/vault</p>
+      <pre class="mt-6 overflow-x-auto text-sm leading-relaxed text-accent">{ascii}</pre>
+
+      <p class="mt-12 text-sm text-subtle">// now playing — boot soundtrack</p>
+      <ul class="mt-4 space-y-2 text-sm text-muted">
+        {
+          playlist.map(([track, title, note]) => (
+            <li class="flex items-baseline gap-3">
+              <span class="text-accent">{track}</span>
+              <span>{title}</span>
+              <span class="text-subtle">// {note}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-12 text-sm text-subtle">// /dev/humor</p>
+      <pre class="mt-4 text-sm leading-relaxed text-muted">{humor}</pre>
+
+      <p class="mt-12 text-sm text-subtle">
+        // mini-game: guess the number in /tmp/rand (1–10)
+      </p>
+      <div class="mt-4 flex items-center gap-3 text-sm">
+        <input
+          id="guess"
+          type="number"
+          min="1"
+          max="10"
+          class="w-24 rounded-sm border border-border bg-elevated px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          aria-label="Guess a number between 1 and 10"
+        />
+        <button
+          id="guess-btn"
+          type="button"
+          class="rounded-sm border border-border px-4 py-2 text-accent transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          ~$ ./guess
+        </button>
+        <span id="guess-out" class="text-muted">awaiting input...</span>
+      </div>
+
+      <p class="mt-12 text-sm text-subtle">
+        // you made it. log out cleanly.
+      </p>
+    </div>
+  </section>
+
+  <script is:inline>
+    const target = Math.floor(Math.random() * 10) + 1;
+    const input = document.getElementById('guess');
+    const btn = document.getElementById('guess-btn');
+    const out = document.getElementById('guess-out');
+    btn.addEventListener('click', () => {
+      const n = Number(input.value);
+      if (!Number.isInteger(n) || n < 1 || n > 10) {
+        out.textContent = 'that is not in /tmp/rand. 1–10.';
+        return;
+      }
+      if (n === target) {
+        out.textContent = 'correct. the vault is yours.';
+      } else if (n < target) {
+        out.textContent = 'too low. try again.';
+      } else {
+        out.textContent = 'too high. try again.';
+      }
+    });
+  </script>
+</Base>

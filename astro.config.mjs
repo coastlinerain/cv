@@ -16,7 +16,10 @@ export default defineConfig({
     react(),
     tailwind({ applyBaseStyles: false }),
     mdx(),
-    sitemap(),
+    sitemap({
+      filter: (page) =>
+        !page.includes('/secret/') && !page.includes('/Sup3r_s3Cr3T_p4G3/'),
+    }),
   ],
   vite: {
     resolve: {

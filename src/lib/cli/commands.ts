@@ -44,7 +44,6 @@ export const COMMANDS: { name: string; description: string }[] = [
   { name: 'cat', description: "print a file's contents" },
   { name: 'clear', description: 'clear the terminal buffer' },
   { name: 'history', description: "show this session's command history" },
-  { name: 'secret', description: 'open the secret page' },
 ];
 
 /**
@@ -166,10 +165,6 @@ function runHistory(ctx: CommandContext): CommandResult {
   return { output: [...ctx.history] };
 }
 
-function runSecret(): CommandResult {
-  return { output: ['access granted'], navigateTo: '/secret' };
-}
-
 /**
  * Parse the raw trimmed input line and dispatch to the matching command.
  * The first whitespace-separated token is the command (matched
@@ -204,8 +199,6 @@ export function executeCommand(
       return { output: [], clear: true };
     case 'history':
       return runHistory(ctx);
-    case 'secret':
-      return runSecret();
     default:
       return { output: [`zsh: command not found: ${cmd}`] };
   }
