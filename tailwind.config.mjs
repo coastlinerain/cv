@@ -5,6 +5,26 @@ export default {
   theme: {
     extend: {
       colors: {
+        /* Platinum semantic tokens (mirror `src/lib/theme.ts`) */
+        ink: 'var(--ink)',
+        face: 'var(--face)',
+        'face-light': 'var(--face-light)',
+        highlight: 'var(--highlight)',
+        mid: 'var(--mid)',
+        shadow: 'var(--shadow)',
+        'shadow-deep': 'var(--shadow-deep)',
+        'ink-muted': 'var(--ink-muted)',
+        selection: 'var(--selection)',
+        'selection-fg': 'var(--selection-fg)',
+        link: 'var(--link)',
+        alert: 'var(--alert)',
+        desktop: 'var(--desktop)',
+        'dither-dark': 'var(--dither-dark)',
+        'dither-light': 'var(--dither-light)',
+        phosphor: 'var(--phosphor)',
+        'crt-muted': 'var(--crt-muted)',
+
+        /* Transitional aliases — deleted in Task 11 */
         background: 'var(--color-bg)',
         elevated: 'var(--color-bg-elevated)',
         'bg-elevated': 'var(--color-bg-elevated)',
@@ -28,14 +48,22 @@ export default {
         glass: '12px',
       },
       fontFamily: {
-        mono: 'var(--font-mono)',
+        display: 'var(--font-display)',
         sans: 'var(--font-sans)',
+        mono: 'var(--font-mono)',
       },
+      /* The era has no rounded corners. One token, always zero. */
       borderRadius: {
-        sm: 'var(--radius-sm)',
-        md: 'var(--radius-md)',
-        lg: 'var(--radius-lg)',
-        full: 'var(--radius-full)',
+        none: '0px',
+        DEFAULT: '0px',
+        sm: '0px',
+        md: '0px',
+        lg: '0px',
+        full: '0px',
+      },
+      maxWidth: {
+        window: 'var(--window-max)',
+        prose: 'var(--prose-max)',
       },
     },
   },
