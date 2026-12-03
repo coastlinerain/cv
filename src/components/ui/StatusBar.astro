@@ -1,0 +1,40 @@
+---
+import { SITE_OWNER } from '@/lib/site';
+
+interface Props {
+  projectCount: number;
+}
+
+const { projectCount } = Astro.props;
+---
+
+<div data-testid="status-bar" class="statusbar hidden sm:flex">
+  <span>{projectCount} items</span>
+  <a href={SITE_OWNER.github}>GitHub</a>
+</div>
+
+<style>
+  .statusbar {
+    align-items: center;
+    justify-content: space-between;
+    height: 20px;
+    padding: 0 6px;
+    background: var(--face);
+    border: 1px solid var(--ink);
+    box-shadow:
+      inset 1px 1px 0 var(--shadow),
+      inset -1px -1px 0 var(--highlight);
+    font-size: 11px;
+  }
+
+  .statusbar a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .statusbar a:hover,
+  .statusbar a:focus-visible {
+    background: var(--selection);
+    color: var(--selection-fg);
+  }
+</style>

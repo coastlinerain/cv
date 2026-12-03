@@ -25,3 +25,13 @@ test('no interactive chrome has a rounded corner', async ({ page }) => {
   );
   expect(radii).toEqual([]);
 });
+
+test('menu bar is present on every route', async ({ page }) => {
+  for (const path of ['/', '/projects', '/tty', '/this-does-not-exist']) {
+    await page.goto(path);
+    await expect(page.getByTestId('menu-bar')).toBeVisible();
+    await expect(
+      page.getByTestId('menu-bar').getByRole('link', { name: 'Projects' }),
+    ).toBeVisible();
+  }
+});

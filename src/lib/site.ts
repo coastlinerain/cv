@@ -7,4 +7,5 @@ export const SITE_OWNER = {
   name: 'CoastlineRain',
   jobTitle: 'Tech Enthusiast',
   email: 'enedev@proton.me',
+  github: 'https://github.com/coastlinerain',
 } as const;
