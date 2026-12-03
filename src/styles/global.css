@@ -60,6 +60,12 @@
   --z-cli: 400;
 }
 
+/* Root background + dark color-scheme so overscroll isn't white */
+html {
+  background-color: var(--color-bg);
+  color-scheme: dark;
+}
+
 /* High contrast / forced colors mode */
 @media (forced-colors: active) {
   :root {
