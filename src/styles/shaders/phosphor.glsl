@@ -3,6 +3,7 @@ precision highp float;
 uniform float uTime;
 uniform vec2 uResolution;
 uniform vec3 uGridColor;
+uniform vec3 uBgColor;
 uniform float uScanlineIntensity;
 
 float hash(float n) {
@@ -13,7 +14,7 @@ void main() {
   vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
   float t = uTime * 0.15;
 
-  vec3 color = vec3(0.0);
+  vec3 color = uBgColor;
   for (int i = 0; i < 4; i++) {
     float fi = float(i);
     vec2 c = vec2(

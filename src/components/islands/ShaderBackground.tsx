@@ -4,7 +4,13 @@ import {
   createProgram,
   getUniformLocation,
 } from '@/lib/shader';
-import { DEFAULT_DEMO_ID, SHADER_DEMOS, type ShaderDemo } from '@/lib/shaders';
+import {
+  BG_COLOR,
+  DEFAULT_DEMO_COLOR,
+  DEFAULT_DEMO_ID,
+  SHADER_DEMOS,
+  type ShaderDemo,
+} from '@/lib/shaders';
 import gridStaticSource from '@/styles/shaders/grid-static.glsl?raw';
 
 const SCANLINE_INTENSITY = 0.4;
@@ -12,9 +18,6 @@ const MAX_DPR = 2;
 const MOBILE_MAX_DPR = 1.5;
 const MOBILE_BREAKPOINT = 768;
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-
-// Clear to --color-bg #0a0c14 so the canvas never flashes white on WebGL init.
-const BG_COLOR: [number, number, number] = [10 / 255, 12 / 255, 20 / 255];
 
 /**
  * Production default demo. `import.meta.env.DEV` is a build-time literal, so
@@ -25,7 +28,7 @@ const BG_COLOR: [number, number, number] = [10 / 255, 12 / 255, 20 / 255];
 const DEFAULT_DEMO: ShaderDemo = {
   id: DEFAULT_DEMO_ID,
   label: 'Grid (static)',
-  color: '#0a84ff',
+  color: DEFAULT_DEMO_COLOR,
   source: gridStaticSource,
 };
 
@@ -43,6 +46,11 @@ function hexToRgb(hex: string): [number, number, number] {
     (parsed & 0xff) / 255,
   ];
 }
+
+// Palette base as normalized RGB: the WebGL clear color *and* the `uBgColor`
+// substrate uniform, so the canvas never flashes white and the shader's empty
+// pixels match `html`'s background on rubber-band overscroll.
+const BG_COLOR_RGB = hexToRgb(BG_COLOR);
 
 function supportsReducedMotionQuery(): boolean {
   return (
@@ -136,6 +144,7 @@ export default function ShaderBackground() {
     const uTime = getUniformLocation(gl, program, 'uTime');
     const uResolution = getUniformLocation(gl, program, 'uResolution');
     const uGridColor = getUniformLocation(gl, program, 'uGridColor');
+    const uBgColor = getUniformLocation(gl, program, 'uBgColor');
     const uScanlineIntensity = getUniformLocation(
       gl,
       program,
@@ -176,7 +185,7 @@ export default function ShaderBackground() {
         gl.viewport(0, 0, width, height);
       }
 
-      gl.clearColor(BG_COLOR[0], BG_COLOR[1], BG_COLOR[2], 1);
+      gl.clearColor(BG_COLOR_RGB[0], BG_COLOR_RGB[1], BG_COLOR_RGB[2], 1);
       gl.clear(gl.COLOR_BUFFER_BIT);
 
       gl.useProgram(program);
@@ -184,6 +193,13 @@ export default function ShaderBackground() {
       if (uResolution) gl.uniform2f(uResolution, width, height);
       if (uGridColor)
         gl.uniform3f(uGridColor, gridColor[0], gridColor[1], gridColor[2]);
+      if (uBgColor)
+        gl.uniform3f(
+          uBgColor,
+          BG_COLOR_RGB[0],
+          BG_COLOR_RGB[1],
+          BG_COLOR_RGB[2],
+        );
       if (uScanlineIntensity)
         gl.uniform1f(uScanlineIntensity, SCANLINE_INTENSITY);
 

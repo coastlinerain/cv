@@ -3,6 +3,7 @@ precision highp float;
 uniform float uTime;
 uniform vec2 uResolution;
 uniform vec3 uGridColor;
+uniform vec3 uBgColor;
 uniform float uScanlineIntensity;
 
 float hash(float p) {
@@ -27,7 +28,7 @@ void main() {
     hash(cx * 7.3 + cy * 13.1 + floor(uTime * 4.0 + seed * 50.0))
   );
 
-  vec3 color = uGridColor * glyph * trail;
+  vec3 color = uBgColor + uGridColor * glyph * trail;
 
   float scanline = sin(gl_FragCoord.y * 2.0) * uScanlineIntensity;
   color += vec3(scanline * 0.08);

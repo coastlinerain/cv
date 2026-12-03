@@ -3,6 +3,7 @@ precision highp float;
 uniform float uTime;
 uniform vec2 uResolution;
 uniform vec3 uGridColor;
+uniform vec3 uBgColor;
 uniform float uScanlineIntensity;
 
 #define PI 3.14159265359
@@ -33,15 +34,16 @@ void main() {
   vec3 ro = vec3(0.0, 1.5, -3.0);
   vec3 rd = normalize(vec3(uv, 1.0));
 
-  vec3 color = raymarch(ro, rd);
+  vec3 color = uBgColor + raymarch(ro, rd);
 
   // Scanlines
   float scanline = sin(gl_FragCoord.y * 2.0 + uTime * 10.0) * uScanlineIntensity;
   color += vec3(scanline * 0.1);
 
-  // Vignette
+  // Vignette the drawn content only, so the substrate stays exactly uBgColor
+  // at the edges (html's background) while the grid still fades out.
   float vignette = 1.0 - length(uv) * 0.5;
-  color *= vignette;
+  color = uBgColor + (color - uBgColor) * vignette;
 
   gl_FragColor = vec4(color, 1.0);
 }

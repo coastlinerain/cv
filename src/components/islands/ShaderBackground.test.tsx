@@ -77,8 +77,8 @@ describe('ShaderBackground', () => {
 
     render(<ShaderBackground />);
 
-    // jsdom starts hidden (so the island draws one static frame); if a RAF was
-    // scheduled instead, run one tick and assert the draw happened.
+    // jsdom reports `document.hidden === false`, so the island schedules the
+    // animation loop; run one synthetic frame and assert the draw happened.
     if (rafCallback) {
       act(() => rafCallback?.(16));
     }
@@ -90,5 +90,26 @@ describe('ShaderBackground', () => {
       0x84 / 255,
       0xff / 255,
     );
+  });
+
+  it('draws a single static frame and never schedules RAF under reduced motion', () => {
+    const { gl, drawArrays } = createFakeGl();
+    getContextSpy.mockReturnValue(gl);
+    rafCallback = null;
+
+    const matchMedia = vi.spyOn(window, 'matchMedia').mockReturnValue({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    } as unknown as MediaQueryList);
+
+    try {
+      render(<ShaderBackground />);
+
+      expect(rafCallback).toBeNull();
+      expect(drawArrays).toHaveBeenCalledWith(gl.TRIANGLES, 0, 6);
+    } finally {
+      matchMedia.mockRestore();
+    }
   });
 });
