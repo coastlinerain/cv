@@ -13,7 +13,7 @@ import { gzipSizeFromFileSync } from 'gzip-size';
 
 const DIST = resolve(fileURLToPath(new URL('..', import.meta.url)), 'dist');
 const BUDGETS = [
-  { label: 'JS', ext: '.js', budget: 100 * 1024 },
+  { label: 'JS', ext: '.js', budget: 85 * 1024 },
   { label: 'CSS', ext: '.css', budget: 15 * 1024 },
 ];
 

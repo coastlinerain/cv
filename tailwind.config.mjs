@@ -1,7 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./src/**/*.{astro,ts,tsx,md,mdx}'],
-  darkMode: ['class'],
   theme: {
     extend: {
       colors: {
@@ -23,9 +22,6 @@ export default {
         'dither-light': 'var(--dither-light)',
         phosphor: 'var(--phosphor)',
         'crt-muted': 'var(--crt-muted)',
-      },
-      backdropBlur: {
-        glass: '12px',
       },
       fontFamily: {
         display: 'var(--font-display)',

@@ -10,7 +10,6 @@ export interface ProjectCard {
   title: string;
   description: string;
   stack: string[];
-  link: string;
   slug: string;
   thumb?: Thumb;
 }
@@ -24,7 +23,6 @@ export async function buildCards(
       title: entry.data.title,
       description: entry.data.description,
       stack: entry.data.stack,
-      link: entry.data.link,
       slug: entry.slug,
       thumb: await resolveThumb(entry.data.image),
     })),
