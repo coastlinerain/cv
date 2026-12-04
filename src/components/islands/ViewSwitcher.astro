@@ -49,6 +49,7 @@ const activeView: ViewType = viewStore.get();
     data-view="terminal"
     hidden={activeView !== 'terminal'}
   >
+    <h2 class="sr-only">Terminal</h2>
     <TerminalCLI client:visible projects={projects} />
   </div>
 

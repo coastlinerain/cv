@@ -23,20 +23,20 @@ const slugify = (text: string) =>
     {
       RESUME_SECTIONS.map((section) => (
         <section aria-labelledby={`resume-${slugify(section.heading)}`}>
-          <h3
+          <h2
             id={`resume-${slugify(section.heading)}`}
             class="mb-3 border-b border-ink pb-1 font-display text-[16px] font-normal text-ink"
           >
             {section.heading}
-          </h3>
+          </h2>
 
           <ol class="m-0 list-none space-y-5 p-0">
             {section.entries.map((entry) => (
               <li class="grid gap-x-8 gap-y-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
                 <div>
-                  <h4 class="m-0 text-[15px] font-semibold text-ink">
+                  <h3 class="m-0 text-[15px] font-semibold text-ink">
                     {entry.title}
-                  </h4>
+                  </h3>
                   {entry.subtitle && (
                     <p class="m-0 mt-1 text-[13px] text-ink-muted">
                       {entry.subtitle}

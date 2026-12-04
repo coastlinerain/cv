@@ -244,3 +244,34 @@ test('reduced motion still renders the page with a single canvas', async ({
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await context.close();
 });
+
+test('project card body copy meets the 15px floor', async ({ page }) => {
+  await page.goto('/?view=projects');
+  const size = await page
+    .getByTestId('finder-grid')
+    .locator('article p')
+    .first()
+    .evaluate((el) => getComputedStyle(el).fontSize);
+  expect(Number.parseFloat(size)).toBeGreaterThanOrEqual(15);
+});
+
+test('each landing view has a heading outline with no skipped levels', async ({
+  page,
+}) => {
+  for (const view of ['', 'projects', 'terminal']) {
+    await page.goto(`/?view=${view}`);
+    const levels = await page
+      .locator('h1,h2,h3,h4,h5,h6')
+      .evaluateAll((els) =>
+        els
+          .filter((el) => !el.closest('[hidden]'))
+          .map((el) => Number(el.tagName.slice(1))),
+      );
+    expect(levels[0], view).toBe(1);
+    for (let i = 1; i < levels.length; i += 1) {
+      expect(levels[i] - levels[i - 1], `${view} at ${i}`).toBeLessThanOrEqual(
+        1,
+      );
+    }
+  }
+});

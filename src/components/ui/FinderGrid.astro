@@ -22,16 +22,16 @@ const { cards } = Astro.props;
           initial={card.title.charAt(0)}
         />
 
-        <h3 class="m-0 font-display text-[16px] font-normal leading-tight">
+        <h2 class="m-0 font-display text-[16px] font-normal leading-tight">
           <a
             href={`/projects/${card.slug}`}
             class="text-ink no-underline hover:underline"
           >
             {card.title}
           </a>
-        </h3>
+        </h2>
 
-        <p class="m-0 text-[13px] leading-relaxed text-ink-muted">
+        <p class="m-0 text-[15px] leading-relaxed text-ink-muted">
           {card.description}
         </p>
 
