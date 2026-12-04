@@ -95,7 +95,7 @@ body {
     --phosphor: CanvasText;
   }
 
-  canvas {
+  canvas[aria-hidden='true'] {
     display: none;
   }
 }

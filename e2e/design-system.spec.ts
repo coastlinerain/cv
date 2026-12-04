@@ -59,7 +59,9 @@ test('switching tabs updates the URL and Back restores the previous view', async
   await page.goto('/');
   await page.getByRole('tab', { name: 'Projects' }).click();
   await expect(page).toHaveURL(/view=projects/);
+  await expect(page.getByTestId('panel-projects')).toBeVisible();
   await page.goBack();
+  await expect(page).not.toHaveURL(/view=projects/);
   await expect(page.getByRole('tab', { name: 'Résumé' })).toHaveAttribute(
     'aria-selected',
     'true',
@@ -185,4 +187,60 @@ test('all pages share one content width', async ({ page }) => {
   const tty = await width('/tty');
   expect(Math.abs(home - projects)).toBeLessThanOrEqual(1);
   expect(Math.abs(home - tty)).toBeLessThanOrEqual(1);
+});
+
+test('no element uses backdrop blur', async ({ page }) => {
+  await page.goto('/');
+  const blurred = await page.evaluate(() =>
+    [...document.querySelectorAll('*')]
+      .map((el) => getComputedStyle(el).backdropFilter)
+      .filter((v) => v && v !== 'none'),
+  );
+  expect(blurred).toEqual([]);
+});
+
+test('320px has no horizontal overflow and keeps a window margin', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+  const margin = await page
+    .getByTestId('window')
+    .evaluate((el) => el.getBoundingClientRect().left);
+  expect(margin).toBeGreaterThanOrEqual(8);
+  await expect(page.getByTestId('status-bar')).toBeHidden();
+  await page
+    .getByTestId('menu-bar')
+    .getByText('Menu', { exact: true })
+    .click();
+  await expect(
+    page.getByTestId('menu-bar').getByRole('link', { name: 'Projects' }),
+  ).toBeVisible();
+});
+
+test('forced colors hides the desktop canvas', async ({ browser }) => {
+  const context = await browser.newContext({ forcedColors: 'active' });
+  const page = await context.newPage();
+  await page.goto('/');
+  const display = await page
+    .locator('canvas')
+    .evaluate((el) => getComputedStyle(el).display);
+  expect(display).toBe('none');
+  await context.close();
+});
+
+test('reduced motion still renders the page with a single canvas', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('canvas')).toHaveCount(1);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await context.close();
 });
