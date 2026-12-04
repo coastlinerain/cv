@@ -54,27 +54,6 @@
   --z-modal: 200;
   --z-toast: 300;
   --z-cli: 400;
-
-  /* ── Transitional aliases — deleted in Task 11 ───────────────────────
-     Keeps not-yet-restyled pages readable during the migration. */
-  --color-bg: var(--face);
-  --color-bg-elevated: var(--face-light);
-  --color-border: var(--ink);
-  --color-border-hover: var(--shadow-deep);
-  --color-fg: var(--ink);
-  --color-fg-muted: var(--ink-muted);
-  --color-fg-subtle: var(--ink-muted);
-  --color-accent: var(--link);
-  --color-accent-hover: var(--selection);
-  --color-accent-dim: #00008022;
-  --color-accent-bg: var(--face-light);
-  --color-warning: #a85d00;
-  --color-amber: #a85d00;
-  --color-amber-dim: #a85d0033;
-  --color-amber-bg: var(--face-light);
-  --color-error: var(--alert);
-  --color-success: #1f7a33;
-  --color-glass: var(--face);
 }
 
 /* Root background + light color-scheme so overscroll isn't dark */

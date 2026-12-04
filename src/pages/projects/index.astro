@@ -15,6 +15,7 @@ const cards = await buildCards(entries);
   description="A curated selection of projects and experiments, with the stack behind each one."
 >
   <Window title="Projects" projectCount={entries.length}>
+    <h1 class="sr-only">Projects</h1>
     <p class="m-0 mb-4 max-w-[68ch] text-[15px] text-ink-muted">
       A curated selection of things I've built, from terminal interfaces to GPU
       shaders.

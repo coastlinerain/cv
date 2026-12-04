@@ -161,7 +161,7 @@ export default function TerminalCLI({ projects }: Props) {
       onFocus={focusInput}
       onClick={focusInput}
       aria-label="Terminal"
-      className="relative border-t border-border"
+      className="relative"
     >
       <div className="w-full">
         <div data-testid="crt-panel" className="crt">

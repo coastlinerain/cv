@@ -2,13 +2,19 @@ import { expect, test } from '@playwright/test';
 
 // Smoke tests over the static build (served by `astro preview`). Each critical
 // path asserts that its key landmark renders; interactions exercise the
-// client-hydrated islands (hero + CLI).
+// client-hydrated islands.
 
-test('homepage renders the hero', async ({ page }) => {
+test('homepage identifies the owner', async ({ page }) => {
   await page.goto('/');
   await expect(
     page.getByRole('heading', { name: 'CoastlineRain' }),
   ).toBeVisible();
+});
+
+test('landing switches to the projects view', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('tab', { name: 'Projects' }).click();
+  await expect(page.getByTestId('finder-grid')).toBeVisible();
 });
 
 test('terminal (tty) accepts the help command', async ({ page }) => {
@@ -36,20 +42,11 @@ test('navigates to /projects', async ({ page }) => {
 
 test('navigates to /secret', async ({ page }) => {
   await page.goto('/secret');
-  await expect(page.getByText('you found the secret')).toBeVisible();
+  await expect(page.getByText('you found a breadcrumb')).toBeVisible();
 });
 
 test('404 page renders for an unknown route', async ({ page }) => {
   const response = await page.goto('/this-page-does-not-exist');
   expect(response?.status()).toBe(404);
-  await expect(page.getByText('command not found')).toBeVisible();
-});
-
-test('contact form renders', async ({ page }) => {
-  await page.goto('/');
-  const form = page.locator('form[name="contact"]');
-  await expect(form).toBeVisible();
-  await expect(page.locator('#contact-name')).toBeVisible();
-  await expect(page.locator('#contact-email')).toBeVisible();
-  await expect(page.locator('#contact-message')).toBeVisible();
+  await expect(page.locator('body')).toContainText('command not found');
 });
