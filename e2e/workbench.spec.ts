@@ -87,14 +87,14 @@ test('home is the résumé with one h1 and no tabs', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 2 })).toHaveCount(3);
 });
 
-test('dates sit in a 6.5rem gutter', async ({ page }) => {
+test('dates sit in a 7.5rem gutter', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const cols = await page
     .locator('.entry')
     .first()
     .evaluate((el) => getComputedStyle(el).gridTemplateColumns);
-  expect(cols.startsWith('104px')).toBe(true);
+  expect(cols.startsWith('120px')).toBe(true);
 });
 
 test('a long job title does not scroll the page at 360px', async ({ page }) => {

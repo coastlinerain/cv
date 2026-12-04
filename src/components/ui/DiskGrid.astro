@@ -110,6 +110,7 @@ const { cards } = Astro.props;
 
   /* Commas, not middle dots: the stack reads as prose. */
   .disk__stack li:not(:last-child)::after {
-    content: ', ';
+    content: ',';
+    margin-right: 0.4em;
   }
 </style>
