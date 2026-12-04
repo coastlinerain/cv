@@ -137,3 +137,16 @@ test('a missing image never renders as a broken img', async ({ page }) => {
     }
   }
 });
+
+test('terminal view is a CRT panel inside a Platinum window', async ({
+  page,
+}) => {
+  await page.goto('/?view=terminal');
+  const panel = page.getByTestId('crt-panel');
+  await expect(panel).toBeVisible();
+  const bg = await panel.evaluate(
+    (el) => getComputedStyle(el).backgroundColor,
+  );
+  expect(bg).toBe('rgb(0, 0, 0)');
+  await expect(page.getByLabel('Terminal input')).toBeVisible();
+});

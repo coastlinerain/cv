@@ -1,4 +1,3 @@
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import {
   useEffect,
   useMemo,
@@ -28,15 +27,6 @@ interface Suggestion {
 const CWD_KEY = 'cli:cwd';
 const HISTORY_KEY = 'cli:history';
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: 'easeOut' },
-  },
-};
-
 /**
  * Below-the-fold terminal island. Renders a prompt, a single text input, a
  * scrollable output buffer, and command history, backed by the virtual
@@ -46,8 +36,6 @@ const containerVariants: Variants = {
  * entries that pre-fill the next command.
  */
 export default function TerminalCLI({ projects }: Props) {
-  const shouldReduceMotion = useReducedMotion();
-  const reduce = Boolean(shouldReduceMotion);
   const inputRef = useRef<HTMLInputElement>(null);
   const bufferRef = useRef<HTMLDivElement>(null);
 
@@ -175,38 +163,21 @@ export default function TerminalCLI({ projects }: Props) {
       aria-label="Terminal"
       className="relative border-t border-border"
     >
-      <motion.div
-        variants={containerVariants}
-        initial={reduce ? false : 'hidden'}
-        animate={reduce ? false : 'visible'}
-        className="mx-auto max-w-4xl px-6 py-20"
-      >
-        <div className="overflow-hidden rounded-lg border border-border bg-background">
-          <div className="flex items-center gap-2 border-b border-border px-4 py-2">
-            <span
-              className="h-3 w-3 rounded-full bg-error opacity-70"
-              aria-hidden="true"
-            />
-            <span
-              className="h-3 w-3 rounded-full bg-warning opacity-70"
-              aria-hidden="true"
-            />
-            <span
-              className="h-3 w-3 rounded-full bg-success opacity-70"
-              aria-hidden="true"
-            />
-            <span className="ml-2 font-mono text-xs text-muted">
-              terminal — {cwd}
-            </span>
+      <div className="w-full">
+        <div data-testid="crt-panel" className="crt">
+          <div className="flex items-center gap-2 border-b border-[color:var(--shadow-deep)] px-3 py-1 text-[12px] text-[color:var(--crt-muted)]">
+            <span>terminal — {cwd}</span>
           </div>
 
           <div
             ref={bufferRef}
-            className="max-h-80 overflow-y-auto px-4 py-3 font-mono text-sm"
+            className="max-h-80 overflow-y-auto px-3 py-2 text-[15px]"
           >
             {output.length === 0 ? (
-              <div className="text-muted">
-                Type <span className="text-accent">help</span> to list commands.
+              <div className="text-[color:var(--crt-muted)]">
+                Type{' '}
+                <span className="text-[color:var(--phosphor)]">help</span> to
+                list commands.
               </div>
             ) : (
               output.map((line, index) => (
@@ -214,7 +185,9 @@ export default function TerminalCLI({ projects }: Props) {
                   key={index}
                   className={cn(
                     'whitespace-pre-wrap break-words',
-                    line.startsWith('$ ') ? 'text-accent' : 'text-foreground',
+                    line.startsWith('$ ')
+                      ? 'text-[color:var(--phosphor)]'
+                      : 'text-[color:var(--crt-muted)]',
                   )}
                 >
                   {line}
@@ -224,13 +197,13 @@ export default function TerminalCLI({ projects }: Props) {
           </div>
 
           {isTouch && suggestions.length > 0 && (
-            <div className="flex flex-wrap gap-2 border-t border-border px-4 py-2">
+            <div className="flex flex-wrap gap-2 border-t border-[color:var(--shadow-deep)] px-3 py-2">
               {suggestions.map((suggestion) => (
                 <button
                   key={suggestion.label}
                   type="button"
                   onClick={() => applySuggestion(suggestion.command)}
-                  className="rounded-md border border-accent/40 bg-accent/10 px-2 py-1 font-mono text-xs text-accent transition-colors hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="border border-[color:var(--crt-muted)] px-2 py-1 text-[12px] text-[color:var(--phosphor)] hover:bg-[color:var(--crt-muted)] hover:text-[color:var(--ink)]"
                 >
                   {suggestion.label}
                 </button>
@@ -238,11 +211,11 @@ export default function TerminalCLI({ projects }: Props) {
             </div>
           )}
 
-          <div className="flex items-center gap-2 border-t border-border px-4 py-3 font-mono text-sm">
-            <span className="text-accent" aria-hidden="true">
+          <div className="flex items-center gap-2 border-t border-[color:var(--shadow-deep)] px-3 py-2 text-[15px]">
+            <span className="text-[color:var(--phosphor)]" aria-hidden="true">
               $
             </span>
-            <span className="text-muted" aria-hidden="true">
+            <span className="text-[color:var(--crt-muted)]" aria-hidden="true">
               {cwd}
             </span>
             <input
@@ -258,12 +231,12 @@ export default function TerminalCLI({ projects }: Props) {
               autoComplete="off"
               autoCapitalize="off"
               autoCorrect="off"
-              className="flex-1 bg-transparent text-foreground outline-none placeholder:text-muted"
+              className="flex-1 bg-transparent text-[color:var(--phosphor)] outline-none placeholder:text-[color:var(--crt-muted)]"
               placeholder="type a command (try `help`)"
             />
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
