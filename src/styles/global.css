@@ -150,6 +150,33 @@ body {
     white-space: pre;
   }
 
+  /* Folder tabs. The visual active state is driven by
+     `<html data-active-view>`, which is set before first paint, so a deep
+     link never flashes the wrong tab while the island hydrates. */
+  .tab {
+    margin-top: 4px;
+    padding: 4px 16px;
+    border: 1px solid var(--ink);
+    background: var(--mid);
+    color: var(--ink-muted);
+    font-size: 13px;
+  }
+
+  .tab:hover {
+    background: var(--face-light);
+  }
+
+  html[data-active-view='resume'] #tab-resume,
+  html[data-active-view='projects'] #tab-projects,
+  html[data-active-view='terminal'] #tab-terminal {
+    position: relative;
+    margin-top: 0;
+    margin-bottom: -1px;
+    background: var(--face);
+    color: var(--ink);
+    border-bottom-color: var(--face);
+  }
+
   /* Terminal face: CRT phosphor on black, with a scanline overlay. */
   .crt {
     position: relative;

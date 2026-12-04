@@ -91,6 +91,17 @@ const websiteJsonLd = {
       type="application/ld+json"
       set:html={JSON.stringify(websiteJsonLd)}
     />
+    <script is:inline>
+      // Publish the requested view on <html> before first paint, so the tab
+      // strip's active state is correct even before the island hydrates.
+      (() => {
+        const candidate = new URLSearchParams(location.search).get('view');
+        const view = ['resume', 'projects', 'terminal'].includes(candidate)
+          ? candidate
+          : 'resume';
+        document.documentElement.dataset.activeView = view;
+      })();
+    </script>
   </head>
   <body>
     <MenuBar />

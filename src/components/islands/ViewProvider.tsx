@@ -36,6 +36,9 @@ export default function ViewProvider() {
     viewStore.set(view);
     setActiveView(view);
     window.dispatchEvent(new CustomEvent('viewchange', { detail: view }));
+    // Only a user-initiated change scrolls to the top; history navigation
+    // keeps the browser's own scroll restoration.
+    window.scrollTo(0, 0);
   };
 
   return <ViewTabs activeView={activeView} onViewChange={handleViewChange} />;

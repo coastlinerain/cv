@@ -1,5 +1,4 @@
 import { useCallback, useRef, type KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { cn } from '@/lib/utils';
 import type { View } from '@/lib/viewState';
 
 export interface Props {
@@ -79,12 +78,7 @@ export default function ViewTabs({ activeView, onViewChange }: Props) {
             tabIndex={isActive ? 0 : -1}
             onClick={() => onViewChange(view)}
             onKeyDown={(event) => handleKeyDown(event, index)}
-            className={cn(
-              'border border-ink px-4 py-1 text-[13px]',
-              isActive
-                ? 'relative -mb-px border-b-face bg-face text-ink'
-                : 'mt-1 bg-mid text-ink-muted hover:bg-face-light',
-            )}
+            className="tab"
           >
             {LABELS[view]}
           </button>

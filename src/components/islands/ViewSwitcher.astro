@@ -18,7 +18,7 @@ const { projects, cards } = Astro.props;
 const activeView: ViewType = viewStore.get();
 ---
 
-<div id="view-switcher" data-active-view={activeView}>
+<div id="view-switcher">
   <div
     role="tabpanel"
     id="panel-resume"
@@ -60,15 +60,8 @@ const activeView: ViewType = viewStore.get();
 
       const views = ['resume', 'projects', 'terminal'];
 
-      function parseView() {
-        const candidate = new URLSearchParams(window.location.search).get(
-          'view',
-        );
-        return views.includes(candidate) ? candidate : 'resume';
-      }
-
       function showView(view) {
-        root.dataset.activeView = view;
+        document.documentElement.dataset.activeView = view;
 
         root.querySelectorAll('[data-view]').forEach((el) => {
           el.hidden = true;
@@ -78,13 +71,13 @@ const activeView: ViewType = viewStore.get();
         if (activeEl) activeEl.hidden = false;
       }
 
-      // Run before hydration so a `?view=` deep link never flashes the résumé.
-      showView(parseView());
+      // `<html data-active-view>` was set in <head> before first paint.
+      const initial = document.documentElement.dataset.activeView;
+      showView(views.includes(initial) ? initial : 'resume');
 
       window.addEventListener('viewchange', (event) => {
         if (event && event.detail) {
           showView(event.detail);
-          window.scrollTo(0, 0);
         }
       });
     })();
