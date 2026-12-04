@@ -14,16 +14,9 @@ const ascii = [
   '  > session: 0x00FF88 :: operator welcome',
 ].join('\n');
 
-const playlist = [
-  ['01', 'Kraftwerk — The Robots', 'booting the mainframe'],
-  ['02', 'Daft Punk — Harder Better Faster Stronger', 'pump those bits'],
-  ['03', 'Kavinsky — Nightcall', 'driving through the subnet'],
-  ['04', 'Aphex Twin — Windowlicker', 'when the shaders compile'],
-  ['05', 'Vangelis — Blade Runner Blues', 'end of the sprint'],
-];
 
 const humor = [
-  'There are 10 kinds of people: those who understand binary, and those who',
+  '// There are 10 kinds of people: those who understand binary, and those who',
   'have a social life.',
   '',
   "// I'd tell you a UDP joke, but you might not get it.",
@@ -41,21 +34,6 @@ const humor = [
     <pre
       class="ascii mt-4 overflow-x-auto text-[14px] text-ink">{ascii}</pre
     >
-
-    <p class="m-0 mt-8 text-[13px] text-ink-muted">
-      // now playing — boot soundtrack
-    </p>
-    <ul class="m-0 mt-3 list-none space-y-1 p-0 text-[13px] text-ink-muted">
-      {
-        playlist.map(([track, title, note]) => (
-          <li class="flex items-baseline gap-3">
-            <span class="font-mono text-ink">{track}</span>
-            <span class="text-ink">{title}</span>
-            <span class="text-ink-muted">// {note}</span>
-          </li>
-        ))
-      }
-    </ul>
 
     <p class="m-0 mt-8 text-[13px] text-ink-muted">// /dev/humor</p>
     <pre
