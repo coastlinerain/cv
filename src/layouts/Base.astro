@@ -5,15 +5,28 @@ import '../styles/fonts.css';
 import '../styles/global.css';
 import departureMonoUrl from '../assets/fonts/DepartureMono-1.500.woff2?url';
 import ShaderBackground from '../components/islands/ShaderBackground';
-import MenuBar from '../components/ui/MenuBar.astro';
+import ScreenBar from '../components/ui/ScreenBar.astro';
+import IconRail from '../components/ui/IconRail.astro';
 import { SITE_OWNER } from '../lib/site';
 
 interface Props {
   title: string;
   description: string;
+  /** Render a bare page with no screen bar or icon rail (the 404 joke). */
+  bare?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, bare = false } = Astro.props;
+
+const path = Astro.url.pathname;
+const current =
+  path === '/'
+    ? 'resume'
+    : path.startsWith('/projects')
+      ? 'projects'
+      : path.startsWith('/tty')
+        ? 'tty'
+        : undefined;
 
 const site = Astro.site;
 const canonicalURL = site ? new URL(Astro.url.pathname, site) : undefined;
@@ -113,18 +126,16 @@ const websiteJsonLd = {
       })();
     </script>
   </head>
-  <body>
-    <MenuBar />
+  <body class:list={['shell', bare && 'shell--bare']}>
+    <a class="skip-link" href="#content">Skip to content</a>
 
-    <!-- Fixed shader canvas (-z-10) is the desktop wallpaper. The window is
-         opaque, so no scrim is needed: the desktop stays visible in the
-         margins around the window. -->
+    {!bare && <ScreenBar current={current} />}
+    {!bare && <IconRail current={current} />}
+
+    <!-- Decorative canvas; retired with the Platinum shader. -->
     <ShaderBackground client:idle />
 
-    <main
-      id="content"
-      class="relative z-0 px-2 pb-8 pt-4 sm:px-6 sm:pb-12 sm:pt-6"
-    >
+    <main id="content" class="screen">
       <slot />
     </main>
 

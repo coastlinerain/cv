@@ -40,3 +40,42 @@ test('window uses a 2px outline, hard shadow, and status line', async ({
     'Workbench 39.106',
   );
 });
+
+for (const path of ['/', '/projects', '/tty', '/secret']) {
+  test(`shell is present on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByTestId('screen-bar')).toBeVisible();
+    await expect(page.getByTestId('icon-rail')).toBeVisible();
+    await expect(page.getByTestId('icon-rail').getByRole('link')).toHaveCount(
+      5,
+    );
+  });
+}
+
+test('rail marks the current route', async ({ page }) => {
+  await page.goto('/projects');
+  await expect(
+    page.getByTestId('icon-rail').getByRole('link', { name: 'Projects' }),
+  ).toHaveAttribute('aria-current', 'page');
+});
+
+test('clock fills in after hydration', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByLabel('Local time')).toHaveText(/^\d{2}:\d{2}$/);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('rail navigation works and the clock shows a placeholder', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.getByLabel('Local time')).toHaveText('--:--');
+    await page
+      .getByTestId('icon-rail')
+      .getByRole('link', { name: 'Projects' })
+      .click();
+    await expect(page).toHaveURL('/projects');
+  });
+});

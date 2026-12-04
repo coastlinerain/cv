@@ -27,12 +27,14 @@ test('no interactive chrome has a rounded corner', async ({ page }) => {
   expect(radii).toEqual([]);
 });
 
-test('menu bar is present on every route', async ({ page }) => {
+test('screen bar is present on every shell route', async ({ page }) => {
   for (const path of ['/', '/projects', '/tty', '/this-does-not-exist']) {
     await page.goto(path);
-    await expect(page.getByTestId('menu-bar')).toBeVisible();
+    await expect(page.getByTestId('screen-bar')).toBeVisible();
     await expect(
-      page.getByTestId('menu-bar').getByRole('link', { name: 'Projects' }),
+      page.getByTestId('screen-bar').getByRole('link', {
+        name: 'CoastlineRain',
+      }),
     ).toBeVisible();
   }
 });
@@ -123,7 +125,7 @@ test('terminal view is a CRT panel inside a Workbench window', async ({
 test('/projects is not a dead end', async ({ page }) => {
   await page.goto('/projects');
   await expect(
-    page.getByTestId('menu-bar').getByRole('link', { name: 'CoastlineRain' }),
+    page.getByTestId('screen-bar').getByRole('link', { name: 'CoastlineRain' }),
   ).toBeVisible();
 });
 
@@ -135,10 +137,10 @@ test('404 renders legible ASCII', async ({ page }) => {
   expect(art?.trim().split('\n')).toHaveLength(5);
 });
 
-test('secret pages keep the menu bar', async ({ page }) => {
+test('secret pages keep the screen bar', async ({ page }) => {
   for (const path of ['/secret', '/Sup3r_s3Cr3T_p4G3']) {
     await page.goto(path);
-    await expect(page.getByTestId('menu-bar')).toBeVisible();
+    await expect(page.getByTestId('screen-bar')).toBeVisible();
   }
 });
 
@@ -180,12 +182,9 @@ test('320px has no horizontal overflow and keeps a window margin', async ({
     .getByTestId('window')
     .evaluate((el) => el.getBoundingClientRect().left);
   expect(margin).toBeGreaterThanOrEqual(8);
-  await page
-    .getByTestId('menu-bar')
-    .getByText('Menu', { exact: true })
-    .click();
+  await expect(page.getByTestId('screen-bar')).toBeVisible();
   await expect(
-    page.getByTestId('menu-bar').getByRole('link', { name: 'Projects' }),
+    page.getByTestId('icon-rail').getByRole('link', { name: 'Projects' }),
   ).toBeVisible();
 });
 

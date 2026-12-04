@@ -1,0 +1,193 @@
+---
+type Variant = 'resume' | 'projects' | 'tty' | 'contact' | 'trash';
+
+interface Props {
+  variant: Variant;
+  label: string;
+  href: string;
+  current?: boolean;
+}
+
+const { variant, label, href, current = false } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['desktop-icon', `desktop-icon--${variant}`]}
+  aria-current={current ? 'page' : undefined}
+>
+  <span class="desktop-icon__art" aria-hidden="true">
+    <span class="desktop-icon__glyph"></span>
+  </span>
+  <span class="icon-label">{label}</span>
+</a>
+
+<style>
+  .desktop-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 64px;
+    color: var(--desktop-ink);
+    text-decoration: none;
+  }
+
+  .desktop-icon__art {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+  }
+
+  .desktop-icon__glyph {
+    position: relative;
+    display: block;
+    width: 40px;
+    height: 40px;
+    background: var(--chrome);
+    border: 2px solid var(--ink);
+  }
+
+  .icon-label {
+    padding: 1px 4px;
+    color: var(--desktop-ink);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .desktop-icon:hover .icon-label,
+  .desktop-icon:focus-visible .icon-label,
+  .desktop-icon[aria-current='page'] .icon-label {
+    background: var(--selection);
+    color: var(--selection-fg);
+  }
+
+  /* Résumé — page with ruled lines and a folded corner. */
+  .desktop-icon--resume .desktop-icon__glyph::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 7px;
+    left: 7px;
+    height: 2px;
+    background: var(--ink);
+    box-shadow:
+      0 6px 0 var(--ink),
+      0 12px 0 var(--ink);
+  }
+
+  .desktop-icon--resume .desktop-icon__glyph::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    background: var(--amber);
+    border-bottom: 2px solid var(--ink);
+    border-left: 2px solid var(--ink);
+  }
+
+  /* Projects — drawer with an amber label tab. */
+  .desktop-icon--projects .desktop-icon__glyph::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 6px;
+    width: 14px;
+    height: 4px;
+    background: var(--amber);
+    border: 2px solid var(--ink);
+  }
+
+  .desktop-icon--projects .desktop-icon__glyph::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    right: 6px;
+    bottom: 7px;
+    left: 6px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+  }
+
+  /* tty — monitor with a phosphor caret. */
+  .desktop-icon--tty .desktop-icon__glyph::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    right: 5px;
+    left: 5px;
+    height: 22px;
+    background: var(--crt-bg);
+    border: 2px solid var(--ink);
+  }
+
+  .desktop-icon--tty .desktop-icon__glyph::after {
+    content: '>';
+    position: absolute;
+    top: 9px;
+    left: 9px;
+    color: var(--phosphor);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  /* Contact — envelope with an amber flap. */
+  .desktop-icon--contact .desktop-icon__glyph::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    right: 4px;
+    bottom: 9px;
+    left: 4px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+  }
+
+  .desktop-icon--contact .desktop-icon__glyph::after {
+    content: '';
+    position: absolute;
+    top: 13px;
+    left: 10px;
+    width: 16px;
+    height: 16px;
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    background: var(--amber);
+    transform: rotate(45deg);
+  }
+
+  /* Trash — bin with an amber lid. */
+  .desktop-icon--trash .desktop-icon__glyph::before {
+    content: '';
+    position: absolute;
+    right: 9px;
+    bottom: 5px;
+    left: 9px;
+    height: 22px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+  }
+
+  .desktop-icon--trash .desktop-icon__glyph::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    right: 6px;
+    left: 6px;
+    height: 4px;
+    background: var(--amber);
+    border: 2px solid var(--ink);
+  }
+
+  @media (max-width: 899px) {
+    .desktop-icon {
+      width: 56px;
+      flex: 0 0 auto;
+    }
+  }
+</style>

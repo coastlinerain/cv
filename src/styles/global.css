@@ -81,10 +81,15 @@ body {
   color: var(--ink);
 }
 
-/* Classic keyboard ring — dotted, never a glow */
+/* Keyboard ring — 2px solid, surface-aware. */
 :where(a, button, input, summary, [tabindex]):focus-visible {
-  outline: 1px dotted var(--ink);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
+}
+
+.icon-rail :focus-visible,
+.skip-link:focus-visible {
+  outline-color: var(--desktop-ink);
 }
 
 /* High contrast / forced colors mode */
@@ -297,5 +302,73 @@ body {
       opacity: 0;
       transform: translateY(8px);
     }
+  }
+}
+
+/* ── Desktop shell ─────────────────────────────────────────────────── */
+body.shell {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+  background-color: var(--desktop);
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--desktop) 0 14px,
+    var(--desktop-band) 14px 16px
+  );
+}
+
+body.shell--bare {
+  display: block;
+  background: var(--crt-bg);
+}
+
+.screen {
+  grid-column: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 40px 32px 64px;
+}
+
+body.shell--bare .screen {
+  max-width: none;
+  padding: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 6px 10px;
+  background: var(--chrome);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.clock {
+  margin-left: auto;
+  min-width: 5ch;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (max-width: 899px) {
+  body.shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .screen {
+    grid-column: 1;
+    padding: 20px 12px 40px;
   }
 }
