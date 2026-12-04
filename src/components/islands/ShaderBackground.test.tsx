@@ -17,6 +17,7 @@ vi.stubGlobal('cancelAnimationFrame', () => {});
 
 /** Minimal WebGL stub: enough for the compile/bind/draw call sequence. */
 function createFakeGl() {
+  const uniform1f = vi.fn();
   const uniform3f = vi.fn();
   const drawArrays = vi.fn();
   const gl = {
@@ -50,14 +51,19 @@ function createFakeGl() {
     clearColor: vi.fn(),
     clear: vi.fn(),
     useProgram: vi.fn(),
-    uniform1f: vi.fn(),
+    uniform1f,
     uniform2f: vi.fn(),
     uniform3f,
     drawArrays,
     deleteBuffer: vi.fn(),
     deleteProgram: vi.fn(),
   };
-  return { gl: gl as unknown as WebGLRenderingContext, uniform3f, drawArrays };
+  return {
+    gl: gl as unknown as WebGLRenderingContext,
+    uniform1f,
+    uniform3f,
+    drawArrays,
+  };
 }
 
 describe('ShaderBackground', () => {
@@ -70,8 +76,8 @@ describe('ShaderBackground', () => {
     expect(canvas).toHaveClass('fixed');
   });
 
-  it('draws with the active demo tint (#0a84ff for the default grid)', () => {
-    const { gl, uniform3f, drawArrays } = createFakeGl();
+  it('draws with the dither-dark substrate (#1B1B1B) and 4×4 default', () => {
+    const { gl, uniform1f, uniform3f, drawArrays } = createFakeGl();
     getContextSpy.mockReturnValue(gl);
     rafCallback = null;
 
@@ -86,10 +92,11 @@ describe('ShaderBackground', () => {
     expect(drawArrays).toHaveBeenCalledWith(gl.TRIANGLES, 0, 6);
     expect(uniform3f).toHaveBeenCalledWith(
       expect.anything(),
-      0x0a / 255,
-      0x84 / 255,
-      0xff / 255,
+      0x1b / 255,
+      0x1b / 255,
+      0x1b / 255,
     );
+    expect(uniform1f).toHaveBeenCalledWith(expect.anything(), 4);
   });
 
   it('draws a single static frame and never schedules RAF under reduced motion', () => {

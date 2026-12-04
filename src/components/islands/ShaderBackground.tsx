@@ -6,30 +6,35 @@ import {
 } from '@/lib/shader';
 import {
   BG_COLOR,
-  DEFAULT_DEMO_COLOR,
   DEFAULT_DEMO_ID,
+  DITHER_DARK,
+  DITHER_LIGHT,
   SHADER_DEMOS,
   type ShaderDemo,
 } from '@/lib/shaders';
-import gridStaticSource from '@/styles/shaders/grid-static.glsl?raw';
+import platinumSource from '@/styles/shaders/platinum.glsl?raw';
 
-const SCANLINE_INTENSITY = 0.4;
+const SCANLINE_PITCH = 3;
+const SCANLINE_ALPHA = 0.1;
+const MOIRE_ANGLE = 45;
+const REFRESH_SPEED = 0.12;
+const VIGNETTE = 0.25;
+const FLICKER = 0.02;
 const MAX_DPR = 2;
 const MOBILE_MAX_DPR = 1.5;
 const MOBILE_BREAKPOINT = 768;
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 /**
- * Production default demo. `import.meta.env.DEV` is a build-time literal, so
- * the `SHADER_DEMOS` lookup below folds away in `astro build`; keeping this
- * constant here mirrors `SHADER_DEMOS[0]` and lets Rollup tree-shake the
- * matrix/phosphor sources out of the production bundle.
+ * Production default. `import.meta.env.DEV` is a build-time literal, so the
+ * `SHADER_DEMOS` lookup below folds away in `astro build`; keeping this
+ * constant here mirrors `SHADER_DEMOS[0]` and lets Rollup drop the registry.
  */
 const DEFAULT_DEMO: ShaderDemo = {
   id: DEFAULT_DEMO_ID,
-  label: 'Grid (static)',
-  color: DEFAULT_DEMO_COLOR,
-  source: gridStaticSource,
+  label: 'Platinum',
+  ditherSize: 4,
+  source: platinumSource,
 };
 
 /**
@@ -47,10 +52,11 @@ function hexToRgb(hex: string): [number, number, number] {
   ];
 }
 
-// Palette base as normalized RGB: the WebGL clear color *and* the `uBgColor`
-// substrate uniform, so the canvas never flashes white and the shader's empty
-// pixels match `html`'s background on rubber-band overscroll.
+// The WebGL clear color and the shader's substrate, so the canvas never
+// flashes and its empty pixels match `html`'s desktop base.
 const BG_COLOR_RGB = hexToRgb(BG_COLOR);
+const DITHER_DARK_RGB = hexToRgb(DITHER_DARK);
+const DITHER_LIGHT_RGB = hexToRgb(DITHER_LIGHT);
 
 function supportsReducedMotionQuery(): boolean {
   return (
@@ -73,9 +79,7 @@ function getReducedMotionSnapshot(): boolean {
 
 /**
  * Local `prefers-reduced-motion` hook backed by `matchMedia` (no Framer Motion
- * import: the background is plain WebGL and should stay lightweight). The
- * server snapshot is `false`; React re-renders after hydration if the client
- * prefers reduced motion, without a hydration mismatch.
+ * import: the background is plain WebGL and should stay lightweight).
  */
 function useReducedMotion(): boolean {
   return useSyncExternalStore(
@@ -86,8 +90,9 @@ function useReducedMotion(): boolean {
 }
 
 /**
- * Fixed, full-viewport WebGL background rendered on every route. Compiles the
- * active shader demo and animates it with `requestAnimationFrame`.
+ * Fixed, full-viewport WebGL desktop rendered on every route. Draws the
+ * Platinum Dither CRT: an ordered-dither gray pattern with slow moiré,
+ * scanlines, a rolling refresh bar, vignette, and flicker.
  *
  * Adaptive/graceful:
  * - pauses the RAF loop while `document.hidden`;
@@ -95,9 +100,6 @@ function useReducedMotion(): boolean {
  * - caps the device pixel ratio (2, or 1.5 on small screens);
  * - renders just the empty (decorative) canvas when WebGL or shader
  *   compilation is unavailable, never throwing.
- *
- * In development `[` / `]` cycle the demos and `d` resets to the default; the
- * switcher and its corner indicator are dead-code-eliminated in production.
  */
 export default function ShaderBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -143,13 +145,15 @@ export default function ShaderBackground() {
 
     const uTime = getUniformLocation(gl, program, 'uTime');
     const uResolution = getUniformLocation(gl, program, 'uResolution');
-    const uGridColor = getUniformLocation(gl, program, 'uGridColor');
-    const uBgColor = getUniformLocation(gl, program, 'uBgColor');
-    const uScanlineIntensity = getUniformLocation(
-      gl,
-      program,
-      'uScanlineIntensity',
-    );
+    const uDitherDark = getUniformLocation(gl, program, 'uDitherDark');
+    const uDitherLight = getUniformLocation(gl, program, 'uDitherLight');
+    const uDitherSize = getUniformLocation(gl, program, 'uDitherSize');
+    const uMoireAngle = getUniformLocation(gl, program, 'uMoireAngle');
+    const uScanlinePitch = getUniformLocation(gl, program, 'uScanlinePitch');
+    const uScanlineAlpha = getUniformLocation(gl, program, 'uScanlineAlpha');
+    const uRefreshSpeed = getUniformLocation(gl, program, 'uRefreshSpeed');
+    const uVignette = getUniformLocation(gl, program, 'uVignette');
+    const uFlicker = getUniformLocation(gl, program, 'uFlicker');
 
     // Fullscreen quad (two triangles) in clip space.
     const buffer = gl.createBuffer();
@@ -166,7 +170,6 @@ export default function ShaderBackground() {
       gl.vertexAttribPointer(aPosition, 2, gl.FLOAT, false, 0, 0);
     }
 
-    const gridColor = hexToRgb(activeDemo.color);
     let elapsedMs = 0;
     let lastTimestamp: number | null = null;
     let rafId = 0;
@@ -191,17 +194,28 @@ export default function ShaderBackground() {
       gl.useProgram(program);
       if (uTime) gl.uniform1f(uTime, timeSeconds);
       if (uResolution) gl.uniform2f(uResolution, width, height);
-      if (uGridColor)
-        gl.uniform3f(uGridColor, gridColor[0], gridColor[1], gridColor[2]);
-      if (uBgColor)
+      if (uDitherDark)
         gl.uniform3f(
-          uBgColor,
-          BG_COLOR_RGB[0],
-          BG_COLOR_RGB[1],
-          BG_COLOR_RGB[2],
+          uDitherDark,
+          DITHER_DARK_RGB[0],
+          DITHER_DARK_RGB[1],
+          DITHER_DARK_RGB[2],
         );
-      if (uScanlineIntensity)
-        gl.uniform1f(uScanlineIntensity, SCANLINE_INTENSITY);
+      if (uDitherLight)
+        gl.uniform3f(
+          uDitherLight,
+          DITHER_LIGHT_RGB[0],
+          DITHER_LIGHT_RGB[1],
+          DITHER_LIGHT_RGB[2],
+        );
+      if (uDitherSize) gl.uniform1f(uDitherSize, activeDemo.ditherSize);
+      if (uMoireAngle) gl.uniform1f(uMoireAngle, MOIRE_ANGLE);
+      if (uScanlinePitch)
+        gl.uniform1f(uScanlinePitch, SCANLINE_PITCH * dpr);
+      if (uScanlineAlpha) gl.uniform1f(uScanlineAlpha, SCANLINE_ALPHA);
+      if (uRefreshSpeed) gl.uniform1f(uRefreshSpeed, REFRESH_SPEED);
+      if (uVignette) gl.uniform1f(uVignette, VIGNETTE);
+      if (uFlicker) gl.uniform1f(uFlicker, reduceMotion ? 0 : FLICKER);
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
@@ -244,7 +258,7 @@ export default function ShaderBackground() {
       else startLoop();
     }
 
-    // On `demoId`/tint/reduced-motion change React runs this cleanup first,
+    // On `demoId`/reduced-motion change React runs this cleanup first,
     // releasing the program + buffer before the effect recompiles.
     return () => {
       disposed = true;
@@ -254,7 +268,7 @@ export default function ShaderBackground() {
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
     };
-  }, [activeDemo.source, activeDemo.color, reduceMotion]);
+  }, [activeDemo.source, activeDemo.ditherSize, reduceMotion]);
 
   // Dev-only demo switcher: `[` previous, `]` next, `d` reset to default.
   // Gated by `import.meta.env.DEV` so the listener is dead-code-eliminated.
@@ -311,7 +325,7 @@ export default function ShaderBackground() {
         className="pointer-events-none fixed inset-0 -z-10 h-full w-full"
       />
       {import.meta.env.DEV && (
-        <div className="pointer-events-none fixed bottom-2 left-2 z-50 select-none font-mono text-xs text-muted opacity-70">
+        <div className="pointer-events-none fixed bottom-2 left-2 z-50 select-none font-mono text-xs text-ink-muted opacity-70">
           demo {demoIndex + 1}/{demoCount} · {demoId}
         </div>
       )}

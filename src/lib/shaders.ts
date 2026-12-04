@@ -1,63 +1,34 @@
-import gridStatic from '@/styles/shaders/grid-static.glsl?raw';
-import matrixRain from '@/styles/shaders/matrix-rain.glsl?raw';
-import phosphor from '@/styles/shaders/phosphor.glsl?raw';
+import platinum from '@/styles/shaders/platinum.glsl?raw';
+import { palette } from './theme';
 
 /**
- * A single selectable hero shader demo: a stable `id` used for lookup and
- * persistence, a human-readable `label` for the dev switcher UI, a `color`
- * tint (hex) fed to the fragment shader's `uGridColor` uniform, and the raw
- * GLSL fragment `source` (imported via Vite's `?raw` suffix).
+ * A selectable desktop variant. All variants share one fragment source; only
+ * the ordered-dither cell size changes.
  */
 export interface ShaderDemo {
   id: string;
   label: string;
-  color: string;
+  /** Bayer matrix size in device pixels: 2, 4, or 8. */
+  ditherSize: number;
+  /** Raw GLSL fragment source (imported via Vite's `?raw`). */
   source: string;
 }
 
-/**
- * The demo rendered by default before the user cycles to another variant.
- */
-export const DEFAULT_DEMO_ID = 'grid-static';
+/** The variant rendered by default. */
+export const DEFAULT_DEMO_ID = 'platinum';
 
-/**
- * Tint of the production default demo (`grid-static`), shared with
- * `ShaderBackground`'s folded-away `DEFAULT_DEMO` constant so the hex lives in
- * exactly one place.
- */
-export const DEFAULT_DEMO_COLOR = '#0a84ff';
+/** Clear colour / substrate, matching `html`'s desktop base. */
+export const BG_COLOR = palette.desktop;
 
-/**
- * Palette base (`--color-bg`). The shader substrate, the WebGL clear color and
- * the CSS scrim all start from this value, so overscroll/edges never show a
- * lighter band over `html`'s background.
- */
-export const BG_COLOR = '#0a0c14';
+/** The two grays the ordered dither mixes between. */
+export const DITHER_DARK = palette.ditherDark;
+export const DITHER_LIGHT = palette.ditherLight;
 
-/**
- * The ordered set of hero shader demos available to the dev-only switcher.
- * Each entry's `source` is a fragment shader honoring the shared uniform
- * contract: `uTime`, `uResolution`, `uGridColor`, `uBgColor`,
- * `uScanlineIntensity`.
- * `color` is the per-variant tint (Aqua blue / terminal green / phosphor teal).
- */
+/** Scanline tint. */
+export const PHOSPHOR = palette.phosphor;
+
 export const SHADER_DEMOS: ShaderDemo[] = [
-  {
-    id: 'grid-static',
-    label: 'Grid (static)',
-    color: DEFAULT_DEMO_COLOR,
-    source: gridStatic,
-  },
-  {
-    id: 'matrix-rain',
-    label: 'Matrix Rain',
-    color: '#00ff88',
-    source: matrixRain,
-  },
-  {
-    id: 'phosphor',
-    label: 'Phosphor',
-    color: '#2dd4bf',
-    source: phosphor,
-  },
+  { id: 'platinum', label: 'Platinum', ditherSize: 4, source: platinum },
+  { id: 'coarse', label: 'Coarse dither', ditherSize: 2, source: platinum },
+  { id: 'fine', label: 'Fine dither', ditherSize: 8, source: platinum },
 ];
