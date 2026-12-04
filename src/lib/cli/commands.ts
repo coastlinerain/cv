@@ -121,9 +121,11 @@ function runLs(ctx: CommandContext, args: string): CommandResult {
     return { output: [`ls: not a directory: ${input}`] };
   }
   return {
-    output: node.children.map((child) =>
-      child.type === 'dir' ? `${child.name}/` : child.name,
-    ),
+    output: node.children
+      .filter((child) => !child.name.startsWith('.'))
+      .map((child) =>
+        child.type === 'dir' ? `${child.name}/` : child.name,
+      ),
   };
 }
 

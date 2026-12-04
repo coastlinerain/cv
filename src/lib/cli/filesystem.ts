@@ -75,6 +75,17 @@ function toFrontmatter(project: Project): string {
 }
 
 /**
+ * The joke in `.secret.txt`. Kept short so it reads in one terminal screen;
+ * plain `ls` hides it and only `ls -a` reveals it.
+ */
+const SECRET_CONTENT = [
+  'Congratulations, you ran `ls -a`.',
+  '',
+  'This file is 0 bytes of secrecy. The actual secret',
+  'is a secret page, and you are reading the wrong one.',
+].join('\n');
+
+/**
  * Build the virtual filesystem root. The root has three directories —
  * `projects/`, `skills/`, and `about/` — and each project becomes a `.md` file
  * inside `projects/` whose name is the kebab-cased title and whose content is
@@ -94,6 +105,7 @@ export function createFilesystem(projects: Project[]): DirectoryNode {
       { type: 'dir', name: 'projects', children: projectFiles },
       { type: 'dir', name: 'skills', children: [] },
       { type: 'dir', name: 'about', children: [] },
+      { type: 'file', name: '.secret.txt', content: SECRET_CONTENT },
     ],
   };
 }

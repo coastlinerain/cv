@@ -80,3 +80,25 @@ describe('resolvePath', () => {
     expect(resolvePath(root, '/')).toBe(root);
   });
 });
+
+describe('hidden dotfile', () => {
+  it('includes the hidden dotfile at the root', () => {
+    const root = createFilesystem([]);
+    expect(root.children.map((child) => child.name)).toContain('.secret.txt');
+  });
+
+  it('gives the dotfile the exact joke', () => {
+    const root = createFilesystem([]);
+    const node = resolvePath(root, '/.secret.txt');
+    expect(node?.type).toBe('file');
+    if (node?.type !== 'file') throw new Error('expected a file');
+    expect(node.content).toBe(
+      [
+        'Congratulations, you ran `ls -a`.',
+        '',
+        'This file is 0 bytes of secrecy. The actual secret',
+        'is a secret page, and you are reading the wrong one.',
+      ].join('\n'),
+    );
+  });
+});
