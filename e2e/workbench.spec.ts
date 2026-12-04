@@ -221,7 +221,7 @@ test('terminal keeps the CRT at 16px with a faint scanline', async ({
 });
 
 test('no text renders below 12px', async ({ page }) => {
-  for (const path of ['/', '/projects', '/projects/project-1', '/tty', '/secret']) {
+  for (const path of ['/', '/about', '/projects', '/projects/project-1', '/tty', '/secret']) {
     await page.goto(path);
     const smallest = await page.evaluate(() => {
       const sizes = [...document.querySelectorAll('body *')]
@@ -274,18 +274,22 @@ test('about icon navigates and marks itself current', async ({ page }) => {
   );
 });
 
-test('mobile rail shows six icons in a 3x2 grid', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto('/');
-  const items = page.getByTestId('icon-rail').getByRole('listitem');
-  await expect(items).toHaveCount(6);
-  const tops = await items.evaluateAll((els) =>
-    els.map((el) => Math.round(el.getBoundingClientRect().top)),
-  );
-  expect(new Set(tops).size).toBe(2);
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    ),
-  ).toBeLessThanOrEqual(1);
-});
+for (const width of [320, 360]) {
+  test(`mobile rail shows six icons in a 3x2 grid at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const items = page.getByTestId('icon-rail').getByRole('listitem');
+    await expect(items).toHaveCount(6);
+    const tops = await items.evaluateAll((els) =>
+      els.map((el) => Math.round(el.getBoundingClientRect().top)),
+    );
+    expect(new Set(tops).size).toBe(2);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      ),
+    ).toBeLessThanOrEqual(1);
+  });
+}
