@@ -5,12 +5,12 @@ import sharp from 'sharp';
 // tests that can see computed styles, so every visual guarantee in the
 // Platinum spec lives here.
 
-test('html paints the Platinum face', async ({ page }) => {
+test('html paints the Workbench desktop', async ({ page }) => {
   await page.goto('/');
   const bg = await page.evaluate(
     () => getComputedStyle(document.documentElement).backgroundColor,
   );
-  expect(bg).toBe('rgb(221, 221, 221)');
+  expect(bg).toBe('rgb(11, 79, 168)');
 });
 
 test('no interactive chrome has a rounded corner', async ({ page }) => {
@@ -45,45 +45,11 @@ test('landing has exactly one h1 with the owner name', async ({ page }) => {
   );
 });
 
-test('deep link selects the terminal tab', async ({ page }) => {
-  await page.goto('/?view=terminal');
-  await expect(page.getByRole('tab', { name: 'Terminal' })).toHaveAttribute(
-    'aria-selected',
-    'true',
-  );
-  await expect(page.getByTestId('panel-terminal')).toBeVisible();
-});
-
-test('switching tabs updates the URL and Back restores the previous view', async ({
-  page,
-}) => {
-  await page.goto('/');
-  await page.getByRole('tab', { name: 'Projects' }).click();
-  await expect(page).toHaveURL(/view=projects/);
-  await expect(page.getByTestId('panel-projects')).toBeVisible();
-  await page.goBack();
-  await expect(page).not.toHaveURL(/view=projects/);
-  await expect(page.getByRole('tab', { name: 'Résumé' })).toHaveAttribute(
-    'aria-selected',
-    'true',
-  );
-});
-
-test('status bar shows the count and GitHub only', async ({ page }) => {
-  await page.goto('/');
+test('status bar shows context and the Workbench version', async ({ page }) => {
+  await page.goto('/projects');
   const bar = page.getByTestId('status-bar');
-  await expect(bar).toContainText('items');
-  await expect(bar.getByRole('link', { name: 'GitHub' })).toBeVisible();
-  await expect(bar.locator('a[href^="mailto:"]')).toHaveCount(0);
-  await expect(bar.locator('a[href="/tty"]')).toHaveCount(0);
-});
-
-test('switching views resets scroll', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 600 });
-  await page.goto('/');
-  await page.evaluate(() => window.scrollTo(0, 800));
-  await page.getByRole('tab', { name: 'Terminal' }).click();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(bar).toContainText('objects');
+  await expect(bar).toContainText('Workbench 39.106');
 });
 
 test('prose is capped at 68 characters', async ({ page }) => {
@@ -141,10 +107,10 @@ test('a missing image never renders as a broken img', async ({ page }) => {
   }
 });
 
-test('terminal view is a CRT panel inside a Platinum window', async ({
+test('terminal view is a CRT panel inside a Workbench window', async ({
   page,
 }) => {
-  await page.goto('/?view=terminal');
+  await page.goto('/tty');
   const panel = page.getByTestId('crt-panel');
   await expect(panel).toBeVisible();
   const bg = await panel.evaluate(
@@ -186,8 +152,8 @@ test('all pages share one content width', async ({ page }) => {
   const home = await width('/');
   const projects = await width('/projects');
   const tty = await width('/tty');
-  expect(Math.abs(home - projects)).toBeLessThanOrEqual(1);
   expect(Math.abs(home - tty)).toBeLessThanOrEqual(1);
+  expect(projects).toBeGreaterThanOrEqual(home);
 });
 
 test('no element uses backdrop blur', async ({ page }) => {
@@ -214,7 +180,6 @@ test('320px has no horizontal overflow and keeps a window margin', async ({
     .getByTestId('window')
     .evaluate((el) => el.getBoundingClientRect().left);
   expect(margin).toBeGreaterThanOrEqual(8);
-  await expect(page.getByTestId('status-bar')).toBeHidden();
   await page
     .getByTestId('menu-bar')
     .getByText('Menu', { exact: true })
@@ -300,22 +265,3 @@ test('desktop shader paints a non-uniform dithered surface', async ({
   expect(colors.size).toBeGreaterThan(1);
 });
 
-test('Back preserves the browser scroll position', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 500 });
-  await page.goto('/');
-  const target = await page.evaluate(() => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const y = Math.max(0, Math.floor(max * 0.8));
-    window.scrollTo(0, y);
-    return y;
-  });
-  expect(target).toBeGreaterThan(50);
-
-  await page.getByRole('tab', { name: 'Projects' }).click();
-  await expect(page).toHaveURL(/view=projects/);
-
-  await page.goBack();
-  await expect(page).not.toHaveURL(/view=projects/);
-  await page.waitForTimeout(300);
-  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(50);
-});

@@ -18,7 +18,7 @@ const cards = await buildCards(entries);
   title={`${SITE_OWNER.name} — ${SITE_OWNER.jobTitle}`}
   description={`Portfolio of ${SITE_OWNER.name}, a ${SITE_OWNER.jobTitle.toLowerCase()} building things for the web.`}
 >
-  <Window title="CoastlineRain" projectCount={projects.length}>
+  <Window title="CoastlineRain" statusLeft="résumé">
     <IdentityHeader name={SITE_OWNER.name} jobTitle={SITE_OWNER.jobTitle} />
     <ViewProvider client:load />
     <ViewSwitcher projects={projects} cards={cards} />

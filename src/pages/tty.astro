@@ -11,7 +11,7 @@ const projects = (await getCollection('projects')).map((entry) => entry.data);
   title="Terminal"
   description="An interactive terminal easter egg. Type `help` to list commands."
 >
-  <Window title="Terminal">
+  <Window title="Terminal" statusLeft="tty">
     <h1 class="sr-only">Terminal</h1>
     <p class="m-0 mb-3 font-mono text-[13px] text-ink-muted">
       <span class="text-ink" aria-hidden="true">~$</span> you've found the

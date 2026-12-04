@@ -2,85 +2,43 @@
 import StatusBar from './StatusBar.astro';
 
 interface Props {
-  /** Window title shown in the pinstriped title bar. */
+  /** Window title, set in Departure Mono at 22px. */
   title: string;
-  /** When set, renders the status bar with this item count. */
-  projectCount?: number;
+  /** Left-hand status text, e.g. "3 objects" or "résumé". */
+  statusLeft: string;
+  /** Right-hand status text. Defaults to the Workbench version. */
+  statusRight?: string;
+  /** `wide` lets the projects grid use the full shell width. */
+  width?: 'narrow' | 'wide';
   id?: string;
   class?: string;
 }
 
-const { title, projectCount, id, class: className } = Astro.props;
+const {
+  title,
+  statusLeft,
+  statusRight = 'Workbench 39.106',
+  width = 'narrow',
+  id,
+  class: className,
+} = Astro.props;
 ---
 
 <section
   id={id}
   data-testid="window"
   aria-label={title}
-  class:list={['window', className]}
+  class:list={['window', width === 'wide' && 'window--wide', className]}
 >
-  <header class="titlebar pinstripe">
-    <span class="closebox" aria-hidden="true"></span>
-    <span class="title">{title}</span>
-    <span class="zoombox" aria-hidden="true"></span>
+  <header class="titlebar">
+    <span class="gadget gadget--close" aria-hidden="true"></span>
+    <span class="titlebar__title">{title}</span>
+    <span class="gadget gadget--depth" aria-hidden="true"></span>
   </header>
 
   <div data-testid="window-body" class="window-body">
     <slot />
   </div>
 
-  {
-    typeof projectCount === 'number' && (
-      <StatusBar projectCount={projectCount} />
-    )
-  }
+  <StatusBar left={statusLeft} right={statusRight} />
 </section>
-
-<style>
-  .window {
-    width: 100%;
-    max-width: var(--window-max);
-    margin-inline: auto;
-    background: var(--face);
-    border: 1px solid var(--ink);
-    box-shadow:
-      inset 1px 1px 0 var(--highlight),
-      inset -1px -1px 0 var(--shadow),
-      2px 2px 0 var(--shadow-deep);
-  }
-
-  .titlebar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    height: 22px;
-    padding: 0 6px;
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .closebox,
-  .zoombox {
-    flex: 0 0 auto;
-    width: 11px;
-    height: 11px;
-    background: var(--face);
-    border: 1px solid var(--ink);
-    box-shadow: inset 1px 1px 0 var(--highlight);
-  }
-
-  .title {
-    flex: 1;
-    overflow: hidden;
-    font-family: var(--font-sans);
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1;
-    text-align: center;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .window-body {
-    padding: 16px;
-  }
-</style>
