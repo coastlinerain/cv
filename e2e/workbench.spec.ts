@@ -160,3 +160,18 @@ test('a long project title wraps at 360px', async ({ page }) => {
     ),
   ).toBeLessThanOrEqual(1);
 });
+
+test('project detail shows the shot, a spec row, and a way back', async ({
+  page,
+}) => {
+  await page.goto('/projects/project-1');
+  await expect(
+    page.getByTestId('window').locator('img').first(),
+  ).toBeVisible();
+  const spec = page.locator('dl');
+  await expect(spec).toContainText('Stack');
+  await expect(spec).toContainText('Source');
+  await expect(
+    page.getByRole('link', { name: 'Back to projects' }),
+  ).toBeVisible();
+});

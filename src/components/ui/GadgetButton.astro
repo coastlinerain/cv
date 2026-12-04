@@ -23,31 +23,38 @@ const { href, variant = 'default' } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 2px 12px;
-    background: var(--face);
-    border: 1px solid var(--ink);
-    box-shadow:
-      inset 1px 1px 0 var(--highlight),
-      inset -1px -1px 0 var(--shadow);
+    padding: 4px 12px;
+    background: var(--chrome);
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--desktop-deep);
     color: var(--ink);
-    font-size: 13px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
     line-height: 1.4;
     text-decoration: none;
   }
 
   .btn:hover,
   .btn:focus-visible {
-    background: var(--face-light);
+    background: var(--chrome-deep);
   }
 
   .btn:active {
     background: var(--ink);
+    box-shadow: none;
     color: var(--selection-fg);
+    transform: translate(2px, 2px);
   }
 
   .btn.primary {
-    outline: 1px solid var(--ink);
-    outline-offset: 2px;
+    background: var(--selection);
+    color: var(--selection-fg);
+  }
+
+  .btn.primary:hover,
+  .btn.primary:focus-visible {
+    background: var(--desktop-deep);
   }
 
   .btn.plain {
@@ -62,6 +69,6 @@ const { href, variant = 'default' } = Astro.props;
   .btn.plain:hover,
   .btn.plain:focus-visible {
     background: none;
-    color: var(--selection);
+    color: var(--desktop-deep);
   }
 </style>
