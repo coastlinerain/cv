@@ -166,3 +166,23 @@ describe('ls flags', () => {
     ]);
   });
 });
+
+describe('ls edge cases', () => {
+  it('treats a dotfile path as a file, not hidden logic', () => {
+    expect(executeCommand('ls .secret.txt', ctx()).output).toEqual([
+      'ls: not a directory: .secret.txt',
+    ]);
+  });
+
+  it('does not resolve a relative dotfile to root from a subdir', () => {
+    expect(
+      executeCommand('cat .secret.txt', ctx({ cwd: '/about' })).output,
+    ).toEqual(['cat: no such file or directory: .secret.txt']);
+  });
+
+  it('does not print an empty flag name for --', () => {
+    expect(executeCommand('ls --', ctx()).output).toEqual([
+      'ls: illegal option --',
+    ]);
+  });
+});

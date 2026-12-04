@@ -131,10 +131,11 @@ function parseLsArgs(args: string): {
   for (const token of tokens) {
     if (token.startsWith('-') && token !== '-') {
       if (!LS_FLAGS.has(token)) {
+        const flag = token.replace(/^-+/, '');
         return {
           all,
           path,
-          error: `ls: illegal option -- ${token.replace(/^-+/, '')}`,
+          error: flag === '' ? 'ls: illegal option --' : `ls: illegal option -- ${flag}`,
         };
       }
       all = true;
