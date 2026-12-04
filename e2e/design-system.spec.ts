@@ -27,7 +27,7 @@ test('no interactive chrome has a rounded corner', async ({ page }) => {
 });
 
 test('screen bar is present on every shell route', async ({ page }) => {
-  for (const path of ['/', '/projects', '/tty', '/about']) {
+  for (const path of ['/', '/projects', '/tty', '/about', '/trash']) {
     await page.goto(path);
     await expect(page.getByTestId('screen-bar')).toBeVisible();
     await expect(

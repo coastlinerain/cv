@@ -302,3 +302,25 @@ test('trash page shows an empty bin', async ({ page }) => {
   await expect(page.getByTestId('status-bar')).toContainText('0 objects');
   await expect(page.locator('.trash-art')).toBeVisible();
 });
+
+test('trash icon opens the empty trash and marks itself current', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const rail = page.getByTestId('icon-rail');
+  await rail.getByRole('link', { name: 'Trash' }).click();
+  await expect(page).toHaveURL('/trash');
+  await expect(rail.getByRole('link', { name: 'Trash' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+});
+
+test('no navigation link points at the secret page', async ({ page }) => {
+  await page.goto('/');
+  await expect(
+    page.getByTestId('icon-rail').locator('a[href="/secret"]'),
+  ).toHaveCount(0);
+  await page.goto('/secret');
+  await expect(page.getByTestId('window')).toBeVisible();
+});

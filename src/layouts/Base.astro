@@ -23,9 +23,11 @@ const current =
       ? 'about'
       : path.startsWith('/projects')
         ? 'projects'
-        : path.startsWith('/tty')
-          ? 'tty'
-          : undefined;
+        : path.startsWith('/trash')
+          ? 'trash'
+          : path.startsWith('/tty')
+            ? 'tty'
+            : undefined;
 
 const site = Astro.site;
 const canonicalURL = site ? new URL(Astro.url.pathname, site) : undefined;
