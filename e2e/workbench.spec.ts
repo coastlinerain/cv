@@ -131,3 +131,32 @@ test('print hides chrome and keeps the email', async ({ page }) => {
     .evaluate((el) => getComputedStyle(el).breakInside);
   expect(breakInside).toBe('avoid');
 });
+
+test('projects render as a disk grid with commas, not dots', async ({
+  page,
+}) => {
+  await page.goto('/projects');
+  const grid = page.getByTestId('disk-grid');
+  await expect(grid.getByRole('article')).toHaveCount(3);
+  for (const card of await grid.getByRole('article').all()) {
+    await expect(card.locator('a')).toHaveCount(1);
+    await expect(
+      card.locator('img, [data-testid="project-thumb-fallback"]'),
+    ).toHaveCount(1);
+  }
+  await expect(grid).not.toContainText('·');
+});
+
+test('a long project title wraps at 360px', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/projects');
+  await expect(page.getByTestId('disk-grid')).toBeVisible();
+  await page.locator('article h2').first().evaluate((el) => {
+    el.textContent = 'A Very Long Project Name That Keeps Going '.repeat(3);
+  });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    ),
+  ).toBeLessThanOrEqual(1);
+});

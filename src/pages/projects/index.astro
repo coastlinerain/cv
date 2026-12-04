@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Window from '../../components/ui/Window.astro';
-import FinderGrid from '../../components/ui/FinderGrid.astro';
+import DiskGrid from '../../components/ui/DiskGrid.astro';
 import { SITE_OWNER } from '../../lib/site';
 import { buildCards } from '../../lib/projects';
 
@@ -20,10 +20,10 @@ const cards = await buildCards(entries);
     width="wide"
   >
     <h1 class="sr-only">Projects</h1>
-    <p class="m-0 mb-4 max-w-[68ch] text-[15px] text-ink-muted">
+    <p class="m-0 mb-6 max-w-[64ch] text-[17px] leading-relaxed text-ink-muted">
       A curated selection of things I've built, from terminal interfaces to GPU
       shaders.
     </p>
-    <FinderGrid cards={cards} />
+    <DiskGrid cards={cards} />
   </Window>
 </Base>

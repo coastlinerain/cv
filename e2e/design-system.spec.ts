@@ -80,7 +80,7 @@ test('project grid renders one thumbnail and one link per card', async ({
   page,
 }) => {
   await page.goto('/projects');
-  const cards = page.getByTestId('finder-grid').getByRole('article');
+  const cards = page.getByTestId('disk-grid').getByRole('article');
   await expect(cards).not.toHaveCount(0);
   for (const card of await cards.all()) {
     await expect(card.locator('a')).toHaveCount(1);
@@ -93,7 +93,7 @@ test('project grid renders one thumbnail and one link per card', async ({
 test('a missing image never renders as a broken img', async ({ page }) => {
   await page.goto('/projects');
   const media = page
-    .getByTestId('finder-grid')
+    .getByTestId('disk-grid')
     .locator('img, [data-testid="project-thumb-fallback"]');
   expect(await media.count()).toBeGreaterThan(0);
   for (let i = 0; i < (await media.count()); i += 1) {
@@ -215,7 +215,7 @@ test('reduced motion renders the page without the window entrance', async ({
 test('project card body copy meets the 15px floor', async ({ page }) => {
   await page.goto('/projects');
   const size = await page
-    .getByTestId('finder-grid')
+    .getByTestId('disk-grid')
     .locator('article p')
     .first()
     .evaluate((el) => getComputedStyle(el).fontSize);

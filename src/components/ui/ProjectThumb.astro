@@ -37,38 +37,38 @@ const { thumb, alt, initial, class: className } = Astro.props;
   .thumb {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    background: var(--face-light);
-    border: 1px solid var(--ink);
-    box-shadow: inset 1px 1px 0 var(--highlight);
+    background: var(--chrome);
+    border: 2px solid var(--ink);
+    box-shadow: inset 2px 2px 0 var(--chrome-deep);
   }
 
   .fallback {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--dither-light);
+    background-color: var(--chrome);
     background-image:
       linear-gradient(
         45deg,
-        var(--dither-dark) 25%,
+        var(--chrome-deep) 25%,
         transparent 25%,
         transparent 75%,
-        var(--dither-dark) 75%
+        var(--chrome-deep) 75%
       ),
       linear-gradient(
         45deg,
-        var(--dither-dark) 25%,
+        var(--chrome-deep) 25%,
         transparent 25%,
         transparent 75%,
-        var(--dither-dark) 75%
+        var(--chrome-deep) 75%
       );
     background-size: 4px 4px;
     background-position:
       0 0,
       2px 2px;
-    color: var(--highlight);
+    color: var(--ink);
     font-family: var(--font-display);
     font-size: 48px;
     line-height: 1;
