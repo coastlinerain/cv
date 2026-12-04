@@ -42,7 +42,7 @@ export const COMMANDS: { name: string; description: string }[] = [
   { name: 'ls', description: "list a directory's contents" },
   { name: 'cd', description: 'change directory' },
   { name: 'cat', description: "print a file's contents" },
-  { name: 'clear', description: 'clear the terminal buffer' },
+  { name: 'clear', description: 'clear the shell buffer' },
   { name: 'history', description: "show this session's command history" },
 ];
 
@@ -212,7 +212,7 @@ function runHistory(ctx: CommandContext): CommandResult {
  * Parse the raw trimmed input line and dispatch to the matching command.
  * The first whitespace-separated token is the command (matched
  * case-insensitively); the remainder is passed through as its argument.
- * Unknown commands produce a single `zsh: command not found` line. The context
+ * Unknown commands produce a single `bash: command not found` line. The context
  * is never mutated.
  */
 export function executeCommand(
@@ -243,6 +243,6 @@ export function executeCommand(
     case 'history':
       return runHistory(ctx);
     default:
-      return { output: [`zsh: command not found: ${cmd}`] };
+      return { output: [`bash: command not found: ${cmd}`] };
   }
 }

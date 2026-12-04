@@ -32,7 +32,11 @@ export interface SkillGroup {
 
 /** The one-paragraph professional summary shown above the section blocks. */
 export const RESUME_SUMMARY =
-  'Frontend engineer with a decade of shipping design systems, developer tools, and the occasional shader. I care about interfaces that stay legible at 3 a.m. and code a new hire can read on day one.';
+  `Hello reader! My name is CoastlineRain and i enjoy creating and learning new things. Most of 
+  the projects i showcase here are from my student era, which are all open-source. I have also 
+  worked with various companies and used a vast array of tools, frameworks, languagues... you name it.
+  with how quick times are changing for devs i strongly believe in adaptability and being flexible 
+  with your tool harness.`;
 
 /** Ordered résumé sections rendered as titled blocks beneath the summary. */
 export const RESUME_SECTIONS: ResumeSection[] = [

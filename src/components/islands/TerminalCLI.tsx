@@ -160,13 +160,13 @@ export default function TerminalCLI({ projects }: Props) {
       tabIndex={-1}
       onFocus={focusInput}
       onClick={focusInput}
-      aria-label="Terminal"
+      aria-label="Shell"
       className="relative"
     >
       <div className="w-full">
         <div data-testid="crt-panel" className="crt">
           <div className="flex items-center gap-2 border-b border-[color:var(--crt-muted)] px-3 py-1 text-[12px] text-[color:var(--crt-muted)]">
-            <span>terminal — {cwd}</span>
+            <span>shell — {cwd}</span>
           </div>
 
           <div

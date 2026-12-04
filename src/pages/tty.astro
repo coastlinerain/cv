@@ -12,10 +12,10 @@ const projects = (await getCollection('projects')).map((entry) => entry.data);
   description="An interactive terminal easter egg. Type `help` to list commands."
 >
   <Window title="Terminal" statusLeft="tty">
-    <h1 class="sr-only">Terminal</h1>
+    <h1 class="sr-only">Shell</h1>
     <p class="m-0 mb-3 font-mono text-[13px] text-ink-muted">
-      <span class="text-ink" aria-hidden="true">~$</span> you've found the
-      easter-egg terminal — type <span class="text-ink">help</span> to explore.
+      <span class="text-ink" aria-hidden="true">~$</span> hello there! i've made this shell for my fellow 
+      enjoyers. have fun! — type <span class="text-ink">help</span> to explore.
     </p>
     <TerminalCLI client:visible projects={projects} />
   </Window>

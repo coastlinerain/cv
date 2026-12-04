@@ -43,9 +43,9 @@ describe('executeCommand', () => {
     expect(r.output.join('\n')).not.toMatch(/secret/);
   });
 
-  it('unknown command returns a single zsh error line', () => {
+  it('unknown command returns a single bash error line', () => {
     const r = executeCommand('frobnicate', ctx());
-    expect(r.output).toEqual(['zsh: command not found: frobnicate']);
+    expect(r.output).toEqual(['bash: command not found: frobnicate']);
   });
 
   it('cd into a file is rejected and cwd unchanged', () => {
@@ -161,8 +161,7 @@ describe('ls flags', () => {
     expect(r.output).toEqual([
       'Congratulations, you ran `ls -a`.',
       '',
-      'This file is 0 bytes of secrecy. The actual secret',
-      'is a secret page, and you are reading the wrong one.',
+      'This file is 0 bytes of secrecy. But you might find something, somewhere...',
     ]);
   });
 });

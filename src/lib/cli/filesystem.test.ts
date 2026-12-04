@@ -96,8 +96,7 @@ describe('hidden dotfile', () => {
       [
         'Congratulations, you ran `ls -a`.',
         '',
-        'This file is 0 bytes of secrecy. The actual secret',
-        'is a secret page, and you are reading the wrong one.',
+        'This file is 0 bytes of secrecy. But you might find something, somewhere...',
       ].join('\n'),
     );
   });
