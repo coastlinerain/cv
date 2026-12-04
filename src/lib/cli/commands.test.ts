@@ -127,3 +127,42 @@ describe('executeCommand', () => {
     expect(executeCommand('   ', ctx()).output).toEqual([]);
   });
 });
+
+describe('ls flags', () => {
+  it('hides dotfiles from plain ls', () => {
+    const r = executeCommand('ls', ctx());
+    expect(r.output).toEqual(['projects/', 'skills/', 'about/']);
+  });
+
+  it('shows dotfiles with -a and --all', () => {
+    for (const flag of ['-a', '--all']) {
+      const r = executeCommand(`ls ${flag}`, ctx());
+      expect(r.output).toEqual([
+        'projects/',
+        'skills/',
+        'about/',
+        '.secret.txt',
+      ]);
+    }
+  });
+
+  it('accepts the flag after the path', () => {
+    const r = executeCommand('ls /projects -a', ctx());
+    expect(r.output).toEqual(['my-cool-project.md']);
+  });
+
+  it('rejects an unknown flag even next to a valid one', () => {
+    const r = executeCommand('ls -a -z', ctx());
+    expect(r.output).toEqual(['ls: illegal option -- z']);
+  });
+
+  it('prints the joke with cat', () => {
+    const r = executeCommand('cat .secret.txt', ctx());
+    expect(r.output).toEqual([
+      'Congratulations, you ran `ls -a`.',
+      '',
+      'This file is 0 bytes of secrecy. The actual secret',
+      'is a secret page, and you are reading the wrong one.',
+    ]);
+  });
+});

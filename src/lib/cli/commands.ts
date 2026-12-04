@@ -111,8 +111,48 @@ function runHelp(): CommandResult {
   };
 }
 
+const LS_FLAGS = new Set(['-a', '--all']);
+
+/**
+ * Split the raw argument string into `ls` flags and a single path. Flags may
+ * appear before or after the path; any other dash-prefixed token is an error,
+ * matching a real shell. `-` alone is treated as a path token (it is not a
+ * flag this CLI supports).
+ */
+function parseLsArgs(args: string): {
+  all: boolean;
+  path: string;
+  error?: string;
+} {
+  const tokens = args.split(/\s+/).filter((token) => token.length > 0);
+  let all = false;
+  let path = '';
+
+  for (const token of tokens) {
+    if (token.startsWith('-') && token !== '-') {
+      if (!LS_FLAGS.has(token)) {
+        return {
+          all,
+          path,
+          error: `ls: illegal option -- ${token.replace(/^-+/, '')}`,
+        };
+      }
+      all = true;
+      continue;
+    }
+    if (path === '') path = token;
+  }
+
+  return { all, path };
+}
+
 function runLs(ctx: CommandContext, args: string): CommandResult {
-  const input = args || ctx.cwd;
+  const { all, path, error } = parseLsArgs(args);
+  if (error) {
+    return { output: [error] };
+  }
+
+  const input = path || ctx.cwd;
   const node = resolveAgainstCwd(ctx, input);
   if (!node) {
     return { output: [`ls: no such file or directory: ${input}`] };
@@ -122,7 +162,7 @@ function runLs(ctx: CommandContext, args: string): CommandResult {
   }
   return {
     output: node.children
-      .filter((child) => !child.name.startsWith('.'))
+      .filter((child) => all || !child.name.startsWith('.'))
       .map((child) =>
         child.type === 'dir' ? `${child.name}/` : child.name,
       ),
