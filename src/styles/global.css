@@ -34,7 +34,9 @@
 
   /* Typography */
   --font-display: 'Departure Mono', 'IBM Plex Mono', monospace;
-  --font-sans: 'IBM Plex Sans', system-ui, 'Helvetica Neue', sans-serif;
+  --font-sans:
+    'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, 'Helvetica Neue',
+    sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'DejaVu Sans Mono', monospace;
 
   /* Metrics */

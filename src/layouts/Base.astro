@@ -1,6 +1,9 @@
 ---
-import '@fontsource/vt323/400.css';
+import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/fonts.css';
 import '../styles/global.css';
+import departureMonoUrl from '../assets/fonts/DepartureMono-1.500.woff2?url';
 import ShaderBackground from '../components/islands/ShaderBackground';
 import MenuBar from '../components/ui/MenuBar.astro';
 import { SITE_OWNER } from '../lib/site';
@@ -60,6 +63,13 @@ const websiteJsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="preload"
+      href={departureMonoUrl}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <meta name="theme-color" content="#DDDDDD" />
     <title>{title}</title>
     <meta name="description" content={description} />
