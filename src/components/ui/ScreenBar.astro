@@ -3,13 +3,14 @@ import Clock from '../islands/Clock';
 import { SITE_OWNER } from '../../lib/site';
 
 interface Props {
-  current?: 'resume' | 'projects' | 'tty';
+  current?: 'resume' | 'projects' | 'tty' | 'about';
 }
 
 const { current } = Astro.props;
 
 const links = [
   { label: 'Projects', href: '/projects', key: 'projects' },
+  { label: 'About', href: '/about', key: 'about' },
   { label: 'tty', href: '/tty', key: 'tty' },
   { label: 'Contact', href: `mailto:${SITE_OWNER.email}` },
 ];

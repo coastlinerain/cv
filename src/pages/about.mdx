@@ -1,0 +1,50 @@
+import Base from '../layouts/Base.astro';
+import Window from '../components/ui/Window.astro';
+import { SITE_OWNER } from '../lib/site';
+
+{/* TODO(owner): replace the paragraphs, the Currently rows, and the link labels. */}
+
+<Base
+  title={`About — ${SITE_OWNER.name}`}
+  description={`A short first-person note from ${SITE_OWNER.name}.`}
+>
+  <Window title="coastlinerain.about" statusLeft="1 object">
+    <article class="about">
+      <h1>About</h1>
+
+      <p>
+        I'm CoastlineRain. I like building things for the web, taking them apart
+        to see how they work, and then putting them back together a little
+        better.
+      </p>
+
+      <p>
+        Most of the projects here are from my student years and are open source.
+        I've worked with companies across a wide stack since then; the tools
+        change, the habit of learning them doesn't.
+      </p>
+
+      <h2>Currently</h2>
+
+      <dl>
+        <div>
+          <dt>Building</dt>
+          <dd>a small Workbench-flavoured corner of the internet.</dd>
+        </div>
+        <div>
+          <dt>Reading</dt>
+          <dd>whatever was recommended most recently.</dd>
+        </div>
+        <div>
+          <dt>Based in</dt>
+          <dd>the internet, mostly.</dd>
+        </div>
+      </dl>
+
+      <p class="about__links">
+        <a href={SITE_OWNER.github}>GitHub</a>
+        <a href={`mailto:${SITE_OWNER.email}`}>Email</a>
+      </p>
+    </article>
+  </Window>
+</Base>

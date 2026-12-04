@@ -251,3 +251,15 @@ test('focus ring is 2px solid on the desktop', async ({ page }) => {
   expect(ring.style).toBe('solid');
   expect(ring.width).toBe('2px');
 });
+
+test('about page renders as a document', async ({ page }) => {
+  await page.goto('/about');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'About' }),
+  ).toBeVisible();
+  await expect(page.getByTestId('window')).toBeVisible();
+  await expect(
+    page.getByRole('heading', { level: 2, name: 'Currently' }),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: 'GitHub' })).toBeVisible();
+});

@@ -19,11 +19,13 @@ const path = Astro.url.pathname;
 const current =
   path === '/'
     ? 'resume'
-    : path.startsWith('/projects')
-      ? 'projects'
-      : path.startsWith('/tty')
-        ? 'tty'
-        : undefined;
+    : path.startsWith('/about')
+      ? 'about'
+      : path.startsWith('/projects')
+        ? 'projects'
+        : path.startsWith('/tty')
+          ? 'tty'
+          : undefined;
 
 const site = Astro.site;
 const canonicalURL = site ? new URL(Astro.url.pathname, site) : undefined;
