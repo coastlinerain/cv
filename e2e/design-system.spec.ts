@@ -27,7 +27,7 @@ test('no interactive chrome has a rounded corner', async ({ page }) => {
 });
 
 test('screen bar is present on every shell route', async ({ page }) => {
-  for (const path of ['/', '/projects', '/tty', '/this-does-not-exist']) {
+  for (const path of ['/', '/projects', '/tty']) {
     await page.goto(path);
     await expect(page.getByTestId('screen-bar')).toBeVisible();
     await expect(
@@ -126,14 +126,6 @@ test('/projects is not a dead end', async ({ page }) => {
   await expect(
     page.getByTestId('screen-bar').getByRole('link', { name: 'CoastlineRain' }),
   ).toBeVisible();
-});
-
-test('404 renders legible ASCII', async ({ page }) => {
-  const response = await page.goto('/this-page-does-not-exist');
-  expect(response?.status()).toBe(404);
-  const art = await page.locator('pre').first().textContent();
-  expect(art).toContain('|__   _|  | | |  |__   _|');
-  expect(art?.trim().split('\n')).toHaveLength(5);
 });
 
 test('secret pages keep the screen bar', async ({ page }) => {

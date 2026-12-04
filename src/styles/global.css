@@ -200,9 +200,11 @@ body {
     overflow: hidden;
     background: var(--crt-bg);
     color: var(--phosphor);
-    border: 1px solid var(--ink);
-    box-shadow: inset 1px 1px 0 var(--shadow);
+    border: 2px solid var(--ink);
+    box-shadow: none;
     font-family: var(--font-mono);
+    font-size: 16px;
+    line-height: 1.55;
   }
 
   .crt::after {
@@ -212,9 +214,15 @@ body {
     pointer-events: none;
     background-image: repeating-linear-gradient(
       to bottom,
-      rgb(0 0 0 / 0.28) 0 1px,
-      transparent 1px 3px
+      rgb(0 0 0 / 0.1) 0 1px,
+      transparent 1px 4px
     );
+  }
+
+  @media (forced-colors: active), (prefers-reduced-motion: reduce) {
+    .crt::after {
+      display: none;
+    }
   }
 }
 

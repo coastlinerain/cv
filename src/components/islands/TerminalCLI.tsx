@@ -171,7 +171,7 @@ export default function TerminalCLI({ projects }: Props) {
 
           <div
             ref={bufferRef}
-            className="max-h-80 overflow-y-auto px-3 py-2 text-[15px]"
+            className="max-h-80 overflow-y-auto px-3 py-2 text-[16px]"
           >
             {output.length === 0 ? (
               <div className="text-[color:var(--crt-muted)]">
@@ -211,7 +211,7 @@ export default function TerminalCLI({ projects }: Props) {
             </div>
           )}
 
-          <div className="flex items-center gap-2 border-t border-[color:var(--shadow-deep)] px-3 py-2 text-[15px]">
+          <div className="flex items-center gap-2 border-t border-[color:var(--shadow-deep)] px-3 py-2 text-[16px]">
             <span className="text-[color:var(--phosphor)]" aria-hidden="true">
               $
             </span>

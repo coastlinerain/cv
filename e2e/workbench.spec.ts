@@ -175,3 +175,32 @@ test('project detail shows the shot, a spec row, and a way back', async ({
     page.getByRole('link', { name: 'Back to projects' }),
   ).toBeVisible();
 });
+
+test('404 is a Guru screen with a keyboard-reachable restart', async ({
+  page,
+}) => {
+  await page.goto('/404');
+  await expect(page.getByTestId('screen-bar')).toHaveCount(0);
+  await expect(page.getByTestId('icon-rail')).toHaveCount(0);
+  await expect(
+    page.getByText('Software Failure.', { exact: false }),
+  ).toBeVisible();
+  const restart = page.getByRole('link', { name: 'Restart' });
+  await expect(restart).toBeVisible();
+  await restart.focus();
+  await expect(restart).toBeFocused();
+  await restart.click();
+  await expect(page).toHaveURL('/');
+});
+
+test('terminal keeps the CRT at 16px with a faint scanline', async ({
+  page,
+}) => {
+  await page.goto('/tty');
+  const panel = page.getByTestId('crt-panel');
+  await expect(panel).toHaveCSS('font-size', '16px');
+  const overlay = await panel.evaluate(
+    (el) => getComputedStyle(el, '::after').backgroundImage,
+  );
+  expect(overlay).toMatch(/rgba\(0, 0, 0, 0\.1\)/);
+});

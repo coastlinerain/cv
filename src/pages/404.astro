@@ -1,46 +1,61 @@
 ---
 import Base from '../layouts/Base.astro';
-import Window from '../components/ui/Window.astro';
-import GadgetButton from '../components/ui/GadgetButton.astro';
-
-const ascii404 = [
-  ' _  _      ___    _  _   ',
-  '| || |    / _ \\  | || |  ',
-  '| || |_   | | |  | || |_ ',
-  '|__   _|  | | |  |__   _|',
-  '   |_|    \\___/     |_|  ',
-].join('\n');
 ---
 
 <Base
-  title="404 — Command Not Found"
-  description="Page not found. That command doesn't exist on this machine."
+  title="404 — Guru Meditation"
+  description="Software failure. The requested page is not on this machine."
+  bare
 >
-  <Window title="404" statusLeft="system">
-    <h1 class="sr-only">404 — Command Not Found</h1>
-
-    <pre
-      class="ascii m-0 overflow-x-auto text-[14px] text-ink"
-      aria-hidden="true">{ascii404}</pre>
-
-    <p class="mt-4 text-[13px] text-ink-muted">
-      zsh: command not found: <span id="missing-path" class="text-alert"
-        >/404</span
-      >
-    </p>
-
-    <div class="mt-6 flex items-center gap-4 text-[13px]">
-      <GadgetButton variant="default" href="/">~$ cd ..</GadgetButton>
-      <span class="text-ink-muted">// back to the surface</span>
-    </div>
-  </Window>
-
-  <script is:inline>
-    // A static 404 can't know the requested path at build time, so patch the
-    // missing path in from the browser URL once the page is parsed.
-    const missing = document.getElementById('missing-path');
-    if (missing) {
-      missing.textContent = window.location.pathname || '/404';
-    }
-  </script>
+  <div class="guru">
+    <a class="guru__screen" href="/" aria-label="Restart">
+      <p class="guru__failure">
+        Software Failure. Press left mouse button to continue.
+      </p>
+      <p class="guru__code">Guru Meditation #00000004.48454C50</p>
+      <p class="guru__restart">Restart</p>
+    </a>
+  </div>
 </Base>
+
+<style>
+  .guru {
+    display: grid;
+    min-height: 100dvh;
+    padding: 16px;
+    background: var(--crt-bg);
+    place-items: center;
+  }
+
+  .guru__screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    min-height: calc(100dvh - 32px);
+    padding: 32px;
+    border: 1px solid var(--selection-fg);
+    color: var(--selection-fg);
+    font-family: var(--font-mono);
+    font-size: 20px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .guru__failure,
+  .guru__code,
+  .guru__restart {
+    margin: 0;
+  }
+
+  .guru__restart {
+    margin-top: 12px;
+    text-decoration: underline;
+  }
+
+  .guru__screen:focus-visible {
+    outline: 2px solid var(--selection-fg);
+    outline-offset: 4px;
+  }
+</style>
