@@ -1,6 +1,4 @@
 ---
-import '@fontsource-variable/ibm-plex-sans';
-import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/fonts.css';
 import '../styles/global.css';
 import departureMonoUrl from '../assets/fonts/DepartureMono-1.500.woff2?url';
@@ -82,7 +80,7 @@ const websiteJsonLd = {
       type="font/woff2"
       crossorigin
     />
-    <meta name="theme-color" content="#DDDDDD" />
+    <meta name="theme-color" content="#0B4FA8" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonicalURL && <link rel="canonical" href={canonicalURL.toString()} />}
@@ -113,17 +111,6 @@ const websiteJsonLd = {
       type="application/ld+json"
       set:html={JSON.stringify(websiteJsonLd)}
     />
-    <script is:inline>
-      // Publish the requested view on <html> before first paint, so the tab
-      // strip's active state is correct even before the island hydrates.
-      (() => {
-        const candidate = new URLSearchParams(location.search).get('view');
-        const view = ['resume', 'projects', 'terminal'].includes(candidate)
-          ? candidate
-          : 'resume';
-        document.documentElement.dataset.activeView = view;
-      })();
-    </script>
   </head>
   <body class:list={['shell', bare && 'shell--bare']}>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -150,7 +137,7 @@ const websiteJsonLd = {
         '+--------------------------------------+',
       ].join('\n');
 
-      console.log(`%c${banner}`, 'color: #000080; font-family: monospace;');
+      console.log(`%c${banner}`, 'color: #0B4FA8; font-family: monospace;');
 
       createKonamiListener(() => location.assign('/Sup3r_s3Cr3T_p4G3'));
     </script>

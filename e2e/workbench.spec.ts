@@ -204,3 +204,33 @@ test('terminal keeps the CRT at 16px with a faint scanline', async ({
   );
   expect(overlay).toMatch(/rgba\(0, 0, 0, 0\.1\)/);
 });
+
+test('no text renders below 12px', async ({ page }) => {
+  for (const path of ['/', '/projects', '/projects/project-1', '/tty', '/secret']) {
+    await page.goto(path);
+    const smallest = await page.evaluate(() => {
+      const sizes = [...document.querySelectorAll('body *')]
+        .filter(
+          (el) =>
+            el.childNodes.length === 1 &&
+            el.firstChild?.nodeType === Node.TEXT_NODE &&
+            el.textContent?.trim(),
+        )
+        .map((el) => Number.parseFloat(getComputedStyle(el).fontSize));
+      return sizes.length ? Math.min(...sizes) : 0;
+    });
+    expect(smallest, path).toBeGreaterThanOrEqual(12);
+  }
+});
+
+test('focus ring is 2px solid on the desktop', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const ring = await page.evaluate(() => {
+    const el = document.activeElement as HTMLElement;
+    const c = getComputedStyle(el);
+    return { width: c.outlineWidth, style: c.outlineStyle };
+  });
+  expect(ring.style).toBe('solid');
+  expect(ring.width).toBe('2px');
+});

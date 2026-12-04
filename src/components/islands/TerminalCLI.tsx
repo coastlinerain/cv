@@ -165,7 +165,7 @@ export default function TerminalCLI({ projects }: Props) {
     >
       <div className="w-full">
         <div data-testid="crt-panel" className="crt">
-          <div className="flex items-center gap-2 border-b border-[color:var(--shadow-deep)] px-3 py-1 text-[12px] text-[color:var(--crt-muted)]">
+          <div className="flex items-center gap-2 border-b border-[color:var(--crt-muted)] px-3 py-1 text-[12px] text-[color:var(--crt-muted)]">
             <span>terminal — {cwd}</span>
           </div>
 
@@ -197,7 +197,7 @@ export default function TerminalCLI({ projects }: Props) {
           </div>
 
           {isTouch && suggestions.length > 0 && (
-            <div className="flex flex-wrap gap-2 border-t border-[color:var(--shadow-deep)] px-3 py-2">
+            <div className="flex flex-wrap gap-2 border-t border-[color:var(--crt-muted)] px-3 py-2">
               {suggestions.map((suggestion) => (
                 <button
                   key={suggestion.label}
@@ -211,7 +211,7 @@ export default function TerminalCLI({ projects }: Props) {
             </div>
           )}
 
-          <div className="flex items-center gap-2 border-t border-[color:var(--shadow-deep)] px-3 py-2 text-[16px]">
+          <div className="flex items-center gap-2 border-t border-[color:var(--crt-muted)] px-3 py-2 text-[16px]">
             <span className="text-[color:var(--phosphor)]" aria-hidden="true">
               $
             </span>

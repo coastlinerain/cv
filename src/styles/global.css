@@ -22,21 +22,9 @@
   --crt-muted: #3fbf66;
   --crt-bg: #000000;
 
-  /* Transitional Platinum aliases — removed in the cleanup task. */
-  --face: var(--chrome);
-  --face-light: var(--paper);
-  --highlight: #ffffff;
-  --mid: var(--chrome-deep);
-  --shadow: #8a8a86;
-  --shadow-deep: #6b6b67;
-  --dither-dark: #1b1b1b;
-  --dither-light: #3a3a3a;
-
   /* Typography */
   --font-display: 'Departure Mono', 'IBM Plex Mono', monospace;
-  --font-sans:
-    'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, 'Helvetica Neue',
-    sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, 'Helvetica Neue', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'DejaVu Sans Mono', monospace;
 
   /* Metrics */
@@ -76,8 +64,8 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 17px;
+  line-height: 1.6;
   color: var(--ink);
 }
 
@@ -96,24 +84,23 @@ body {
 @media (forced-colors: active) {
   :root {
     --ink: CanvasText;
-    --face: Canvas;
-    --face-light: Canvas;
-    --highlight: Canvas;
-    --mid: Canvas;
-    --shadow: CanvasText;
-    --shadow-deep: CanvasText;
+    --paper: Canvas;
+    --chrome: Canvas;
+    --chrome-deep: Canvas;
+    --rule: CanvasText;
     --ink-muted: CanvasText;
     --selection: Highlight;
     --selection-fg: HighlightText;
     --link: LinkText;
     --alert: CanvasText;
     --desktop: Canvas;
+    --desktop-band: Canvas;
+    --desktop-deep: Canvas;
+    --desktop-ink: CanvasText;
+    --amber: CanvasText;
+    --amber-text: CanvasText;
     --crt-muted: CanvasText;
     --phosphor: CanvasText;
-  }
-
-  canvas[aria-hidden='true'] {
-    display: none;
   }
 }
 
@@ -133,30 +120,6 @@ body {
 
 @layer components {
   /* Raised bevel: 1px black stroke, light top-left, dark bottom-right. */
-  .bevel-raised {
-    border: 1px solid var(--ink);
-    box-shadow:
-      inset 1px 1px 0 var(--highlight),
-      inset -1px -1px 0 var(--shadow);
-  }
-
-  /* Sunken bevel: the inset pair inverted. */
-  .bevel-sunken {
-    border: 1px solid var(--ink);
-    box-shadow:
-      inset 1px 1px 0 var(--shadow),
-      inset -1px -1px 0 var(--highlight);
-  }
-
-  /* Title-bar pinstripes. */
-  .pinstripe {
-    background-image: repeating-linear-gradient(
-      to bottom,
-      var(--highlight) 0 1px,
-      var(--face) 1px 2px
-    );
-  }
-
   /* ASCII art needs a crisp, full-width monospace; the CRT face is for
      prose and the terminal, not box drawing. */
   .ascii {
@@ -165,33 +128,6 @@ body {
     letter-spacing: 0;
     line-height: 1.05;
     white-space: pre;
-  }
-
-  /* Folder tabs. The visual active state is driven by
-     `<html data-active-view>`, which is set before first paint, so a deep
-     link never flashes the wrong tab while the island hydrates. */
-  .tab {
-    margin-top: 4px;
-    padding: 4px 16px;
-    border: 1px solid var(--ink);
-    background: var(--mid);
-    color: var(--ink-muted);
-    font-size: 13px;
-  }
-
-  .tab:hover {
-    background: var(--face-light);
-  }
-
-  html[data-active-view='resume'] #tab-resume,
-  html[data-active-view='projects'] #tab-projects,
-  html[data-active-view='terminal'] #tab-terminal {
-    position: relative;
-    margin-top: 0;
-    margin-bottom: -1px;
-    background: var(--face);
-    color: var(--ink);
-    border-bottom-color: var(--face);
   }
 
   /* Terminal face: CRT phosphor on black, with a scanline overlay. */

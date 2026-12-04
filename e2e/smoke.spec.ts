@@ -11,10 +11,14 @@ test('homepage identifies the owner', async ({ page }) => {
   ).toBeVisible();
 });
 
-test('landing switches to the projects view', async ({ page }) => {
+test('icon rail navigates to the projects page', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('tab', { name: 'Projects' }).click();
-  await expect(page.getByTestId('finder-grid')).toBeVisible();
+  await page
+    .getByTestId('icon-rail')
+    .getByRole('link', { name: 'Projects' })
+    .click();
+  await expect(page).toHaveURL('/projects');
+  await expect(page.getByTestId('disk-grid')).toBeVisible();
 });
 
 test('terminal (tty) accepts the help command', async ({ page }) => {
@@ -48,5 +52,6 @@ test('navigates to /secret', async ({ page }) => {
 test('404 page renders for an unknown route', async ({ page }) => {
   const response = await page.goto('/this-page-does-not-exist');
   expect(response?.status()).toBe(404);
-  await expect(page.locator('body')).toContainText('command not found');
+  await expect(page.locator('body')).toContainText('Guru Meditation');
+  await expect(page.getByRole('link', { name: 'Restart' })).toBeVisible();
 });

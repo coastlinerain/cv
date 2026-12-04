@@ -97,13 +97,13 @@ Every design spec must include:
 | Decision           | Value                                                  | Recorded In |
 | ------------------ | ------------------------------------------------------ | ----------- |
 | Framework          | Astro static + React islands                           | Spec        |
-| UI Library         | Hand-built Platinum components (zero-JS Astro)         | Spec        |
-| Animation          | None in the chrome; shader only                        | Spec        |
+| UI Library         | Hand-built Workbench components (zero-JS Astro)        | Spec        |
+| Animation          | One window entrance + hover/focus feedback             | Spec        |
 | Content            | MDX + Astro Collections (minimal schema)               | Spec        |
-| Hero Visual        | "Platinum Dither CRT" desktop shader (ordered dither)  | Spec        |
-| Aesthetic          | 1990s Mac OS 8 Platinum                                | Spec        |
-| Fonts              | VT323 (display + mono) + system Helvetica stack        | Spec        |
-| Colors             | Platinum `#DDDDDD`/`#000000`, selection `#000080`      | Spec        |
+| Hero Visual        | Static copper-bar desktop (no WebGL)                   | Spec        |
+| Aesthetic          | 1990s Amiga Workbench                                  | Spec        |
+| Fonts              | Departure Mono (22/33px display) + IBM Plex Sans/Mono  | Spec        |
+| Colors             | Workbench `#0B4FA8` desktop, `#FFFFFF` paper, `#E8750A` amber (decor only) | Spec |
 | CLI Easter Egg     | Full filesystem metaphor (8 commands)                  | Spec        |
 | Secret Page        | Konami code → `/secret` route                          | Spec        |
 | Console Easter Egg | ASCII art + redirect (user-authored)                   | Spec        |
@@ -147,16 +147,15 @@ Every design spec must include:
 - **Tailwind config:** Extend theme with tokens (colors, spacing, fonts, radius)
 - **No arbitrary values** — use design tokens or Tailwind scale
 - **Light only** — `color-scheme: light`; there is no dark theme
-- **Zero radius, no blur, no gradients** except the title-bar pinstripe and the shader
+- **Zero radius, no blur, no gradients** except the copper-bar desktop texture
 - **`forced-colors` media query** for high-contrast accessibility
 
-### GLSL Shaders
+### Desktop Texture
 
-- **Location:** `src/styles/shaders/platinum.glsl` (imported as raw string via `?raw`)
-- **Precision:** `highp` for fragment
-- **Uniforms:** `uTime`, `uResolution`, `uDitherDark`, `uDitherLight`, `uDitherSize`, `uMoireAngle`, `uScanlinePitch`, `uScanlineAlpha`, `uRefreshSpeed`, `uVignette`, `uFlicker`
-- **No loops** — constant cost per pixel
-- **Size target:** < 2kB gzipped
+- **Location:** `src/styles/global.css` (`.shell` background)
+- **Effect:** static 14px + 2px repeating gradient in `--desktop` / `--desktop-band`
+- **No WebGL, no canvas, no animation** — the only gradient in the design
+- **Contrast:** ~1.08:1, a texture rather than a pattern
 
 ---
 
@@ -173,13 +172,13 @@ src/
 │   └── Base.astro   # Single layout
 ├── pages/           # File-based routing (.astro)
 ├── styles/
-│   ├── global.css   # Design tokens, reset, bevel utilities
-│   └── shaders/
-│       └── platinum.glsl  # Desktop fragment shader
+│   ├── global.css   # Design tokens, reset, shell + window chrome
+│   └── fonts.css    # Vendored Departure Mono @font-face
 ├── lib/             # Pure TS utilities (no Astro/React deps)
 │   ├── cli/
 │   ├── konami.ts
-│   ├── shader.ts
+│   ├── resume.ts
+│   ├── theme.ts
 │   └── utils.ts
 ├── config.ts        # Astro config (exported for tooling)
 └── env.d.ts         # Type declarations
@@ -190,7 +189,7 @@ src/
 - **Components:** PascalCase (`Hero.tsx`, `Button.astro`)
 - **Pages:** kebab-case (`[slug].astro`, `secret.astro`)
 - **Utilities:** camelCase (`cli/commands.ts`, `formatDate.ts`)
-- **Styles:** kebab-case (`global.css`, `shader.glsl`)
+- **Styles:** kebab-case (`global.css`, `fonts.css`)
 - **Content:** kebab-case (`project-name.mdx`)
 
 ---
@@ -202,13 +201,13 @@ src/
 | LCP      | < 2.5s  | Lighthouse CI                   |
 | TBT      | < 200ms | Lighthouse CI                   |
 | CLS      | < 0.1   | Lighthouse CI                   |
-| JS (gz)  | < 100kB | `gzip-size dist/**/*.js` in CI  |
-| CSS (gz) | < 15kB  | `gzip-size dist/**/*.css` in CI |
+| JS (gz)  | < 85kB  | `gzip-size dist/**/*.js` in CI   |
+| CSS (gz) | < 15kB  | `gzip-size dist/**/*.css` in CI  |
+| Fonts    | ≤ 90kB raw | `scripts/sizecheck.mjs`         |
 
-### Island Hydration Rules
+### Islands Hydration Rules
 
-- **Above fold only:** `client:load` (`ViewProvider` — the tab strip)
-- **Background:** `client:idle` (`ShaderBackground`)
+- **Clock:** `client:idle` (`Clock` in the screen bar)
 - **Below fold:** `client:visible` (`TerminalCLI`)
 - **Never:** `client:only` — defeats Astro's partial hydration
 
@@ -350,11 +349,12 @@ src/
 | `tsconfig.json`                                   | TypeScript strict config |
 | `netlify.toml`                                    | Netlify deploy config    |
 | `package.json`                                    | Scripts, dependencies    |
-| `src/styles/global.css`                           | Design tokens            |
-| `src/styles/shaders/platinum.glsl`                | Desktop fragment shader  |
+| `src/styles/global.css`                           | Design tokens + chrome   |
+| `docs/specs/2026-12-04-workbench-reskin-design.md` | Current design spec      |
+| `docs/plans/2026-12-04-workbench-reskin-plan.md`  | Current implementation   |
 | `src/content.config.ts`                           | Project Zod schema       |
 
 ---
 
 **Last Updated:** 2026-12-04
-**Next Review:** After the Platinum reskin is deployed
+**Next Review:** After the Workbench reskin is deployed

@@ -24,9 +24,6 @@ export const palette = {
   phosphor: '#33FF66',
   crtMuted: '#3FBF66',
   crtBg: '#000000',
-  /* Transitional: only the Platinum shader reads these; removed in Task 5. */
-  ditherDark: '#1B1B1B',
-  ditherLight: '#3A3A3A',
 } as const;
 
 export type PaletteKey = keyof typeof palette;
