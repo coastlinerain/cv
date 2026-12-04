@@ -161,6 +161,16 @@ body {
     );
   }
 
+  /* ASCII art needs a crisp, full-width monospace; the CRT face is for
+     prose and the terminal, not box drawing. */
+  .ascii {
+    font-family: ui-monospace, 'DejaVu Sans Mono', 'Courier New', monospace;
+    font-variant-ligatures: none;
+    letter-spacing: 0;
+    line-height: 1.05;
+    white-space: pre;
+  }
+
   /* Terminal face: CRT phosphor on black, with a scanline overlay. */
   .crt {
     position: relative;

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Window from '../components/ui/Window.astro';
 import TerminalCLI from '../components/islands/TerminalCLI';
 
 const projects = (await getCollection('projects')).map((entry) => entry.data);
@@ -10,13 +11,12 @@ const projects = (await getCollection('projects')).map((entry) => entry.data);
   title="Terminal"
   description="An interactive terminal easter egg. Type `help` to list commands."
 >
-  <section class="min-h-screen text-foreground">
+  <Window title="Terminal">
     <h1 class="sr-only">Terminal</h1>
-    <p class="mx-auto max-w-4xl px-6 pt-16 font-mono text-sm text-muted">
-      <span class="text-accent" aria-hidden="true">~$</span> you've found the
-      easter-egg terminal — type <span class="text-accent">help</span> to
-      explore.
+    <p class="m-0 mb-3 font-mono text-[13px] text-ink-muted">
+      <span class="text-ink" aria-hidden="true">~$</span> you've found the
+      easter-egg terminal — type <span class="text-ink">help</span> to explore.
     </p>
     <TerminalCLI client:visible projects={projects} />
-  </section>
+  </Window>
 </Base>

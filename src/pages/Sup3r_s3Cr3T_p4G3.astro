@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import Window from '../components/ui/Window.astro';
 
 const ascii = [
   '                 _       _',
-  '   ___ _   _ ___| |_ ___| |_ _ __ ___ _ __ ___ ',
+  '   ___ _   _ ___| |_ ___| |_ _ __ ___  _ __ ___ ',
   '  / __| | | / __| __/ _ \\ __| \'__/ _ \\ \'_ ` _ \\',
   '  \\__ \\ |_| \\__ \\ ||  __/ |_| | |  __/ | | | | |',
   '  |___/\\__,_|___/\\__\\___|\\__|_|  \\___|_| |_| |_|',
@@ -25,7 +26,7 @@ const humor = [
   'There are 10 kinds of people: those who understand binary, and those who',
   'have a social life.',
   '',
-  '// I\'d tell you a UDP joke, but you might not get it.',
+  "// I'd tell you a UDP joke, but you might not get it.",
 ].join('\n');
 ---
 
@@ -33,55 +34,60 @@ const humor = [
   title="Sup3r s3Cr3T — Root Access"
   description="You entered the code. Welcome to the deepest layer."
 >
-  <section class="min-h-screen text-foreground">
+  <Window title="Root Access">
     <h1 class="sr-only">Sup3r s3Cr3T — Root Access</h1>
-    <div class="mx-auto max-w-2xl px-6 py-16 font-mono">
-      <p class="text-subtle">~$ sudo cat /etc/root/vault</p>
-      <pre class="mt-6 overflow-x-auto text-sm leading-relaxed text-accent">{ascii}</pre>
 
-      <p class="mt-12 text-sm text-subtle">// now playing — boot soundtrack</p>
-      <ul class="mt-4 space-y-2 text-sm text-muted">
-        {
-          playlist.map(([track, title, note]) => (
-            <li class="flex items-baseline gap-3">
-              <span class="text-accent">{track}</span>
-              <span>{title}</span>
-              <span class="text-subtle">// {note}</span>
-            </li>
-          ))
-        }
-      </ul>
+    <p class="m-0 text-[13px] text-ink-muted">~$ sudo cat /etc/root/vault</p>
+    <pre
+      class="ascii mt-4 overflow-x-auto text-[14px] text-ink">{ascii}</pre
+    >
 
-      <p class="mt-12 text-sm text-subtle">// /dev/humor</p>
-      <pre class="mt-4 text-sm leading-relaxed text-muted">{humor}</pre>
+    <p class="m-0 mt-8 text-[13px] text-ink-muted">
+      // now playing — boot soundtrack
+    </p>
+    <ul class="m-0 mt-3 list-none space-y-1 p-0 text-[13px] text-ink-muted">
+      {
+        playlist.map(([track, title, note]) => (
+          <li class="flex items-baseline gap-3">
+            <span class="font-mono text-ink">{track}</span>
+            <span class="text-ink">{title}</span>
+            <span class="text-ink-muted">// {note}</span>
+          </li>
+        ))
+      }
+    </ul>
 
-      <p class="mt-12 text-sm text-subtle">
-        // mini-game: guess the number in /tmp/rand (1–10)
-      </p>
-      <div class="mt-4 flex items-center gap-3 text-sm">
-        <input
-          id="guess"
-          type="number"
-          min="1"
-          max="10"
-          class="w-24 rounded-sm border border-border bg-elevated px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          aria-label="Guess a number between 1 and 10"
-        />
-        <button
-          id="guess-btn"
-          type="button"
-          class="rounded-sm border border-border px-4 py-2 text-accent transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          ~$ ./guess
-        </button>
-        <span id="guess-out" class="text-muted">awaiting input...</span>
-      </div>
+    <p class="m-0 mt-8 text-[13px] text-ink-muted">// /dev/humor</p>
+    <pre
+      class="ascii mt-3 overflow-x-auto text-[14px] text-ink-muted">{humor}</pre
+    >
 
-      <p class="mt-12 text-sm text-subtle">
-        // you made it. log out cleanly.
-      </p>
+    <p class="m-0 mt-8 text-[13px] text-ink-muted">
+      // mini-game: guess the number in /tmp/rand (1–10)
+    </p>
+    <div class="mt-3 flex items-center gap-3 text-[13px]">
+      <input
+        id="guess"
+        type="number"
+        min="1"
+        max="10"
+        class="bevel-sunken w-24 bg-highlight px-2 py-1 text-ink"
+        aria-label="Guess a number between 1 and 10"
+      />
+      <button
+        id="guess-btn"
+        type="button"
+        class="bevel-raised bg-face px-3 py-1"
+      >
+        ~$ ./guess
+      </button>
+      <span id="guess-out" class="text-ink-muted">awaiting input...</span>
     </div>
-  </section>
+
+    <p class="m-0 mt-8 text-[13px] text-ink-muted">
+      // you made it. log out cleanly.
+    </p>
+  </Window>
 
   <script is:inline>
     const target = Math.floor(Math.random() * 10) + 1;

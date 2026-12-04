@@ -1,11 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import Window from '../components/ui/Window.astro';
+import PlatinumButton from '../components/ui/PlatinumButton.astro';
 
 const ascii404 = [
-  '   _  _     ___   _  _  ',
-  '  | || |   / _ \\ | || | ',
-  '  | || |_ | (_) | | || |_',
-  '  |_||_(_) \\___/ |_||_(_)',
+  ' _  _      ___    _  _   ',
+  '| || |    / _ \\  | || |  ',
+  '| || |_   | | |  | || |_ ',
+  '|__   _|  | | |  |__   _|',
+  '   |_|    \\___/     |_|  ',
 ].join('\n');
 ---
 
@@ -13,38 +16,31 @@ const ascii404 = [
   title="404 — Command Not Found"
   description="Page not found. That command doesn't exist on this machine."
 >
-  <section class="min-h-screen text-foreground">
+  <Window title="404">
     <h1 class="sr-only">404 — Command Not Found</h1>
-    <div class="mx-auto max-w-2xl px-6 py-16 font-mono">
-      <pre
-        class="overflow-x-auto text-sm leading-relaxed text-accent"
-        aria-hidden="true">
-{ascii404}</pre>
 
-      <p class="mt-6 text-sm text-muted">
-        zsh: command not found: <span id="missing-path" class="text-amber"
-          >/404</span
-        >
-      </p>
+    <pre
+      class="ascii m-0 overflow-x-auto text-[14px] text-ink"
+      aria-hidden="true">{ascii404}</pre>
 
-      <div class="mt-10 flex items-center gap-6 text-sm">
-        <a
-          href="/"
-          class="rounded-sm border border-border px-4 py-2 text-accent transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          ~$ cd ..
-        </a>
-        <span class="text-subtle">// back to the surface</span>
-      </div>
+    <p class="mt-4 text-[13px] text-ink-muted">
+      zsh: command not found: <span id="missing-path" class="text-alert"
+        >/404</span
+      >
+    </p>
+
+    <div class="mt-6 flex items-center gap-4 text-[13px]">
+      <PlatinumButton variant="default" href="/">~$ cd ..</PlatinumButton>
+      <span class="text-ink-muted">// back to the surface</span>
     </div>
-  </section>
+  </Window>
 
   <script is:inline>
     // A static 404 can't know the requested path at build time, so patch the
     // missing path in from the browser URL once the page is parsed.
     const missing = document.getElementById('missing-path');
     if (missing) {
-      missing.textContent = window.location.pathname || '/';
+      missing.textContent = window.location.pathname || '/404';
     }
   </script>
 </Base>

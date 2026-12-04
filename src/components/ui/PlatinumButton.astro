@@ -1,0 +1,67 @@
+---
+interface Props {
+  href: string;
+  variant?: 'default' | 'primary' | 'plain';
+}
+
+const { href, variant = 'default' } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'btn',
+    variant === 'primary' && 'primary',
+    variant === 'plain' && 'plain',
+  ]}
+>
+  <slot />
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 12px;
+    background: var(--face);
+    border: 1px solid var(--ink);
+    box-shadow:
+      inset 1px 1px 0 var(--highlight),
+      inset -1px -1px 0 var(--shadow);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .btn:hover,
+  .btn:focus-visible {
+    background: var(--face-light);
+  }
+
+  .btn:active {
+    background: var(--ink);
+    color: var(--selection-fg);
+  }
+
+  .btn.primary {
+    outline: 1px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .btn.plain {
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    color: var(--link);
+    text-decoration: underline;
+  }
+
+  .btn.plain:hover,
+  .btn.plain:focus-visible {
+    background: none;
+    color: var(--selection);
+  }
+</style>

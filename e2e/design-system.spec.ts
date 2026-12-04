@@ -150,3 +150,39 @@ test('terminal view is a CRT panel inside a Platinum window', async ({
   expect(bg).toBe('rgb(0, 0, 0)');
   await expect(page.getByLabel('Terminal input')).toBeVisible();
 });
+
+test('/projects is not a dead end', async ({ page }) => {
+  await page.goto('/projects');
+  await expect(
+    page.getByTestId('menu-bar').getByRole('link', { name: 'CoastlineRain' }),
+  ).toBeVisible();
+});
+
+test('404 renders legible ASCII', async ({ page }) => {
+  const response = await page.goto('/this-page-does-not-exist');
+  expect(response?.status()).toBe(404);
+  const art = await page.locator('pre').first().textContent();
+  expect(art).toContain('|__   _|  | | |  |__   _|');
+  expect(art?.trim().split('\n')).toHaveLength(5);
+});
+
+test('secret pages keep the menu bar', async ({ page }) => {
+  for (const path of ['/secret', '/Sup3r_s3Cr3T_p4G3']) {
+    await page.goto(path);
+    await expect(page.getByTestId('menu-bar')).toBeVisible();
+  }
+});
+
+test('all pages share one content width', async ({ page }) => {
+  const width = async (path: string) => {
+    await page.goto(path);
+    return page
+      .getByTestId('window')
+      .evaluate((el) => el.getBoundingClientRect().width);
+  };
+  const home = await width('/');
+  const projects = await width('/projects');
+  const tty = await width('/tty');
+  expect(Math.abs(home - projects)).toBeLessThanOrEqual(1);
+  expect(Math.abs(home - tty)).toBeLessThanOrEqual(1);
+});
