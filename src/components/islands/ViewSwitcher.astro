@@ -1,15 +1,17 @@
 ---
 import { viewStore, type ViewType } from '@/lib/viewStore';
 import Resume from '@/components/ui/Resume.astro';
-import ProjectsView from './ProjectsView';
+import FinderGrid from '@/components/ui/FinderGrid.astro';
 import TerminalCLI from './TerminalCLI';
 import type { Project } from '@/lib/cli/filesystem';
+import type { ProjectCard } from '@/lib/projects';
 
 interface Props {
   projects: Project[];
+  cards: ProjectCard[];
 }
 
-const { projects } = Astro.props;
+const { projects, cards } = Astro.props;
 
 // Initial view from the shared store. The inline script below re-reads
 // `?view=` on load, because a static build cannot know the query string.
@@ -36,7 +38,7 @@ const activeView: ViewType = viewStore.get();
     data-view="projects"
     hidden={activeView !== 'projects'}
   >
-    <ProjectsView client:visible />
+    <FinderGrid cards={cards} />
   </div>
 
   <div

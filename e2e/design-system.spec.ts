@@ -105,3 +105,35 @@ test('prose is capped at 68 characters', async ({ page }) => {
     });
   expect(max).toBeLessThanOrEqual(threshold + 1);
 });
+
+test('project grid renders one thumbnail and one link per card', async ({
+  page,
+}) => {
+  await page.goto('/?view=projects');
+  const cards = page.getByTestId('finder-grid').getByRole('article');
+  await expect(cards).not.toHaveCount(0);
+  for (const card of await cards.all()) {
+    await expect(card.locator('a')).toHaveCount(1);
+    await expect(
+      card.locator('img, [data-testid="project-thumb-fallback"]'),
+    ).toHaveCount(1);
+  }
+});
+
+test('a missing image never renders as a broken img', async ({ page }) => {
+  await page.goto('/?view=projects');
+  const media = page
+    .getByTestId('finder-grid')
+    .locator('img, [data-testid="project-thumb-fallback"]');
+  expect(await media.count()).toBeGreaterThan(0);
+  for (let i = 0; i < (await media.count()); i += 1) {
+    const el = media.nth(i);
+    const box = await el.boundingBox();
+    expect(box?.width ?? 0).toBeGreaterThan(0);
+    if ((await el.evaluate((n) => n.tagName)) === 'IMG') {
+      expect(
+        await el.evaluate((n: HTMLImageElement) => n.naturalWidth),
+      ).toBeGreaterThan(0);
+    }
+  }
+});

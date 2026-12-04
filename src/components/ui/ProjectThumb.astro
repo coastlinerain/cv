@@ -1,0 +1,76 @@
+---
+import type { Thumb } from '@/lib/projects';
+
+interface Props {
+  thumb?: Thumb;
+  alt: string;
+  initial: string;
+  class?: string;
+}
+
+const { thumb, alt, initial, class: className } = Astro.props;
+---
+
+{
+  thumb ? (
+    <img
+      src={thumb.src}
+      width={thumb.width}
+      height={thumb.height}
+      alt={alt}
+      loading="lazy"
+      class:list={['thumb', className]}
+    />
+  ) : (
+    <div
+      data-testid="project-thumb-fallback"
+      role="img"
+      aria-label={alt}
+      class:list={['thumb', 'fallback', className]}
+    >
+      <span>{initial}</span>
+    </div>
+  )
+}
+
+<style>
+  .thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: var(--face-light);
+    border: 1px solid var(--ink);
+    box-shadow: inset 1px 1px 0 var(--highlight);
+  }
+
+  .fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--dither-light);
+    background-image:
+      linear-gradient(
+        45deg,
+        var(--dither-dark) 25%,
+        transparent 25%,
+        transparent 75%,
+        var(--dither-dark) 75%
+      ),
+      linear-gradient(
+        45deg,
+        var(--dither-dark) 25%,
+        transparent 25%,
+        transparent 75%,
+        var(--dither-dark) 75%
+      );
+    background-size: 4px 4px;
+    background-position:
+      0 0,
+      2px 2px;
+    color: var(--highlight);
+    font-family: var(--font-display);
+    font-size: 48px;
+    line-height: 1;
+  }
+</style>
