@@ -324,3 +324,15 @@ test('no navigation link points at the secret page', async ({ page }) => {
   await page.goto('/secret');
   await expect(page.getByTestId('window')).toBeVisible();
 });
+
+test('trash empty state fits at 360px', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/trash');
+  const art = await page.locator('.trash-art').boundingBox();
+  expect(art?.width ?? 0).toBeGreaterThan(0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    ),
+  ).toBeLessThanOrEqual(1);
+});
