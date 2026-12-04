@@ -6,8 +6,8 @@ This file documents the conventions, workflow, and standards for agents working 
 
 ## Project Overview
 
-**Goal:** Professional portfolio with geeky coder aesthetic (terminal/futuristic), deployed free on Netlify.
-**Stack:** Astro 5 (static) + React 18 islands + shadcn/ui + Tailwind CSS + Framer Motion
+**Goal:** Professional portfolio with a 1990s Mac OS 8 Platinum aesthetic, deployed free on Netlify.
+**Stack:** Astro 5 (static) + React 18 islands + hand-built Platinum components + Tailwind CSS + WebGL
 **Deploy:** Netlify (Forms, Analytics, CDN, custom domain)
 
 ---
@@ -97,22 +97,22 @@ Every design spec must include:
 | Decision           | Value                                                  | Recorded In |
 | ------------------ | ------------------------------------------------------ | ----------- |
 | Framework          | Astro static + React islands                           | Spec        |
-| UI Library         | shadcn/ui + Radix (Tailwind)                           | Spec        |
-| Animation          | Framer Motion in islands                               | Spec        |
+| UI Library         | Hand-built Platinum components (zero-JS Astro)         | Spec        |
+| Animation          | None in the chrome; shader only                        | Spec        |
 | Content            | MDX + Astro Collections (minimal schema)               | Spec        |
-| Hero Visual        | Custom GLSL fragment shader (raymarched terminal grid) | Spec        |
-| Aesthetic          | Terminal + futuristic                                  | Spec        |
-| Fonts              | JetBrains Mono + Space Grotesk (variable)              | Spec        |
-| Colors             | `#00ff88` green, `#0a0a0f` bg, amber accent            | Spec        |
+| Hero Visual        | "Platinum Dither CRT" desktop shader (ordered dither)  | Spec        |
+| Aesthetic          | 1990s Mac OS 8 Platinum                                | Spec        |
+| Fonts              | VT323 (display + mono) + system Helvetica stack        | Spec        |
+| Colors             | Platinum `#DDDDDD`/`#000000`, selection `#000080`      | Spec        |
 | CLI Easter Egg     | Full filesystem metaphor (8 commands)                  | Spec        |
 | Secret Page        | Konami code → `/secret` route                          | Spec        |
 | Console Easter Egg | ASCII art + redirect (user-authored)                   | Spec        |
-| Contact            | Netlify Forms                                          | Spec        |
+| Contact            | Menu-bar `mailto:` link (no form)                      | Spec        |
 | Images             | Astro Assets + Sharp                                   | Spec        |
 | SEO                | Minimal (title, desc, OG, sitemap)                     | Spec        |
 | Analytics          | Plausible/Umami self-hosted                            | Spec        |
 | 404                | ASCII art + `cd ..`                                    | Spec        |
-| Perf Budget        | LCP<2.5s, TBT<200ms, JS<100kB gz                       | Spec        |
+| Perf Budget        | LCP<2.5s, TBT<200ms, JS<85kB gz                         | Spec        |
 | Deploy             | Netlify                                                | Spec        |
 | Future 3D          | Separate `/illustrator` subdomain                      | Spec        |
 
@@ -143,17 +143,19 @@ Every design spec must include:
 
 ### Styling (Tailwind + CSS Variables)
 
-- **Design tokens:** CSS custom properties in `src/styles/global.css`
+- **Design tokens:** CSS custom properties in `src/styles/global.css`, mirrored in `src/lib/theme.ts`
 - **Tailwind config:** Extend theme with tokens (colors, spacing, fonts, radius)
 - **No arbitrary values** — use design tokens or Tailwind scale
-- **Dark mode only** — `class` strategy, but only dark theme implemented
+- **Light only** — `color-scheme: light`; there is no dark theme
+- **Zero radius, no blur, no gradients** except the title-bar pinstripe and the shader
 - **`forced-colors` media query** for high-contrast accessibility
 
 ### GLSL Shaders
 
-- **Location:** `src/styles/shader.glsl` (imported as raw string via `?raw`)
+- **Location:** `src/styles/shaders/platinum.glsl` (imported as raw string via `?raw`)
 - **Precision:** `highp` for fragment
-- **Uniforms:** `uTime`, `uResolution`, `uGridColor`, `uScanlineIntensity`
+- **Uniforms:** `uTime`, `uResolution`, `uDitherDark`, `uDitherLight`, `uDitherSize`, `uMoireAngle`, `uScanlinePitch`, `uScanlineAlpha`, `uRefreshSpeed`, `uVignette`, `uFlicker`
+- **No loops** — constant cost per pixel
 - **Size target:** < 2kB gzipped
 
 ---
@@ -171,8 +173,9 @@ src/
 │   └── Base.astro   # Single layout
 ├── pages/           # File-based routing (.astro)
 ├── styles/
-│   ├── global.css   # Design tokens, reset, base
-│   └── shader.glsl  # Fragment shader source
+│   ├── global.css   # Design tokens, reset, bevel utilities
+│   └── shaders/
+│       └── platinum.glsl  # Desktop fragment shader
 ├── lib/             # Pure TS utilities (no Astro/React deps)
 │   ├── cli/
 │   ├── konami.ts
@@ -204,9 +207,9 @@ src/
 
 ### Island Hydration Rules
 
-- **Above fold only:** `client:load` (Hero only)
-- **Below fold:** `client:visible` (Carousel, CLI, SkillOrbit)
-- **Non-critical:** `client:idle` (ThemeToggle, ContactToast, Analytics)
+- **Above fold only:** `client:load` (`ViewProvider` — the tab strip)
+- **Background:** `client:idle` (`ShaderBackground`)
+- **Below fold:** `client:visible` (`TerminalCLI`)
 - **Never:** `client:only` — defeats Astro's partial hydration
 
 ---
@@ -348,10 +351,10 @@ src/
 | `netlify.toml`                                    | Netlify deploy config    |
 | `package.json`                                    | Scripts, dependencies    |
 | `src/styles/global.css`                           | Design tokens            |
-| `src/styles/shader.glsl`                          | Hero fragment shader     |
-| `src/content/projects/config.ts`                  | Project Zod schema       |
+| `src/styles/shaders/platinum.glsl`                | Desktop fragment shader  |
+| `src/content.config.ts`                           | Project Zod schema       |
 
 ---
 
-**Last Updated:** 2026-12-02
-**Next Review:** After Phase 1 scaffold complete
+**Last Updated:** 2026-12-04
+**Next Review:** After the Platinum reskin is deployed
