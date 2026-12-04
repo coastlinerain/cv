@@ -101,9 +101,10 @@ test('a long job title does not scroll the page at 360px', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/');
   await page.locator('.entry h3').first().evaluate((el) => {
-    el.textContent = 'Principal Staff Platform Infrastructure Engineer '.repeat(
-      2,
-    );
+    el.textContent = 'PrincipalStaffPlatformInfrastructureEngineer'.repeat(2);
+  });
+  await page.locator('.entry-description').first().evaluate((el) => {
+    el.textContent = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
   });
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
@@ -111,11 +112,24 @@ test('a long job title does not scroll the page at 360px', async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
+test('skip link moves focus into the content', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Skip to content' });
+  await expect(skip).toBeFocused();
+  await skip.press('Enter');
+  await expect(page.locator('#content')).toBeFocused();
+});
+
 test('optional résumé fields render no empty elements', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.entry')).toHaveCount(3);
   expect(
-    await page.locator('.entry-description:empty, .entry-subtitle:empty').count(),
+    await page
+      .locator(
+        '.entry-date:empty, .entry-description:empty, .entry-subtitle:empty',
+      )
+      .count(),
   ).toBe(0);
 });
 
@@ -152,7 +166,10 @@ test('a long project title wraps at 360px', async ({ page }) => {
   await page.goto('/projects');
   await expect(page.getByTestId('disk-grid')).toBeVisible();
   await page.locator('article h2').first().evaluate((el) => {
-    el.textContent = 'A Very Long Project Name That Keeps Going '.repeat(3);
+    el.textContent = 'AVeryLongProjectNameThatKeepsGoing'.repeat(3);
+  });
+  await page.locator('.disk__stack li').first().evaluate((el) => {
+    el.textContent = 'supercalifragilisticexpialidocious'.repeat(3);
   });
   expect(
     await page.evaluate(

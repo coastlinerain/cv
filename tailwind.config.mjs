@@ -24,15 +24,6 @@ export default {
         phosphor: 'var(--phosphor)',
         'crt-muted': 'var(--crt-muted)',
         'crt-bg': 'var(--crt-bg)',
-        /* Transitional Platinum aliases — removed with the CSS aliases. */
-        face: 'var(--face)',
-        'face-light': 'var(--face-light)',
-        highlight: 'var(--highlight)',
-        mid: 'var(--mid)',
-        shadow: 'var(--shadow)',
-        'shadow-deep': 'var(--shadow-deep)',
-        'dither-dark': 'var(--dither-dark)',
-        'dither-light': 'var(--dither-light)',
       },
       fontFamily: {
         display: 'var(--font-display)',

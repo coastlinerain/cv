@@ -33,8 +33,8 @@ const slugify = (text: string) =>
 
             <ol class="entries">
               {section.entries.map((entry) => (
-                <li class="entry">
-                  <p class="entry-date">{entry.period}</p>
+                <li class:list={['entry', !entry.period && 'entry--no-date']}>
+                  {entry.period && <p class="entry-date">{entry.period}</p>}
                   <div class="entry__body">
                     <h3 class="entry-title">{entry.title}</h3>
                     {entry.subtitle && (
@@ -127,6 +127,7 @@ const slugify = (text: string) =>
     font-size: 16.5px;
     font-weight: 600;
     line-height: 1.35;
+    overflow-wrap: anywhere;
   }
 
   .entry-subtitle {
@@ -140,6 +141,11 @@ const slugify = (text: string) =>
     margin: 6px 0 0;
     font-size: 17px;
     line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .entry--no-date .entry__body {
+    grid-column: 1 / -1;
   }
 
   .skills {
