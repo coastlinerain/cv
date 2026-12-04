@@ -79,3 +79,55 @@ test.describe('without JavaScript', () => {
     await expect(page).toHaveURL('/projects');
   });
 });
+
+test('home is the résumé with one h1 and no tabs', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.getByRole('tab')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 2 })).toHaveCount(3);
+});
+
+test('dates sit in a 6.5rem gutter', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const cols = await page
+    .locator('.entry')
+    .first()
+    .evaluate((el) => getComputedStyle(el).gridTemplateColumns);
+  expect(cols.startsWith('104px')).toBe(true);
+});
+
+test('a long job title does not scroll the page at 360px', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/');
+  await page.locator('.entry h3').first().evaluate((el) => {
+    el.textContent = 'Principal Staff Platform Infrastructure Engineer '.repeat(
+      2,
+    );
+  });
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test('optional résumé fields render no empty elements', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.entry')).toHaveCount(3);
+  expect(
+    await page.locator('.entry-description:empty, .entry-subtitle:empty').count(),
+  ).toBe(0);
+});
+
+test('print hides chrome and keeps the email', async ({ page }) => {
+  await page.emulateMedia({ media: 'print' });
+  await page.goto('/');
+  await expect(page.getByTestId('screen-bar')).toBeHidden();
+  await expect(page.getByTestId('icon-rail')).toBeHidden();
+  await expect(page.getByRole('link', { name: /@/ })).toBeVisible();
+  const breakInside = await page
+    .locator('.entry')
+    .first()
+    .evaluate((el) => getComputedStyle(el).breakInside);
+  expect(breakInside).toBe('avoid');
+});

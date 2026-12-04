@@ -1,26 +1,21 @@
 ---
-import { getCollection } from 'astro:content';
-
 import Base from '../layouts/Base.astro';
 import Window from '../components/ui/Window.astro';
 import IdentityHeader from '../components/ui/IdentityHeader.astro';
-import ViewProvider from '../components/islands/ViewProvider';
-import ViewSwitcher from '../components/islands/ViewSwitcher.astro';
+import Resume from '../components/ui/Resume.astro';
 import { SITE_OWNER } from '../lib/site';
-import { buildCards } from '../lib/projects';
-
-const entries = await getCollection('projects');
-const projects = entries.map((entry) => entry.data);
-const cards = await buildCards(entries);
 ---
 
 <Base
   title={`${SITE_OWNER.name} — ${SITE_OWNER.jobTitle}`}
   description={`Portfolio of ${SITE_OWNER.name}, a ${SITE_OWNER.jobTitle.toLowerCase()} building things for the web.`}
 >
-  <Window title="CoastlineRain" statusLeft="résumé">
-    <IdentityHeader name={SITE_OWNER.name} jobTitle={SITE_OWNER.jobTitle} />
-    <ViewProvider client:load />
-    <ViewSwitcher projects={projects} cards={cards} />
+  <Window title="coastlinerain.resume" statusLeft="résumé">
+    <IdentityHeader
+      name={SITE_OWNER.name}
+      jobTitle={SITE_OWNER.jobTitle}
+      email={SITE_OWNER.email}
+    />
+    <Resume />
   </Window>
 </Base>

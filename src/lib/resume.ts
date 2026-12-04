@@ -1,7 +1,9 @@
 /**
- * Placeholder résumé content rendered by `<Resume />` on the landing page.
- * Every value below is a stand-in the owner must replace with their real
- * history before launch — search for `TODO(owner)` to find each one.
+ * Résumé content rendered by `<Resume />` on the landing page.
+ *
+ * TODO(owner): replace every sample value below with your real history before
+ * launch. The copy is plausible placeholder text so the layout can be judged;
+ * none of it is a claim about the owner.
  */
 
 /** A single line item inside a résumé section (a job, a degree, etc.). */
@@ -22,9 +24,15 @@ export interface ResumeSection {
   entries: ResumeEntry[];
 }
 
+/** A labelled group of skills, rendered as a definition list row. */
+export interface SkillGroup {
+  label: string;
+  items: string[];
+}
+
 /** The one-paragraph professional summary shown above the section blocks. */
 export const RESUME_SUMMARY =
-  'TODO(owner): Replace with a 2–3 sentence professional summary that says who you are and what you do.';
+  'Frontend engineer with a decade of shipping design systems, developer tools, and the occasional shader. I care about interfaces that stay legible at 3 a.m. and code a new hire can read on day one.';
 
 /** Ordered résumé sections rendered as titled blocks beneath the summary. */
 export const RESUME_SECTIONS: ResumeSection[] = [
@@ -32,16 +40,16 @@ export const RESUME_SECTIONS: ResumeSection[] = [
     heading: 'Experience',
     entries: [
       {
-        title: 'TODO(owner): Job title',
-        subtitle: 'TODO(owner): Company',
-        period: 'TODO(owner): 20XX — present',
+        title: 'Senior Frontend Engineer',
+        subtitle: 'Northwind Systems',
+        period: '2021 — present',
         description:
-          'TODO(owner): One or two sentences describing what you built or owned here.',
+          'Led the design-system rebuild for a 40-engineer product org. Replaced three UI libraries with one, and cut the shipped JavaScript by a third.',
       },
       {
-        title: 'TODO(owner): Earlier job title',
-        subtitle: 'TODO(owner): Company',
-        period: 'TODO(owner): 20XX — 20XX',
+        title: 'Frontend Engineer',
+        subtitle: 'Fieldnote Labs',
+        period: '2017 — 2021',
       },
     ],
   },
@@ -49,11 +57,22 @@ export const RESUME_SECTIONS: ResumeSection[] = [
     heading: 'Education',
     entries: [
       {
-        title: 'TODO(owner): Degree',
-        subtitle: 'TODO(owner): School',
-        period: 'TODO(owner): 20XX',
-        description: 'TODO(owner): Field of study or notable coursework.',
+        title: 'BSc Computer Science',
+        subtitle: 'University of Lisbon',
+        period: '2011 — 2015',
+        description:
+          'Thesis on ordered dithering for low-bit-depth displays.',
       },
     ],
+  },
+];
+
+/** Grouped skills shown after education. Plain lists, never chips. */
+export const RESUME_SKILLS: SkillGroup[] = [
+  { label: 'Languages', items: ['TypeScript', 'Go', 'Rust', 'SQL'] },
+  { label: 'Frontend', items: ['React', 'Astro', 'CSS', 'WebGL'] },
+  {
+    label: 'Infrastructure',
+    items: ['Node', 'Postgres', 'Docker', 'Netlify'],
   },
 ];

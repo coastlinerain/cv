@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import sharp from 'sharp';
 
 // Design-system invariants asserted over the built site. These are the only
 // tests that can see computed styles, so every visual guarantee in the
@@ -54,7 +53,7 @@ test('status bar shows context and the Workbench version', async ({ page }) => {
   await expect(bar).toContainText('Workbench 39.106');
 });
 
-test('prose is capped at 68 characters', async ({ page }) => {
+test('prose is capped at 64 characters', async ({ page }) => {
   await page.goto('/');
   const { max, threshold } = await page
     .getByTestId('content-column')
@@ -71,7 +70,7 @@ test('prose is capped at 68 characters', async ({ page }) => {
       probe.remove();
       return {
         max: Number.parseFloat(getComputedStyle(el).maxWidth),
-        threshold: ch * 68,
+        threshold: ch * 64,
       };
     });
   expect(max).toBeLessThanOrEqual(threshold + 1);
@@ -80,7 +79,7 @@ test('prose is capped at 68 characters', async ({ page }) => {
 test('project grid renders one thumbnail and one link per card', async ({
   page,
 }) => {
-  await page.goto('/?view=projects');
+  await page.goto('/projects');
   const cards = page.getByTestId('finder-grid').getByRole('article');
   await expect(cards).not.toHaveCount(0);
   for (const card of await cards.all()) {
@@ -92,7 +91,7 @@ test('project grid renders one thumbnail and one link per card', async ({
 });
 
 test('a missing image never renders as a broken img', async ({ page }) => {
-  await page.goto('/?view=projects');
+  await page.goto('/projects');
   const media = page
     .getByTestId('finder-grid')
     .locator('img, [data-testid="project-thumb-fallback"]');
@@ -188,30 +187,33 @@ test('320px has no horizontal overflow and keeps a window margin', async ({
   ).toBeVisible();
 });
 
-test('forced colors hides the desktop canvas', async ({ browser }) => {
+test('forced colors keeps the shell legible', async ({ browser }) => {
   const context = await browser.newContext({ forcedColors: 'active' });
   const page = await context.newPage();
   await page.goto('/');
-  const display = await page
-    .locator('canvas')
-    .evaluate((el) => getComputedStyle(el).display);
-  expect(display).toBe('none');
+  await expect(page.getByTestId('screen-bar')).toBeVisible();
+  await expect(
+    page.getByTestId('icon-rail').getByText('Résumé'),
+  ).toBeVisible();
   await context.close();
 });
 
-test('reduced motion still renders the page with a single canvas', async ({
+test('reduced motion renders the page without the window entrance', async ({
   browser,
 }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.locator('canvas')).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const animation = await page
+    .getByTestId('window')
+    .evaluate((el) => getComputedStyle(el).animationName);
+  expect(animation).toBe('none');
   await context.close();
 });
 
 test('project card body copy meets the 15px floor', async ({ page }) => {
-  await page.goto('/?view=projects');
+  await page.goto('/projects');
   const size = await page
     .getByTestId('finder-grid')
     .locator('article p')
@@ -220,47 +222,18 @@ test('project card body copy meets the 15px floor', async ({ page }) => {
   expect(Number.parseFloat(size)).toBeGreaterThanOrEqual(15);
 });
 
-test('each landing view has a heading outline with no skipped levels', async ({
-  page,
-}) => {
-  for (const view of ['', 'projects', 'terminal']) {
-    await page.goto(`/?view=${view}`);
-    const levels = await page
-      .locator('h1,h2,h3,h4,h5,h6')
-      .evaluateAll((els) =>
-        els
-          .filter((el) => !el.closest('[hidden]'))
-          .map((el) => Number(el.tagName.slice(1))),
-      );
-    expect(levels[0], view).toBe(1);
-    for (let i = 1; i < levels.length; i += 1) {
-      expect(levels[i] - levels[i - 1], `${view} at ${i}`).toBeLessThanOrEqual(
-        1,
-      );
-    }
-  }
-});
-
-test('desktop shader paints a non-uniform dithered surface', async ({
-  page,
-}) => {
+test('home has a heading outline with no skipped levels', async ({ page }) => {
   await page.goto('/');
-  const box = await page.locator('canvas').boundingBox();
-  expect(box?.width ?? 0).toBeGreaterThan(0);
-  expect(box?.height ?? 0).toBeGreaterThan(0);
-
-  // Sample the desktop margin left of the window (the window is 960px wide and
-  // centred, so x=16..48 is wallpaper). A painted dither has >1 colour.
-  const shot = await page.screenshot({
-    clip: { x: 16, y: 140, width: 32, height: 32 },
-  });
-  const { data, info } = await sharp(shot)
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const colors = new Set<string>();
-  for (let i = 0; i < data.length; i += info.channels) {
-    colors.add(`${data[i]},${data[i + 1]},${data[i + 2]}`);
+  const levels = await page
+    .locator('h1,h2,h3,h4,h5,h6')
+    .evaluateAll((els) =>
+      els
+        .filter((el) => !el.closest('[hidden]'))
+        .map((el) => Number(el.tagName.slice(1))),
+    );
+  expect(levels[0]).toBe(1);
+  for (let i = 1; i < levels.length; i += 1) {
+    expect(levels[i] - levels[i - 1], `at ${i}`).toBeLessThanOrEqual(1);
   }
-  expect(colors.size).toBeGreaterThan(1);
 });
 

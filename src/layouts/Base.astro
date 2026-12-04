@@ -4,7 +4,6 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/fonts.css';
 import '../styles/global.css';
 import departureMonoUrl from '../assets/fonts/DepartureMono-1.500.woff2?url';
-import ShaderBackground from '../components/islands/ShaderBackground';
 import ScreenBar from '../components/ui/ScreenBar.astro';
 import IconRail from '../components/ui/IconRail.astro';
 import { SITE_OWNER } from '../lib/site';
@@ -131,9 +130,6 @@ const websiteJsonLd = {
 
     {!bare && <ScreenBar current={current} />}
     {!bare && <IconRail current={current} />}
-
-    <!-- Decorative canvas; retired with the Platinum shader. -->
-    <ShaderBackground client:idle />
 
     <main id="content" class="screen">
       <slot />
