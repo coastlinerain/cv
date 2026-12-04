@@ -293,3 +293,12 @@ for (const width of [320, 360]) {
     ).toBeLessThanOrEqual(1);
   });
 }
+
+test('trash page shows an empty bin', async ({ page }) => {
+  await page.goto('/trash');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'The Trash is empty.' }),
+  ).toBeVisible();
+  await expect(page.getByTestId('status-bar')).toContainText('0 objects');
+  await expect(page.locator('.trash-art')).toBeVisible();
+});
