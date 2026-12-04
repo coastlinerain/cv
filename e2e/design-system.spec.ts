@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import sharp from 'sharp';
 
 // Design-system invariants asserted over the built site. These are the only
 // tests that can see computed styles, so every visual guarantee in the
@@ -274,4 +275,47 @@ test('each landing view has a heading outline with no skipped levels', async ({
       );
     }
   }
+});
+
+test('desktop shader paints a non-uniform dithered surface', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const box = await page.locator('canvas').boundingBox();
+  expect(box?.width ?? 0).toBeGreaterThan(0);
+  expect(box?.height ?? 0).toBeGreaterThan(0);
+
+  // Sample the desktop margin left of the window (the window is 960px wide and
+  // centred, so x=16..48 is wallpaper). A painted dither has >1 colour.
+  const shot = await page.screenshot({
+    clip: { x: 16, y: 140, width: 32, height: 32 },
+  });
+  const { data, info } = await sharp(shot)
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const colors = new Set<string>();
+  for (let i = 0; i < data.length; i += info.channels) {
+    colors.add(`${data[i]},${data[i + 1]},${data[i + 2]}`);
+  }
+  expect(colors.size).toBeGreaterThan(1);
+});
+
+test('Back preserves the browser scroll position', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 500 });
+  await page.goto('/');
+  const target = await page.evaluate(() => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const y = Math.max(0, Math.floor(max * 0.8));
+    window.scrollTo(0, y);
+    return y;
+  });
+  expect(target).toBeGreaterThan(50);
+
+  await page.getByRole('tab', { name: 'Projects' }).click();
+  await expect(page).toHaveURL(/view=projects/);
+
+  await page.goBack();
+  await expect(page).not.toHaveURL(/view=projects/);
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(50);
 });
