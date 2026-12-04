@@ -46,9 +46,7 @@ for (const path of ['/', '/projects', '/tty', '/secret']) {
     await page.goto(path);
     await expect(page.getByTestId('screen-bar')).toBeVisible();
     await expect(page.getByTestId('icon-rail')).toBeVisible();
-    await expect(page.getByTestId('icon-rail').getByRole('link')).toHaveCount(
-      5,
-    );
+    await expect(page.getByTestId('icon-rail').getByRole('link')).toHaveCount(6);
   });
 }
 
@@ -262,4 +260,32 @@ test('about page renders as a document', async ({ page }) => {
     page.getByRole('heading', { level: 2, name: 'Currently' }),
   ).toBeVisible();
   await expect(page.getByRole('link', { name: 'GitHub' })).toBeVisible();
+});
+
+test('about icon navigates and marks itself current', async ({ page }) => {
+  await page.goto('/');
+  const rail = page.getByTestId('icon-rail');
+  await expect(rail.getByRole('link')).toHaveCount(6);
+  await rail.getByRole('link', { name: 'About' }).click();
+  await expect(page).toHaveURL('/about');
+  await expect(rail.getByRole('link', { name: 'About' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+});
+
+test('mobile rail shows six icons in a 3x2 grid', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/');
+  const items = page.getByTestId('icon-rail').getByRole('listitem');
+  await expect(items).toHaveCount(6);
+  const tops = await items.evaluateAll((els) =>
+    els.map((el) => Math.round(el.getBoundingClientRect().top)),
+  );
+  expect(new Set(tops).size).toBe(2);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    ),
+  ).toBeLessThanOrEqual(1);
 });

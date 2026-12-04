@@ -3,13 +3,14 @@ import DesktopIcon from './DesktopIcon.astro';
 import { SITE_OWNER } from '../../lib/site';
 
 interface Props {
-  current?: 'resume' | 'projects' | 'tty';
+  current?: 'resume' | 'projects' | 'tty' | 'about';
 }
 
 const { current } = Astro.props;
 
 const icons = [
   { variant: 'resume', label: 'Résumé', href: '/', key: 'resume' },
+  { variant: 'about', label: 'About', href: '/about', key: 'about' },
   { variant: 'projects', label: 'Projects', href: '/projects', key: 'projects' },
   { variant: 'tty', label: 'tty', href: '/tty', key: 'tty' },
   { variant: 'contact', label: 'Contact', href: `mailto:${SITE_OWNER.email}` },
@@ -65,6 +66,17 @@ const icons = [
       gap: 8px;
       min-width: 0;
       overflow-x: auto;
+    }
+  }
+
+  /* Six icons need two rows on a phone; a scrolling strip would hide labels. */
+  @media (max-width: 640px) {
+    .icon-rail ul {
+      display: grid;
+      grid-template-columns: repeat(3, 56px);
+      justify-content: center;
+      gap: 12px 8px;
+      overflow-x: visible;
     }
   }
 </style>
