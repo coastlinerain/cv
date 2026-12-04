@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   CONTRAST_REQUIREMENTS,
+  DECOR_ONLY,
   RADIUS,
   contrastRatio,
   palette,
@@ -14,11 +15,20 @@ describe('palette', () => {
     }
   });
 
-  it('pins the Platinum values', () => {
-    expect(palette.face).toBe('#DDDDDD');
-    expect(palette.ink).toBe('#000000');
-    expect(palette.selection).toBe('#000080');
-    expect(palette.ditherDark).toBe('#1B1B1B');
+  it('pins the Workbench values', () => {
+    expect(palette.desktop).toBe('#0B4FA8');
+    expect(palette.desktopDeep).toBe('#083A7C');
+    expect(palette.paper).toBe('#FFFFFF');
+    expect(palette.chrome).toBe('#F2F2F2');
+    expect(palette.ink).toBe('#16181A');
+    expect(palette.inkMuted).toBe('#5A5F66');
+    expect(palette.amber).toBe('#E8750A');
+    expect(palette.selection).toBe('#0B4FA8');
+  });
+
+  it('never uses a decoration-only colour for text', () => {
+    const textTokens = CONTRAST_REQUIREMENTS.flatMap(({ fg, bg }) => [fg, bg]);
+    for (const decor of DECOR_ONLY) expect(textTokens).not.toContain(decor);
   });
 
   it('keeps radius at zero', () => {
@@ -32,8 +42,8 @@ describe('contrastRatio', () => {
   });
 
   it('is symmetric', () => {
-    expect(contrastRatio('#000000', '#DDDDDD')).toBeCloseTo(
-      contrastRatio('#DDDDDD', '#000000'),
+    expect(contrastRatio('#000000', '#0B4FA8')).toBeCloseTo(
+      contrastRatio('#0B4FA8', '#000000'),
       5,
     );
   });

@@ -1,30 +1,41 @@
 /**
- * The single source of truth for the Platinum palette. The CSS custom
+ * The single source of truth for the Workbench palette. The CSS custom
  * properties in `src/styles/global.css` mirror these values exactly; keep the
- * two in sync. Components that need a colour programmatically (the shader
- * registry) import from here rather than hard-coding a hex.
+ * two in sync. Components that need a colour programmatically import from
+ * here rather than hard-coding a hex.
  */
 export const palette = {
-  ink: '#000000',
-  face: '#DDDDDD',
-  faceLight: '#EEEEEE',
-  highlight: '#FFFFFF',
-  mid: '#CCCCCC',
-  shadow: '#888888',
-  shadowDeep: '#555555',
-  inkMuted: '#444444',
-  selection: '#000080',
+  desktop: '#0B4FA8',
+  desktopBand: '#0A4A9F',
+  desktopDeep: '#083A7C',
+  desktopInk: '#FFFFFF',
+  paper: '#FFFFFF',
+  chrome: '#F2F2F2',
+  chromeDeep: '#C9C9C9',
+  ink: '#16181A',
+  inkMuted: '#5A5F66',
+  rule: '#D8D8D4',
+  amber: '#E8750A',
+  amberText: '#B45309',
+  selection: '#0B4FA8',
   selectionFg: '#FFFFFF',
-  link: '#0000CC',
-  alert: '#BB0000',
-  desktop: '#2A2A2A',
-  ditherDark: '#1B1B1B',
-  ditherLight: '#3A3A3A',
+  link: '#0B4FA8',
+  alert: '#B42318',
   phosphor: '#33FF66',
   crtMuted: '#3FBF66',
+  crtBg: '#000000',
+  /* Transitional: only the Platinum shader reads these; removed in Task 5. */
+  ditherDark: '#1B1B1B',
+  ditherLight: '#3A3A3A',
 } as const;
 
 export type PaletteKey = keyof typeof palette;
+
+/**
+ * Colours that may only be painted as fills, borders, or icon detail. They are
+ * never allowed to carry text: `amber` is 2.59:1 on the desktop.
+ */
+export const DECOR_ONLY = ['amber'] as const satisfies readonly PaletteKey[];
 
 /** Chrome corner radius. Must stay 0 — the era has no rounded corners. */
 export const RADIUS = 0;
@@ -67,11 +78,16 @@ export function contrastRatio(foreground: string, background: string): number {
  * break readability.
  */
 export const CONTRAST_REQUIREMENTS = [
-  { fg: 'ink', bg: 'face', min: 12 },
-  { fg: 'inkMuted', bg: 'face', min: 7 },
-  { fg: 'link', bg: 'face', min: 7 },
-  { fg: 'selectionFg', bg: 'selection', min: 12 },
-  { fg: 'alert', bg: 'face', min: 4.5 },
+  { fg: 'ink', bg: 'paper', min: 12 },
+  { fg: 'ink', bg: 'chrome', min: 12 },
+  { fg: 'inkMuted', bg: 'paper', min: 4.5 },
+  { fg: 'inkMuted', bg: 'chrome', min: 4.5 },
+  { fg: 'desktopInk', bg: 'desktop', min: 4.5 },
+  { fg: 'desktopInk', bg: 'desktopDeep', min: 4.5 },
+  { fg: 'amberText', bg: 'paper', min: 4.5 },
+  { fg: 'selectionFg', bg: 'selection', min: 4.5 },
+  { fg: 'alert', bg: 'paper', min: 4.5 },
+  { fg: 'phosphor', bg: 'crtBg', min: 7 },
 ] as const satisfies ReadonlyArray<{
   fg: PaletteKey;
   bg: PaletteKey;

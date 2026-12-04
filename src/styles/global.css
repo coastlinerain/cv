@@ -1,31 +1,41 @@
 /* src/styles/global.css */
 :root {
-  /* ── Platinum palette ────────────────────────────────────────────────
+  /* ── Workbench palette ───────────────────────────────────────────────
      Mirrors `src/lib/theme.ts`. Change both together. */
-  --ink: #000000;
-  --face: #dddddd;
-  --face-light: #eeeeee;
-  --highlight: #ffffff;
-  --mid: #cccccc;
-  --shadow: #888888;
-  --shadow-deep: #555555;
-  --ink-muted: #444444;
-  --selection: #000080;
+  --desktop: #0b4fa8;
+  --desktop-band: #0a4a9f;
+  --desktop-deep: #083a7c;
+  --desktop-ink: #ffffff;
+  --paper: #ffffff;
+  --chrome: #f2f2f2;
+  --chrome-deep: #c9c9c9;
+  --ink: #16181a;
+  --ink-muted: #5a5f66;
+  --rule: #d8d8d4;
+  --amber: #e8750a;
+  --amber-text: #b45309;
+  --selection: #0b4fa8;
   --selection-fg: #ffffff;
-  --link: #0000cc;
-  --alert: #bb0000;
-
-  /* Desktop / shader */
-  --desktop: #2a2a2a;
-  --dither-dark: #1b1b1b;
-  --dither-light: #3a3a3a;
+  --link: #0b4fa8;
+  --alert: #b42318;
   --phosphor: #33ff66;
   --crt-muted: #3fbf66;
+  --crt-bg: #000000;
+
+  /* Transitional Platinum aliases — removed in the cleanup task. */
+  --face: var(--chrome);
+  --face-light: var(--paper);
+  --highlight: #ffffff;
+  --mid: var(--chrome-deep);
+  --shadow: #8a8a86;
+  --shadow-deep: #6b6b67;
+  --dither-dark: #1b1b1b;
+  --dither-light: #3a3a3a;
 
   /* Typography */
-  --font-display: 'VT323', 'Monaco', 'Menlo', monospace;
-  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-mono: 'VT323', 'Monaco', 'Menlo', monospace;
+  --font-display: 'Departure Mono', 'IBM Plex Mono', monospace;
+  --font-sans: 'IBM Plex Sans', system-ui, 'Helvetica Neue', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'DejaVu Sans Mono', monospace;
 
   /* Metrics */
   --window-max: 60rem;
