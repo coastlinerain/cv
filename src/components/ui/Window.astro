@@ -62,6 +62,8 @@ const {
     let startY = 0;
     let startLeft = 0;
     let startTop = 0;
+    let clipLeft = 0;
+    let clipRight = 0;
     let dragging = false;
 
     const reset = () => {
@@ -76,6 +78,11 @@ const {
       event.preventDefault();
       win.style.animation = 'none';
       const rect = win.getBoundingClientRect();
+      const clip = document
+        .querySelector<HTMLElement>('.screen')
+        ?.getBoundingClientRect();
+      clipLeft = clip?.left ?? 0;
+      clipRight = clip?.right ?? innerWidth;
       startX = event.clientX;
       startY = event.clientY;
       startLeft = rect.left;
@@ -90,12 +97,12 @@ const {
       const rect = win.getBoundingClientRect();
       const left = clamp(
         startLeft + (event.clientX - startX),
-        MARGIN - rect.width,
-        innerWidth - MARGIN,
+        clipLeft + MARGIN - rect.width,
+        clipRight - MARGIN,
       );
       const top = clamp(
         startTop + (event.clientY - startY),
-        0,
+        TITLEBAR,
         innerHeight - TITLEBAR,
       );
       tx += left - rect.left;

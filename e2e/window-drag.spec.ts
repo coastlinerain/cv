@@ -15,6 +15,16 @@ const translateOf = (page: Page) =>
     return { x: matrix.m41, y: matrix.m42 };
   });
 
+/** Width of the window that is actually inside the clipping screen. */
+const visibleWidth = async (page: Page) => {
+  const win = (await page.getByTestId('window').boundingBox())!;
+  const screen = (await page.locator('.screen').boundingBox())!;
+  return (
+    Math.min(win.x + win.width, screen.x + screen.width) -
+    Math.max(win.x, screen.x)
+  );
+};
+
 test('dragging the titlebar moves the window', async ({ page }) => {
   await page.goto('/');
   await settle(page);
@@ -75,8 +85,30 @@ test('the titlebar cannot be dragged off-screen', async ({ page }) => {
   expect(moved.y).toBeLessThan(0);
 
   const after = (await win.boundingBox())!;
-  expect(after.y).toBeGreaterThanOrEqual(0);
-  expect(after.x + after.width).toBeGreaterThanOrEqual(160);
+  expect(await visibleWidth(page)).toBeGreaterThanOrEqual(160);
+  expect(after.y).toBeGreaterThanOrEqual(32);
+});
+
+test('a wide viewport cannot hide the window past the clip edge', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/');
+  await settle(page);
+  const win = page.getByTestId('window');
+  const bar = win.locator('.titlebar');
+
+  // Drag right, then grab the remaining sliver and drag again. With a
+  // viewport-based clamp the window would end past the 1200px screen clip.
+  for (let i = 0; i < 2; i += 1) {
+    const b = (await bar.boundingBox())!;
+    await page.mouse.move(b.x + 20, b.y + 16);
+    await page.mouse.down();
+    await page.mouse.move(4000, b.y + 16, { steps: 6 });
+    await page.mouse.up();
+  }
+
+  expect(await visibleWidth(page)).toBeGreaterThanOrEqual(160);
 });
 
 test('a drag does not scroll the page sideways', async ({ page }) => {
