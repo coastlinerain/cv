@@ -79,7 +79,7 @@ function toFrontmatter(project: Project): string {
  * plain `ls` hides it and only `ls -a` reveals it.
  */
 const SECRET_CONTENT = [
-  'Congratulations, you ran `ls -a`.',
+  'Congratulations, you found me.',
   '',
   'This file is 0 bytes of secrecy. But you might find something, somewhere...',
 ].join('\n');

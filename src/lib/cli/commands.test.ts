@@ -159,7 +159,7 @@ describe('ls flags', () => {
   it('prints the joke with cat', () => {
     const r = executeCommand('cat .secret.txt', ctx());
     expect(r.output).toEqual([
-      'Congratulations, you ran `ls -a`.',
+      'Congratulations, you found me.',
       '',
       'This file is 0 bytes of secrecy. But you might find something, somewhere...',
     ]);

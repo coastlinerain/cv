@@ -94,7 +94,7 @@ describe('hidden dotfile', () => {
     if (node?.type !== 'file') throw new Error('expected a file');
     expect(node.content).toBe(
       [
-        'Congratulations, you ran `ls -a`.',
+        'Congratulations, you found me.',
         '',
         'This file is 0 bytes of secrecy. But you might find something, somewhere...',
       ].join('\n'),
