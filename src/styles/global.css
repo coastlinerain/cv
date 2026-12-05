@@ -393,3 +393,28 @@ body.shell--bare .screen {
     gap: 2px;
   }
 }
+
+/* ── Window drag ────────────────────────────────────────────────────── */
+
+/* A dragged window may hang off the right edge; clip it inside the screen
+   instead of growing a horizontal scrollbar. */
+.screen {
+  overflow-x: clip;
+}
+
+@media (min-width: 900px) {
+  .titlebar {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .window[data-dragging] {
+    position: relative;
+    z-index: 90;
+  }
+
+  .window[data-dragging] .titlebar {
+    cursor: grabbing;
+    user-select: none;
+  }
+}

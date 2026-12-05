@@ -27,10 +27,11 @@ const {
 <section
   id={id}
   data-testid="window"
+  data-window
   aria-label={title}
   class:list={['window', width === 'wide' && 'window--wide', className]}
 >
-  <header class="titlebar">
+  <header class="titlebar" data-window-titlebar>
     <span class="gadget gadget--close" aria-hidden="true"></span>
     <span class="titlebar__title">{title}</span>
     <span class="gadget gadget--depth" aria-hidden="true"></span>
@@ -42,3 +43,80 @@ const {
 
   <StatusBar left={statusLeft} right={statusRight} />
 </section>
+
+<script>
+  const MARGIN = 160;
+  const TITLEBAR = 32;
+
+  const clamp = (value: number, min: number, max: number) =>
+    Math.min(Math.max(value, min), max);
+
+  function initWindowDrag() {
+    const win = document.querySelector<HTMLElement>('[data-window]');
+    const bar = win?.querySelector<HTMLElement>('[data-window-titlebar]');
+    if (!win || !bar) return;
+
+    let tx = 0;
+    let ty = 0;
+    let startX = 0;
+    let startY = 0;
+    let startLeft = 0;
+    let startTop = 0;
+    let dragging = false;
+
+    const reset = () => {
+      tx = 0;
+      ty = 0;
+      win.style.transform = '';
+    };
+
+    bar.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      if (!matchMedia('(min-width: 900px)').matches) return;
+      event.preventDefault();
+      win.style.animation = 'none';
+      const rect = win.getBoundingClientRect();
+      startX = event.clientX;
+      startY = event.clientY;
+      startLeft = rect.left;
+      startTop = rect.top;
+      dragging = true;
+      win.dataset.dragging = '';
+      bar.setPointerCapture(event.pointerId);
+    });
+
+    bar.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      const rect = win.getBoundingClientRect();
+      const left = clamp(
+        startLeft + (event.clientX - startX),
+        MARGIN - rect.width,
+        innerWidth - MARGIN,
+      );
+      const top = clamp(
+        startTop + (event.clientY - startY),
+        0,
+        innerHeight - TITLEBAR,
+      );
+      tx += left - rect.left;
+      ty += top - rect.top;
+      win.style.transform = `translate(${tx}px, ${ty}px)`;
+    });
+
+    const end = (event: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      delete win.dataset.dragging;
+      if (bar.hasPointerCapture(event.pointerId)) {
+        bar.releasePointerCapture(event.pointerId);
+      }
+    };
+
+    bar.addEventListener('pointerup', end);
+    bar.addEventListener('pointercancel', end);
+    bar.addEventListener('dblclick', reset);
+    addEventListener('resize', reset);
+  }
+
+  initWindowDrag();
+</script>
