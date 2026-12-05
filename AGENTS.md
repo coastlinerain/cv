@@ -109,6 +109,7 @@ Every design spec must include:
 | Console Easter Egg | ASCII art + redirect (user-authored)                   | Spec        |
 | Contact            | Menu-bar `mailto:` link (no form)                      | Spec        |
 | Now page           | `/now` snapshot; Now replaces Contact in the rail      | Spec        |
+| Window drag        | Titlebar drag, desktop only, resets on navigation      | Spec        |
 | Images             | Astro Assets + Sharp                                   | Spec        |
 | SEO                | Minimal (title, desc, OG, sitemap)                     | Spec        |
 | Analytics          | Plausible/Umami self-hosted                            | Spec        |

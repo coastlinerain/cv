@@ -418,3 +418,9 @@ body.shell--bare .screen {
     user-select: none;
   }
 }
+
+@media print {
+  .window {
+    transform: none !important;
+  }
+}

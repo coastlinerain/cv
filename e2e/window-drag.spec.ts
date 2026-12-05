@@ -114,3 +114,26 @@ test('below 900px the window does not move', async ({ page }) => {
   expect(Math.abs(after.x - before.x)).toBeLessThanOrEqual(1);
   expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(1);
 });
+
+test('print ignores the dragged position', async ({ page }) => {
+  await page.goto('/');
+  await settle(page);
+  const bar = page.getByTestId('window').locator('.titlebar');
+  const b = (await bar.boundingBox())!;
+
+  await page.mouse.move(b.x + 40, b.y + 16);
+  await page.mouse.down();
+  await page.mouse.move(b.x + 200, b.y + 120, { steps: 6 });
+  await page.mouse.up();
+
+  expect((await translateOf(page)).x).toBeGreaterThan(50);
+
+  await page.emulateMedia({ media: 'print' });
+  await expect
+    .poll(() =>
+      page
+        .getByTestId('window')
+        .evaluate((el) => getComputedStyle(el).transform),
+    )
+    .toBe('none');
+});
