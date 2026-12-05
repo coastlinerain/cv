@@ -27,7 +27,7 @@ test('no interactive chrome has a rounded corner', async ({ page }) => {
 });
 
 test('screen bar is present on every shell route', async ({ page }) => {
-  for (const path of ['/', '/projects', '/tty', '/about', '/trash']) {
+  for (const path of ['/', '/projects', '/tty', '/about', '/now', '/trash']) {
     await page.goto(path);
     await expect(page.getByTestId('screen-bar')).toBeVisible();
     await expect(
@@ -54,7 +54,7 @@ test('status bar shows context and the Workbench version', async ({ page }) => {
 });
 
 test('prose is capped at 64 characters', async ({ page }) => {
-  for (const path of ['/', '/about']) {
+  for (const path of ['/', '/about', '/now']) {
     await page.goto(path);
     const { max, threshold } = await page
       .getByTestId('content-column')

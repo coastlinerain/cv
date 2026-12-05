@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Window from '../components/ui/Window.astro';
+import { SITE_OWNER } from '../lib/site';
+
+const UPDATED = '2026-12-05';
+---
+
+<Base
+  title={`Now — ${SITE_OWNER.name}`}
+  description="What I'm working on right now."
+>
+  <Window title="coastlinerain.now" statusLeft={`last updated ${UPDATED}`}>
+    <article class="now" data-testid="content-column">
+      <h1>Now</h1>
+
+      <p>
+        Right now I'm working alongside AI in production, and the deciding
+        factor is not the model. It is the method. Spec-driven development: the
+        spec is written and approved before any code, then cut into atomic tasks
+        with acceptance criteria. Sub-agent driven development: independent
+        tasks go to separate agents, each with its own scope and context.
+      </p>
+
+      <p>
+        Building something large by pasting whatever the model emits is a slow
+        collapse. It looks finished early, nothing is reviewed, and the failures
+        surface at integration, when the parts were never designed to meet. The
+        leverage is in the constraints: a scope, a plan, a review, and a person
+        who signs off.
+      </p>
+
+      <h2>The method</h2>
+
+      <dl>
+        <div>
+          <dt>Spec first</dt>
+          <dd>
+            a spec approved before code, then atomic tasks with acceptance
+            criteria
+          </dd>
+        </div>
+        <div>
+          <dt>Sub-agents</dt>
+          <dd>
+            independent scopes in parallel, and a reviewer that did not write
+            the code
+          </dd>
+        </div>
+        <div>
+          <dt>Review</dt>
+          <dd>read it, run it, then merge</dd>
+        </div>
+      </dl>
+
+      <p>This site was built that way.</p>
+    </article>
+  </Window>
+</Base>
+
+<style>
+  .now {
+    max-width: 64ch;
+  }
+
+  .now h1 {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .now p {
+    margin: 16px 0 0;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .now h2 {
+    margin: 40px 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--amber);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .now dl {
+    margin: 0;
+  }
+
+  .now dl > div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 24px;
+    padding: 6px 0;
+  }
+
+  .now dt {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .now dd {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 640px) {
+    .now dl > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+  }
+</style>

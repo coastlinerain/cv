@@ -221,7 +221,7 @@ test('terminal keeps the CRT at 16px with a faint scanline', async ({
 });
 
 test('no text renders below 12px', async ({ page }) => {
-  for (const path of ['/', '/about', '/projects', '/projects/project-1', '/tty', '/secret']) {
+  for (const path of ['/', '/about', '/now', '/projects', '/projects/project-1', '/tty', '/secret']) {
     await page.goto(path);
     const smallest = await page.evaluate(() => {
       const sizes = [...document.querySelectorAll('body *')]
@@ -330,6 +330,38 @@ test('trash empty state fits at 360px', async ({ page }) => {
   await page.goto('/trash');
   const art = await page.locator('.trash-art').boundingBox();
   expect(art?.width ?? 0).toBeGreaterThan(0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    ),
+  ).toBeLessThanOrEqual(1);
+});
+
+test('now page shows the snapshot and its date', async ({ page }) => {
+  await page.goto('/now');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Now' }),
+  ).toBeVisible();
+  await expect(page.getByTestId('window')).toContainText('coastlinerain.now');
+  await expect(page.getByTestId('status-bar')).toContainText(
+    'last updated 2026-12-05',
+  );
+  await expect(
+    page.getByRole('heading', { level: 2, name: 'The method' }),
+  ).toBeVisible();
+});
+
+test('now copy keeps the house voice', async ({ page }) => {
+  await page.goto('/now');
+  const text = await page.getByTestId('content-column').innerText();
+  expect(text).not.toMatch(/—/);
+  expect(text).not.toMatch(/\byou(r)?\b/i);
+  expect(text).not.toMatch(/\bwe\b/i);
+});
+
+test('now page fits at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/now');
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
