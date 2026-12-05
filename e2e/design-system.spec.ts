@@ -231,3 +231,11 @@ test('home has a heading outline with no skipped levels', async ({ page }) => {
   }
 });
 
+
+test('the window widens with the screen but caps at 1120', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const box = (await page.getByTestId('window').boundingBox())!;
+  expect(box.width).toBeGreaterThan(960);
+  expect(box.width).toBeLessThanOrEqual(1120);
+});

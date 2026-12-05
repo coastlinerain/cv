@@ -164,8 +164,10 @@ body {
 
 /* ── Workbench chrome ──────────────────────────────────────────────── */
 .window {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 960px;
+  max-width: 1120px;
   margin-inline: auto;
   background: var(--paper);
   border: 2px solid var(--ink);
@@ -278,7 +280,7 @@ body.shell--bare {
 .screen {
   grid-column: 2;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1440px;
   margin-inline: auto;
   padding: 40px 32px 64px;
 }
@@ -395,12 +397,6 @@ body.shell--bare .screen {
 }
 
 /* ── Window drag ────────────────────────────────────────────────────── */
-
-/* A dragged window may hang off the right edge; clip it inside the screen
-   instead of growing a horizontal scrollbar. */
-.screen {
-  overflow-x: clip;
-}
 
 @media (min-width: 900px) {
   .titlebar {
