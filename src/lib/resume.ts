@@ -51,8 +51,8 @@ export const RESUME_SECTIONS: ResumeSection[] = [
           `I spent a month working with this speech therapist and developed an application 
           to help children with speech and reading comprehension. The application 
           involved reading or writing sentences that appeared on the screen for a 
-          set amount of time, with customizable difficulty levels and various categories—ranging 
-          from individual words and phrases to full texts.
+          set amount of time, with customizable difficulty levels and various
+          categories, ranging from individual words and phrases to full texts.
           Unfortunately, I cannot showcase it, as it is closed-source software.`,
       },
       {
@@ -99,7 +99,7 @@ export const RESUME_SECTIONS: ResumeSection[] = [
 
 /** Grouped skills shown after education. Plain lists, never chips. */
 export const RESUME_SKILLS: SkillGroup[] = [
-  { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Java', 'C++', 'Python', 'Rust', 'SQL', 'MQL(MongoDB)'] },
+  { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Java', 'C++', 'Python', 'Rust', 'SQL', 'MQL (MongoDB)'] },
   { label: 'Frontend', items: ['React', 'Astro', 'Angular', 'WebGL'] },
   { label: 'Backend', items: ['Spring Boot', 'Flask', 'Express.js'] },
 
