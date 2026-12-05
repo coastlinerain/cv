@@ -24,13 +24,15 @@ const thumb = await resolveThumb(image, 960);
 
 <Base title={`${title} — ${SITE_OWNER.name}`} description={description}>
   <Window title={entry.slug} statusLeft="1 object">
-    <div class="project">
+    <div class="project-hero">
       <ProjectThumb
         thumb={thumb}
         alt={`${title} preview`}
         initial={title.charAt(0)}
       />
+    </div>
 
+    <div class="project">
       <h1 class="project__title">{title}</h1>
       <p class="project__description">{description}</p>
 
@@ -59,6 +61,12 @@ const thumb = await resolveThumb(image, 960);
 </Base>
 
 <style>
+  /* The hero is centered in the window; the prose stays in its left column. */
+  .project-hero {
+    max-width: 64ch;
+    margin: 0 auto;
+  }
+
   .project {
     max-width: 64ch;
   }
