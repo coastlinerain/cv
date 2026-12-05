@@ -1,7 +1,12 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
-const settle = (page: Page) => page.waitForTimeout(350);
+const settle = (page: Page) =>
+  page.getByTestId('window').evaluate((el) =>
+    Promise.all(
+      el.getAnimations().map((animation) => animation.finished.catch(() => {})),
+    ),
+  );
 
 /**
  * The window's entrance animation leaves a computed matrix, so presence of a
@@ -168,4 +173,46 @@ test('print ignores the dragged position', async ({ page }) => {
         .evaluate((el) => getComputedStyle(el).transform),
     )
     .toBe('none');
+});
+
+test('resizing resets a dragged window', async ({ page }) => {
+  await page.goto('/');
+  await settle(page);
+  const bar = page.getByTestId('window').locator('.titlebar');
+  const b = (await bar.boundingBox())!;
+
+  await page.mouse.move(b.x + 40, b.y + 16);
+  await page.mouse.down();
+  await page.mouse.move(b.x + 200, b.y + 120, { steps: 6 });
+  await page.mouse.up();
+  expect((await translateOf(page)).x).toBeGreaterThan(50);
+
+  await page.setViewportSize({ width: 1100, height: 900 });
+  await expect.poll(() => translateOf(page)).toEqual({ x: 0, y: 0 });
+});
+
+test('a lost pointer capture ends the drag', async ({ page }) => {
+  await page.goto('/');
+  await settle(page);
+  const win = page.getByTestId('window');
+  const bar = win.locator('.titlebar');
+  const b = (await bar.boundingBox())!;
+
+  await page.mouse.move(b.x + 40, b.y + 16);
+  await page.mouse.down();
+  await page.mouse.move(b.x + 120, b.y + 80, { steps: 4 });
+
+  const moved = await translateOf(page);
+  expect(moved.x).toBeGreaterThan(50);
+
+  await bar.dispatchEvent('lostpointercapture', { pointerId: 1 });
+  await bar.dispatchEvent('pointermove', {
+    pointerId: 1,
+    clientX: b.x + 420,
+    clientY: b.y + 300,
+    buttons: 1,
+  });
+
+  expect(await translateOf(page)).toEqual(moved);
+  await page.mouse.up();
 });

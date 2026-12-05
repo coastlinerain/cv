@@ -1,17 +1,18 @@
 // scripts/sizecheck.mjs
 //
 // Enforces the asset budgets from the design spec:
-//   - dist/**/*.js  total < 85 kB (gzipped)
+//   - dist/**/*.js  total < 85 kB (gzipped), plus the largest page's inline
+//     module scripts, which are not emitted as separate .js files
 //   - dist/**/*.css total < 15 kB (gzipped)
 //   - dist/**/*.woff2 total <= 90 kB (raw; woff2 is already compressed)
 //
 // Exit code 0 when under budget, 1 when a budget is exceeded. Run after a
 // successful `npm run build` so `dist/` is present.
-import { statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gzipSizeFromFileSync } from 'gzip-size';
+import { gzipSizeFromFileSync, gzipSizeSync } from 'gzip-size';
 
 const DIST = resolve(fileURLToPath(new URL('..', import.meta.url)), 'dist');
 const BUDGETS = [
@@ -37,6 +38,18 @@ async function collect() {
   return files;
 }
 
+/** Gzipped weight of the inline scripts in one built page. */
+function gzipInlineScripts(html) {
+  let total = 0;
+  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const attrs = match[1];
+    if (/\bsrc\s*=/i.test(attrs)) continue;
+    if (/type\s*=\s*["']application\/(?:ld\+)?json["']/i.test(attrs)) continue;
+    total += gzipSizeSync(match[2]);
+  }
+  return total;
+}
+
 const files = await collect();
 if (files.length === 0) {
   console.error(
@@ -45,23 +58,35 @@ if (files.length === 0) {
   process.exit(1);
 }
 
+const inlineJs = files
+  .filter((file) => file.endsWith('.html'))
+  .reduce(
+    (max, file) => Math.max(max, gzipInlineScripts(readFileSync(file, 'utf8'))),
+    0,
+  );
+
 let failed = false;
 for (const { label, ext, budget, raw } of BUDGETS) {
   const matches = files.filter((file) => file.endsWith(ext));
-  const total = matches.reduce(
-    (sum, file) =>
-      sum + (raw ? statSync(file).size : gzipSizeFromFileSync(file)),
-    0,
-  );
+  const total =
+    matches.reduce(
+      (sum, file) =>
+        sum + (raw ? statSync(file).size : gzipSizeFromFileSync(file)),
+      0,
+    ) + (label === 'JS' ? inlineJs : 0);
 
   const status = total < budget ? 'ok' : 'OVER BUDGET';
   if (total >= budget) failed = true;
 
+  const detail = matches.length
+    ? `${matches.length} file${matches.length === 1 ? '' : 's'}`
+    : '';
+  const inlineDetail =
+    label === 'JS' && inlineJs > 0 ? `, ${kB(inlineJs)} inline` : '';
+
   console.log(
     `${label} (${raw ? 'raw' : 'gzip'}): ${kB(total)} / budget ${kB(budget)} — ${status}` +
-      (matches.length
-        ? ` (${matches.length} file${matches.length === 1 ? '' : 's'})`
-        : ''),
+      (detail || inlineDetail ? ` (${detail}${inlineDetail})` : ''),
   );
 }
 

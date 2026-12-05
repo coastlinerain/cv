@@ -110,17 +110,15 @@ const {
       win.style.transform = `translate(${tx}px, ${ty}px)`;
     });
 
-    const end = (event: PointerEvent) => {
+    const end = () => {
       if (!dragging) return;
       dragging = false;
       delete win.dataset.dragging;
-      if (bar.hasPointerCapture(event.pointerId)) {
-        bar.releasePointerCapture(event.pointerId);
-      }
     };
 
     bar.addEventListener('pointerup', end);
     bar.addEventListener('pointercancel', end);
+    bar.addEventListener('lostpointercapture', end);
     bar.addEventListener('dblclick', reset);
     addEventListener('resize', reset);
   }
