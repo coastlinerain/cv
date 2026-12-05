@@ -274,6 +274,29 @@ test('about icon navigates and marks itself current', async ({ page }) => {
   );
 });
 
+test('now replaces contact in the rail and marks itself current', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const rail = page.getByTestId('icon-rail');
+  await expect(rail.getByRole('link')).toHaveCount(6);
+  await expect(rail.locator('a[href^="mailto:"]')).toHaveCount(0);
+  await rail.getByRole('link', { name: 'Now' }).click();
+  await expect(page).toHaveURL('/now');
+  await expect(rail.getByRole('link', { name: 'Now' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+});
+
+test('contact stays reachable from about', async ({ page }) => {
+  await page.goto('/about');
+  await expect(page.getByRole('link', { name: 'Email' })).toHaveAttribute(
+    'href',
+    /^mailto:/,
+  );
+});
+
 for (const width of [320, 360]) {
   test(`mobile rail shows six icons in a 3x2 grid at ${width}px`, async ({
     page,

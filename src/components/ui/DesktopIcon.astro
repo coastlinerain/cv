@@ -1,5 +1,6 @@
 ---
-type Variant = 'resume' | 'about' | 'projects' | 'tty' | 'contact' | 'trash';
+type Variant =
+  'resume' | 'about' | 'projects' | 'tty' | 'contact' | 'now' | 'trash';
 
 interface Props {
   variant: Variant;
@@ -186,6 +187,32 @@ const { variant, label, href, current = false } = Astro.props;
     border-bottom: 2px solid var(--ink);
     background: var(--amber);
     transform: rotate(45deg);
+  }
+
+  /* Now — square clock face: amber tick at twelve, ink hands to the centre. */
+  .desktop-icon--now .desktop-icon__glyph {
+    background: var(--paper);
+  }
+
+  .desktop-icon--now .desktop-icon__glyph::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 16px;
+    width: 4px;
+    height: 4px;
+    background: var(--amber);
+  }
+
+  .desktop-icon--now .desktop-icon__glyph::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
   }
 
   /* Trash — bin with an amber lid. */

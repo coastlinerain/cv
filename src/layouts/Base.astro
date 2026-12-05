@@ -27,7 +27,9 @@ const current =
           ? 'trash'
           : path.startsWith('/tty')
             ? 'tty'
-            : undefined;
+            : path.startsWith('/now')
+              ? 'now'
+              : undefined;
 
 const site = Astro.site;
 const canonicalURL = site ? new URL(Astro.url.pathname, site) : undefined;

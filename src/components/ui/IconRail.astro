@@ -1,19 +1,18 @@
 ---
 import DesktopIcon from './DesktopIcon.astro';
-import { SITE_OWNER } from '../../lib/site';
 
 interface Props {
-  current?: 'resume' | 'projects' | 'tty' | 'about' | 'trash';
+  current?: 'resume' | 'projects' | 'tty' | 'about' | 'now' | 'trash';
 }
 
 const { current } = Astro.props;
 
 const icons = [
-  { variant: 'resume', label: 'Résumé', href: '/', key: 'resume' },
   { variant: 'about', label: 'About', href: '/about', key: 'about' },
+  { variant: 'resume', label: 'Résumé', href: '/', key: 'resume' },
   { variant: 'projects', label: 'Projects', href: '/projects', key: 'projects' },
   { variant: 'tty', label: 'tty', href: '/tty', key: 'tty' },
-  { variant: 'contact', label: 'Contact', href: `mailto:${SITE_OWNER.email}` },
+  { variant: 'now', label: 'Now', href: '/now', key: 'now' },
   { variant: 'trash', label: 'Trash', href: '/trash', key: 'trash' },
 ] as const;
 ---
