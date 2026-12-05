@@ -110,6 +110,7 @@ Every design spec must include:
 | Contact            | Menu-bar `mailto:` link (no form)                      | Spec        |
 | Now page           | `/now` snapshot; Now replaces Contact in the rail      | Spec        |
 | Window drag        | Titlebar drag, desktop only, resets on navigation      | Spec        |
+| Package manager    | Bun 1.4.4, `bun.lock` committed, npm lock removed      | `netlify.toml` |
 | Images             | Astro Assets + Sharp                                   | Spec        |
 | SEO                | Minimal (title, desc, OG, sitemap)                     | Spec        |
 | Analytics          | Plausible/Umami self-hosted                            | Spec        |
@@ -254,9 +255,9 @@ src/
 
 ### Netlify Configuration
 
-- **Build command:** `npm run build`
+- **Build command:** `bun install --frozen-lockfile && bun run build && bun run sizecheck`
 - **Publish directory:** `dist`
-- **Node version:** 20 (`.nvmrc` + `netlify.toml`)
+- **Runtime:** Bun 1.4.4 (`BUN_VERSION` in `netlify.toml`, `packageManager` in `package.json`); Node 20.19 for build tooling (`.nvmrc`)
 - **Forms:** Enabled via `netlify` attribute on `<form>`
 - **Headers:** Security headers in `netlify.toml`
 - **Redirects:** SPA fallback not needed (static)
@@ -300,7 +301,7 @@ src/
 ### README.md
 
 - Project overview
-- Quick start (`npm install && npm run dev`)
+- Quick start (`bun install && bun run dev`)
 - Deploy instructions
 - Custom domain setup
 - Adding projects (content guide)
@@ -318,7 +319,7 @@ src/
 1. **Read this AGENTS.md** — understand conventions
 2. **Read latest spec** in `docs/specs/` — understand current design
 3. **Check for plan** in `docs/plans/` — understand implementation order
-4. **Verify environment** — `node -v`, `npm -v`, `astro --version`
+4. **Verify environment** — `bun -v`, `astro --version`
 
 ### Before Writing Code
 
@@ -328,8 +329,8 @@ src/
 
 ### Before Claiming Complete
 
-- Run `npm run build` — no errors
-- Run `npm run preview` — manual smoke test
+- Run `bun run build` — no errors
+- Run `bun run preview` — manual smoke test
 - Verify against task acceptance criteria
 - Check perf budget (if applicable)
 

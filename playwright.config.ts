@@ -12,7 +12,7 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'npm run preview',
+    command: 'bun run preview',
     url: 'http://localhost:4321',
     reuseExistingServer: !process.env.CI,
   },

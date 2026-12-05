@@ -3,6 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.4.4",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -11,7 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "sizecheck": "node scripts/sizecheck.mjs",
+    "sizecheck": "bun scripts/sizecheck.mjs",
     "format": "prettier --write ."
   },
   "dependencies": {

@@ -1,9 +1,10 @@
 # netlify.toml
 [build]
-  command = "npm run build && npm run sizecheck"
+  command = "bun install --frozen-lockfile && bun run build && bun run sizecheck"
   publish = "dist"
 
 [build.environment]
+  BUN_VERSION = "1.4.4"
   NODE_VERSION = "20.19"
 
 [functions]
