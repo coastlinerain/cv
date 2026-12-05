@@ -121,7 +121,7 @@ test('skip link moves focus into the content', async ({ page }) => {
 
 test('optional résumé fields render no empty elements', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.entry')).toHaveCount(3);
+  await expect(page.locator('.entry')).toHaveCount(4);
   expect(
     await page
       .locator(
@@ -149,7 +149,7 @@ test('projects render as a disk grid with commas, not dots', async ({
 }) => {
   await page.goto('/projects');
   const grid = page.getByTestId('disk-grid');
-  await expect(grid.getByRole('article')).toHaveCount(3);
+  await expect(grid.getByRole('article')).toHaveCount(5);
   for (const card of await grid.getByRole('article').all()) {
     await expect(card.locator('a')).toHaveCount(1);
     await expect(

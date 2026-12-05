@@ -44,16 +44,42 @@ export const RESUME_SECTIONS: ResumeSection[] = [
     heading: 'Experience',
     entries: [
       {
-        title: 'Senior Frontend Engineer',
-        subtitle: 'Northwind Systems',
-        period: '2021 — present',
+        title: 'Junior Fullstack Dev',
+        subtitle: 'Phonos',
+        period: '2023-2023',
         description:
-          'Led the design-system rebuild for a 40-engineer product org. Replaced three UI libraries with one, and cut the shipped JavaScript by a third.',
+          `I spent a month working with this speech therapist and developed an application 
+          to help children with speech and reading comprehension. The application 
+          involved reading or writing sentences that appeared on the screen for a 
+          set amount of time, with customizable difficulty levels and various categories—ranging 
+          from individual words and phrases to full texts.
+          Unfortunately, I cannot showcase it, as it is closed-source software.`,
       },
       {
-        title: 'Frontend Engineer',
-        subtitle: 'Fieldnote Labs',
-        period: '2017 — 2021',
+        title: 'Junior Fullstack Dev',
+        subtitle: 'Opscura',
+        period: '2025-2025',
+        description: `
+          Junior fullstack developer on a product that segments and encrypts operational 
+          technology (OT) networks and ships a network manager. 
+          I redesigned the dashboard of the web application, refactored parts of 
+          the codebase and added endpoints to the API. It was my first 
+          close look at systems and networking;
+          I have run my home network on a NAS ever since.       
+        `
+      },
+      {
+        title: 'Junior Fullstack Dev',
+        subtitle: 'CEIT',
+        period: '2026-2026',
+        description: `
+          Junior fullstack developer on a product that segments and encrypts operational 
+          technology (OT) networks and ships a network manager. 
+          I redesigned the dashboard of the web application, refactored parts of 
+          the codebase and added endpoints to the API. It was my first 
+          close look at systems and networking;
+          I have run my home network on a NAS ever since.       
+        `
       },
     ],
   },
@@ -63,7 +89,7 @@ export const RESUME_SECTIONS: ResumeSection[] = [
       {
         title: 'BSc Computer Science',
         subtitle: 'University of Lisbon',
-        period: '2011 — 2015',
+        period: '2011-2015',
         description:
           'Thesis on ordered dithering for low-bit-depth displays.',
       },
@@ -73,10 +99,12 @@ export const RESUME_SECTIONS: ResumeSection[] = [
 
 /** Grouped skills shown after education. Plain lists, never chips. */
 export const RESUME_SKILLS: SkillGroup[] = [
-  { label: 'Languages', items: ['TypeScript', 'Go', 'Rust', 'SQL'] },
-  { label: 'Frontend', items: ['React', 'Astro', 'CSS', 'WebGL'] },
+  { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Java', 'C++', 'Python', 'Rust', 'SQL', 'MQL(MongoDB)'] },
+  { label: 'Frontend', items: ['React', 'Astro', 'Angular', 'WebGL'] },
+  { label: 'Backend', items: ['Spring Boot', 'Flask', 'Express.js'] },
+
   {
     label: 'Infrastructure',
-    items: ['Node', 'Postgres', 'Docker', 'Netlify'],
+    items: ['Bun', 'Node', 'Postgres', 'MariaDB', 'Docker or Podman', 'Netlify', 'RabbitMQ'],
   },
 ];
