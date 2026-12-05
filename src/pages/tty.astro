@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Window from '../components/ui/Window.astro';
+import TerminalCLI from '../components/islands/TerminalCLI';
+
+const projects = (await getCollection('projects')).map((entry) => entry.data);
+---
+
+<Base
+  title="Terminal"
+  description="An interactive terminal easter egg. Type `help` to list commands."
+>
+  <Window title="Terminal" statusLeft="tty">
+    <h1 class="sr-only">Shell</h1>
+    <p class="m-0 mb-3 font-mono text-[13px] text-ink-muted">
+      <span class="text-ink" aria-hidden="true">~$</span> hello there! i've made this shell for my fellow 
+      enjoyers. have fun! — type <span class="text-ink">help</span> to explore.
+    </p>
+    <TerminalCLI client:visible projects={projects} />
+  </Window>
+</Base>

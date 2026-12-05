@@ -1,0 +1,81 @@
+---
+import DesktopIcon from './DesktopIcon.astro';
+
+interface Props {
+  current?: 'resume' | 'projects' | 'tty' | 'about' | 'now' | 'trash';
+}
+
+const { current } = Astro.props;
+
+const icons = [
+  { variant: 'about', label: 'About', href: '/about', key: 'about' },
+  { variant: 'resume', label: 'Résumé', href: '/', key: 'resume' },
+  { variant: 'projects', label: 'Projects', href: '/projects', key: 'projects' },
+  { variant: 'now', label: 'Now', href: '/now', key: 'now' },
+  { variant: 'tty', label: 'tty', href: '/tty', key: 'tty' },
+  { variant: 'trash', label: 'Trash', href: '/trash', key: 'trash' },
+] as const;
+---
+
+<nav aria-label="Desktop" data-testid="icon-rail" class="icon-rail">
+  <ul>
+    {
+      icons.map((icon) => (
+        <li>
+          <DesktopIcon
+            variant={icon.variant}
+            label={icon.label}
+            href={icon.href}
+            current={'key' in icon && current === icon.key}
+          />
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .icon-rail {
+    position: sticky;
+    top: 32px;
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    min-width: 0;
+    padding: 24px 12px;
+  }
+
+  .icon-rail ul {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 899px) {
+    .icon-rail {
+      position: static;
+      padding: 16px 12px 8px;
+    }
+
+    .icon-rail ul {
+      flex-direction: row;
+      gap: 8px;
+      min-width: 0;
+      overflow-x: auto;
+    }
+  }
+
+  /* Six icons need two rows on a phone; a scrolling strip would hide labels. */
+  @media (max-width: 640px) {
+    .icon-rail ul {
+      display: grid;
+      grid-template-columns: repeat(3, 56px);
+      justify-content: center;
+      gap: 12px 8px;
+      overflow-x: visible;
+    }
+  }
+</style>

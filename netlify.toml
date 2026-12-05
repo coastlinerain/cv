@@ -1,0 +1,35 @@
+# netlify.toml
+[build]
+  command = "bun install --frozen-lockfile && bun run build && bun run sizecheck"
+  publish = "dist"
+
+[build.environment]
+  BUN_VERSION = "1.4.4"
+  NODE_VERSION = "20.19"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[redirects]]
+  from = "/secret"
+  to = "/secret/"
+  status = 200
+
+[[redirects]]
+  from = "/Sup3r_s3Cr3T_p4G3"
+  to = "/Sup3r_s3Cr3T_p4G3/"
+  status = 200

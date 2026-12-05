@@ -1,0 +1,120 @@
+---
+import ProjectThumb from './ProjectThumb.astro';
+import type { ProjectCard } from '@/lib/projects';
+
+interface Props {
+  cards: ProjectCard[];
+}
+
+const { cards } = Astro.props;
+---
+
+<div data-testid="disk-grid" class="disk-grid">
+  {
+    cards.map((card) => (
+      <article class="disk">
+        <a
+          class="disk__link"
+          href={`/projects/${card.slug}`}
+          aria-label={card.title}
+        >
+          <ProjectThumb
+            thumb={card.thumb}
+            alt={`${card.title} preview`}
+            initial={card.title.charAt(0)}
+          />
+
+          <h2 class="disk__title">{card.title}</h2>
+          <p class="disk__copy">{card.description}</p>
+
+          <ul class="disk__stack" aria-label="Technology stack">
+            {card.stack.map((tech) => (
+              <li>{tech}</li>
+            ))}
+          </ul>
+        </a>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .disk-grid {
+    display: grid;
+    gap: 24px;
+  }
+
+  @media (min-width: 600px) {
+    .disk-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .disk-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .disk {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+  }
+
+  .disk__link {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    padding: 12px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .disk__title {
+    margin: 0 -4px;
+    padding: 1px 4px;
+    font-family: var(--font-sans);
+    font-size: 16.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .disk__link:hover .disk__title,
+  .disk__link:focus-visible .disk__title {
+    background: var(--selection);
+    color: var(--selection-fg);
+  }
+
+  .disk__copy {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .disk__stack {
+    display: flex;
+    flex-wrap: wrap;
+    margin: auto 0 0;
+    padding: 0;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .disk__stack li {
+    min-width: 0;
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+
+  /* Commas, not middle dots: the stack reads as prose. */
+  .disk__stack li:not(:last-child)::after {
+    content: ',';
+    margin-right: 0.4em;
+  }
+</style>

@@ -1,0 +1,239 @@
+---
+import {
+  RESUME_SECTIONS,
+  RESUME_SKILLS,
+  RESUME_SUMMARY,
+} from '../../lib/resume';
+
+/**
+ * Convert a heading like "Work Experience" into a URL-safe fragment id:
+ * lowercase, spaces collapsed to hyphens, non-alphanumerics dropped.
+ */
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+---
+
+<section id="resume" aria-label="Résumé">
+  <div data-testid="content-column" class="resume">
+    <p class="resume__summary">{RESUME_SUMMARY}</p>
+
+    <div class="resume__sections">
+      {
+        RESUME_SECTIONS.map((section) => (
+          <section
+            class="resume__section"
+            aria-labelledby={`resume-${slugify(section.heading)}`}
+          >
+            <h2 id={`resume-${slugify(section.heading)}`}>
+              {section.heading}
+            </h2>
+
+            <ol class="entries">
+              {section.entries.map((entry) => (
+                <li class:list={['entry', !entry.period && 'entry--no-date']}>
+                  {entry.period && <p class="entry-date">{entry.period}</p>}
+                  <div class="entry__body">
+                    <h3 class="entry-title">{entry.title}</h3>
+                    {entry.subtitle && (
+                      <p class="entry-subtitle">{entry.subtitle}</p>
+                    )}
+                    {entry.description && (
+                      <p class="entry-description">{entry.description}</p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))
+      }
+
+      <section class="resume__section" aria-labelledby="resume-skills">
+        <h2 id="resume-skills">Tools and Frameworks I have worked with</h2>
+
+        <dl class="skills">
+          {
+            RESUME_SKILLS.map((group) => (
+              <div class="skill">
+                <dt>{group.label}</dt>
+                <dd>{group.items.join(', ')}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+    </div>
+  </div>
+</section>
+
+<style>
+  .resume {
+    max-width: 64ch;
+  }
+
+  .resume__summary {
+    max-width: 64ch;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .resume__sections {
+    margin-top: 56px;
+  }
+
+  .resume__section + .resume__section {
+    margin-top: 56px;
+  }
+
+  h2 {
+    margin: 0 0 20px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--amber);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .entries {
+    display: grid;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .entry-date {
+    margin: 0;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+
+  .entry-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .entry-subtitle {
+    margin: 2px 0 0;
+    color: var(--ink-muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .entry-description {
+    margin: 6px 0 0;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .entry--no-date .entry__body {
+    grid-column: 1 / -1;
+  }
+
+  .skills {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .skill {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  dt {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 640px) {
+    .entry,
+    .skill {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+  }
+
+  @media print {
+    :global(body.shell) {
+      display: block;
+      background: #fff;
+    }
+
+    :global(.screen-bar),
+    :global(.icon-rail) {
+      display: none !important;
+    }
+
+    :global(.titlebar),
+    :global(.status-line),
+    :global(.skip-link) {
+      display: none;
+    }
+
+    :global(.screen) {
+      max-width: none;
+      padding: 0;
+    }
+
+    :global(.window) {
+      max-width: none;
+      border: 0;
+      box-shadow: none;
+    }
+
+    :global(.window-body) {
+      padding: 0;
+    }
+
+    .resume {
+      max-width: none;
+    }
+
+    .resume__summary,
+    .entry-description,
+    dd {
+      font-size: 11pt;
+      line-height: 1.4;
+    }
+
+    h2 {
+      border-color: #000;
+      font-size: 13pt;
+      break-after: avoid;
+    }
+
+    .entry {
+      break-inside: avoid;
+    }
+
+    @page {
+      margin: 18mm;
+    }
+  }
+</style>

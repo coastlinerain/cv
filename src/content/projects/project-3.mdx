@@ -1,0 +1,19 @@
+---
+title: 'Rust WASM Game Engine'
+description: 'Minimal 2D game runtime compiled to WebAssembly, with ECS architecture and hot-reload dev loop.'
+stack:
+  - 'Rust'
+  - 'WASM'
+  - 'WebGPU'
+  - 'ECS'
+link: 'https://github.com/example/rust-wasm-engine'
+image: 'project-3.png'
+featured: true
+---
+
+A small 2D runtime that compiles to WebAssembly and runs entirely in the
+browser. Systems are scheduled over an entity-component store, and the whole
+thing hot-reloads in development without a page refresh.
+
+The engine ships as a single `.wasm` module with a thin TypeScript host, so a
+game is a folder of components and scripts rather than a framework.

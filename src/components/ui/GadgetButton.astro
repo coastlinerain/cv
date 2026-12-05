@@ -1,0 +1,74 @@
+---
+interface Props {
+  href: string;
+  variant?: 'default' | 'primary' | 'plain';
+}
+
+const { href, variant = 'default' } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'btn',
+    variant === 'primary' && 'primary',
+    variant === 'plain' && 'plain',
+  ]}
+>
+  <slot />
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background: var(--chrome);
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--desktop-deep);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .btn:hover,
+  .btn:focus-visible {
+    background: var(--chrome-deep);
+  }
+
+  .btn:active {
+    background: var(--ink);
+    box-shadow: none;
+    color: var(--selection-fg);
+    transform: translate(2px, 2px);
+  }
+
+  .btn.primary {
+    background: var(--selection);
+    color: var(--selection-fg);
+  }
+
+  .btn.primary:hover,
+  .btn.primary:focus-visible {
+    background: var(--desktop-deep);
+  }
+
+  .btn.plain {
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    color: var(--link);
+    text-decoration: underline;
+  }
+
+  .btn.plain:hover,
+  .btn.plain:focus-visible {
+    background: none;
+    color: var(--desktop-deep);
+  }
+</style>

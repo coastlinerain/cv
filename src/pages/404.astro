@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="404 — Guru Meditation"
+  description="Software failure. The requested page is not on this machine."
+  bare
+>
+  <div class="guru">
+    <a class="guru__screen" href="/" aria-label="Restart">
+      <p class="guru__failure">
+        Software Failure. Press left mouse button to continue.
+      </p>
+      <p class="guru__code">Guru Meditation #00000004.48454C50</p>
+      <p class="guru__restart">Restart</p>
+    </a>
+  </div>
+</Base>
+
+<style>
+  .guru {
+    display: grid;
+    min-height: 100dvh;
+    padding: 16px;
+    background: var(--crt-bg);
+    place-items: center;
+  }
+
+  .guru__screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    min-height: calc(100dvh - 32px);
+    padding: 32px;
+    border: 1px solid var(--selection-fg);
+    color: var(--selection-fg);
+    font-family: var(--font-mono);
+    font-size: 20px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .guru__failure,
+  .guru__code,
+  .guru__restart {
+    margin: 0;
+  }
+
+  .guru__restart {
+    margin-top: 12px;
+    text-decoration: underline;
+  }
+
+  .guru__screen:focus-visible {
+    outline: 2px solid var(--selection-fg);
+    outline-offset: 4px;
+  }
+</style>

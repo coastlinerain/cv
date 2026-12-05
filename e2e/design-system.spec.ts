@@ -1,0 +1,241 @@
+import { expect, test } from '@playwright/test';
+
+// Design-system invariants asserted over the built site. These are the only
+// tests that can see computed styles, so every visual guarantee in the
+// Platinum spec lives here.
+
+test('html paints the Workbench desktop', async ({ page }) => {
+  await page.goto('/');
+  const bg = await page.evaluate(
+    () => getComputedStyle(document.documentElement).backgroundColor,
+  );
+  expect(bg).toBe('rgb(11, 79, 168)');
+});
+
+test('no interactive chrome has a rounded corner', async ({ page }) => {
+  await page.goto('/');
+  const radii = await page.evaluate(() =>
+    [
+      ...document.querySelectorAll(
+        'a, button, article, section, header, footer',
+      ),
+    ]
+      .map((el) => getComputedStyle(el).borderTopLeftRadius)
+      .filter((r) => r !== '0px'),
+  );
+  expect(radii).toEqual([]);
+});
+
+test('screen bar is present on every shell route', async ({ page }) => {
+  for (const path of ['/', '/projects', '/tty', '/about', '/now', '/trash']) {
+    await page.goto(path);
+    await expect(page.getByTestId('screen-bar')).toBeVisible();
+    await expect(
+      page.getByTestId('screen-bar').getByRole('link', {
+        name: 'CoastlineRain',
+      }),
+    ).toBeVisible();
+  }
+});
+
+test('landing has exactly one h1 with the owner name', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'CoastlineRain',
+  );
+});
+
+test('status bar shows context and the Workbench version', async ({ page }) => {
+  await page.goto('/projects');
+  const bar = page.getByTestId('status-bar');
+  await expect(bar).toContainText('objects');
+  await expect(bar).toContainText('Workbench 39.106');
+});
+
+test('prose is capped at 64 characters', async ({ page }) => {
+  for (const path of ['/', '/about', '/now']) {
+    await page.goto(path);
+    const { max, threshold } = await page
+      .getByTestId('content-column')
+      .evaluate((el) => {
+        // `ch` resolves to px at computed-value time, so measure one `ch` in the
+        // element's own font and compare the cap against it.
+        const probe = document.createElement('span');
+        probe.style.width = '1ch';
+        probe.style.position = 'absolute';
+        probe.style.visibility = 'hidden';
+        probe.style.font = getComputedStyle(el).font;
+        el.appendChild(probe);
+        const ch = probe.getBoundingClientRect().width;
+        probe.remove();
+        return {
+          max: Number.parseFloat(getComputedStyle(el).maxWidth),
+          threshold: ch * 64,
+        };
+      });
+    expect(max, path).toBeLessThanOrEqual(threshold + 1);
+  }
+});
+
+test('project grid renders one thumbnail and one link per card', async ({
+  page,
+}) => {
+  await page.goto('/projects');
+  const cards = page.getByTestId('disk-grid').getByRole('article');
+  await expect(cards).not.toHaveCount(0);
+  for (const card of await cards.all()) {
+    await expect(card.locator('a')).toHaveCount(1);
+    await expect(
+      card.locator('img, [data-testid="project-thumb-fallback"]'),
+    ).toHaveCount(1);
+  }
+});
+
+test('a missing image never renders as a broken img', async ({ page }) => {
+  await page.goto('/projects');
+  const media = page
+    .getByTestId('disk-grid')
+    .locator('img, [data-testid="project-thumb-fallback"]');
+  expect(await media.count()).toBeGreaterThan(0);
+  for (let i = 0; i < (await media.count()); i += 1) {
+    const el = media.nth(i);
+    const box = await el.boundingBox();
+    expect(box?.width ?? 0).toBeGreaterThan(0);
+    if ((await el.evaluate((n) => n.tagName)) === 'IMG') {
+      expect(
+        await el.evaluate((n: HTMLImageElement) => n.naturalWidth),
+      ).toBeGreaterThan(0);
+    }
+  }
+});
+
+test('terminal view is a CRT panel inside a Workbench window', async ({
+  page,
+}) => {
+  await page.goto('/tty');
+  const panel = page.getByTestId('crt-panel');
+  await expect(panel).toBeVisible();
+  const bg = await panel.evaluate(
+    (el) => getComputedStyle(el).backgroundColor,
+  );
+  expect(bg).toBe('rgb(0, 0, 0)');
+  await expect(page.getByLabel('Terminal input')).toBeVisible();
+});
+
+test('/projects is not a dead end', async ({ page }) => {
+  await page.goto('/projects');
+  await expect(
+    page.getByTestId('screen-bar').getByRole('link', { name: 'CoastlineRain' }),
+  ).toBeVisible();
+});
+
+test('secret pages keep the screen bar', async ({ page }) => {
+  for (const path of ['/secret', '/Sup3r_s3Cr3T_p4G3']) {
+    await page.goto(path);
+    await expect(page.getByTestId('screen-bar')).toBeVisible();
+  }
+});
+
+test('all pages share one content width', async ({ page }) => {
+  const width = async (path: string) => {
+    await page.goto(path);
+    return page
+      .getByTestId('window')
+      .evaluate((el) => el.getBoundingClientRect().width);
+  };
+  const home = await width('/');
+  const projects = await width('/projects');
+  const tty = await width('/tty');
+  expect(Math.abs(home - tty)).toBeLessThanOrEqual(1);
+  expect(projects).toBeGreaterThanOrEqual(home);
+});
+
+test('no element uses backdrop blur', async ({ page }) => {
+  await page.goto('/');
+  const blurred = await page.evaluate(() =>
+    [...document.querySelectorAll('*')]
+      .map((el) => getComputedStyle(el).backdropFilter)
+      .filter((v) => v && v !== 'none'),
+  );
+  expect(blurred).toEqual([]);
+});
+
+test('320px has no horizontal overflow and keeps a window margin', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+  const margin = await page
+    .getByTestId('window')
+    .evaluate((el) => el.getBoundingClientRect().left);
+  expect(margin).toBeGreaterThanOrEqual(8);
+  await expect(page.getByTestId('screen-bar')).toBeVisible();
+  await expect(
+    page.getByTestId('icon-rail').getByRole('link', { name: 'Projects' }),
+  ).toBeVisible();
+});
+
+test('forced colors keeps the shell legible', async ({ browser }) => {
+  const context = await browser.newContext({ forcedColors: 'active' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.getByTestId('screen-bar')).toBeVisible();
+  await expect(
+    page.getByTestId('icon-rail').getByText('Résumé'),
+  ).toBeVisible();
+  await context.close();
+});
+
+test('reduced motion renders the page without the window entrance', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const animation = await page
+    .getByTestId('window')
+    .evaluate((el) => getComputedStyle(el).animationName);
+  expect(animation).toBe('none');
+  await context.close();
+});
+
+test('project card body copy meets the 15px floor', async ({ page }) => {
+  await page.goto('/projects');
+  const size = await page
+    .getByTestId('disk-grid')
+    .locator('article p')
+    .first()
+    .evaluate((el) => getComputedStyle(el).fontSize);
+  expect(Number.parseFloat(size)).toBeGreaterThanOrEqual(15);
+});
+
+test('home has a heading outline with no skipped levels', async ({ page }) => {
+  await page.goto('/');
+  const levels = await page
+    .locator('h1,h2,h3,h4,h5,h6')
+    .evaluateAll((els) =>
+      els
+        .filter((el) => !el.closest('[hidden]'))
+        .map((el) => Number(el.tagName.slice(1))),
+    );
+  expect(levels[0]).toBe(1);
+  for (let i = 1; i < levels.length; i += 1) {
+    expect(levels[i] - levels[i - 1], `at ${i}`).toBeLessThanOrEqual(1);
+  }
+});
+
+
+test('the window widens with the screen but caps at 1120', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const box = (await page.getByTestId('window').boundingBox())!;
+  expect(box.width).toBeGreaterThan(960);
+  expect(box.width).toBeLessThanOrEqual(1120);
+});

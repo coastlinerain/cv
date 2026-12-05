@@ -1,0 +1,13 @@
+---
+interface Props {
+  left: string;
+  right: string;
+}
+
+const { left, right } = Astro.props;
+---
+
+<div data-testid="status-bar" class="status-line">
+  <span>{left}</span>
+  <span>{right}</span>
+</div>

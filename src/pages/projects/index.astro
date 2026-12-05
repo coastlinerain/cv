@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Window from '../../components/ui/Window.astro';
+import DiskGrid from '../../components/ui/DiskGrid.astro';
+import { SITE_OWNER } from '../../lib/site';
+import { buildCards } from '../../lib/projects';
+
+const entries = await getCollection('projects');
+const cards = await buildCards(entries);
+---
+
+<Base
+  title={`Projects — ${SITE_OWNER.name}`}
+  description="A curated selection of projects and experiments, with the stack behind each one."
+>
+  <Window
+    title="Projects"
+    statusLeft={`${entries.length} objects`}
+    width="wide"
+  >
+    <h1 class="sr-only">Projects</h1>
+    <p class="m-0 mb-6 max-w-[64ch] text-[17px] leading-relaxed text-ink-muted">
+      A selection of things I made that are available and open source.
+    </p>
+    <DiskGrid cards={cards} />
+  </Window>
+</Base>
