@@ -236,6 +236,13 @@ body {
   color: var(--ink-muted);
 }
 
+/* At phone width the version string would push the date onto a second line. */
+@media (max-width: 359px) {
+  .status-line span:last-child {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .window {
     animation: window-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;

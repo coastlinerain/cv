@@ -367,7 +367,7 @@ test('now page shows the snapshot and its date', async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByTestId('window')).toContainText('coastlinerain.now');
   await expect(page.getByTestId('status-bar')).toContainText(
-    'updated 2026-12-05',
+    'last updated 2026-12-05',
   );
   await expect(
     page.getByRole('heading', { level: 2, name: 'The method' }),
@@ -397,6 +397,7 @@ test('now page fits at 320px', async ({ page }) => {
     scrollHeight: el.scrollHeight,
   }));
   expect(scrollHeight).toBeLessThanOrEqual(clientHeight);
+  await expect(bar.getByText('Workbench 39.106')).toBeHidden();
 });
 
 test('resume no longer carries the live snapshot', async ({ page }) => {
