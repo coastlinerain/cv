@@ -367,7 +367,7 @@ test('now page shows the snapshot and its date', async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByTestId('window')).toContainText('coastlinerain.now');
   await expect(page.getByTestId('status-bar')).toContainText(
-    'last updated 2026-12-05',
+    'updated 2026-12-05',
   );
   await expect(
     page.getByRole('heading', { level: 2, name: 'The method' }),
@@ -385,11 +385,18 @@ test('now copy keeps the house voice', async ({ page }) => {
 test('now page fits at 320px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/now');
+  await expect(page.getByTestId('content-column')).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     ),
   ).toBeLessThanOrEqual(1);
+  const bar = page.getByTestId('status-bar');
+  const { clientHeight, scrollHeight } = await bar.evaluate((el) => ({
+    clientHeight: el.clientHeight,
+    scrollHeight: el.scrollHeight,
+  }));
+  expect(scrollHeight).toBeLessThanOrEqual(clientHeight);
 });
 
 test('resume no longer carries the live snapshot', async ({ page }) => {
