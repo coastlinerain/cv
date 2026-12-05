@@ -391,3 +391,11 @@ test('now page fits at 320px', async ({ page }) => {
     ),
   ).toBeLessThanOrEqual(1);
 });
+
+test('resume no longer carries the live snapshot', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#resume-currently')).toHaveCount(0);
+  await expect(
+    page.getByRole('heading', { level: 2, name: /up to lately/i }),
+  ).toHaveCount(0);
+});

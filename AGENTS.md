@@ -108,6 +108,7 @@ Every design spec must include:
 | Secret Page        | Konami code → `/secret` route                          | Spec        |
 | Console Easter Egg | ASCII art + redirect (user-authored)                   | Spec        |
 | Contact            | Menu-bar `mailto:` link (no form)                      | Spec        |
+| Now page           | `/now` snapshot; Now replaces Contact in the rail      | Spec        |
 | Images             | Astro Assets + Sharp                                   | Spec        |
 | SEO                | Minimal (title, desc, OG, sitemap)                     | Spec        |
 | Analytics          | Plausible/Umami self-hosted                            | Spec        |
@@ -353,8 +354,9 @@ src/
 | `docs/specs/2026-12-04-workbench-reskin-design.md` | Current design spec      |
 | `docs/plans/2026-12-04-workbench-reskin-plan.md`  | Current implementation   |
 | `src/content.config.ts`                           | Project Zod schema       |
+| `docs/specs/2026-12-05-now-page-design.md`        | Now page design          |
 
 ---
 
-**Last Updated:** 2026-12-04
+**Last Updated:** 2026-12-05
 **Next Review:** After the Workbench reskin is deployed

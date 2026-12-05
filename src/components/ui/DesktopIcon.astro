@@ -1,6 +1,5 @@
 ---
-type Variant =
-  'resume' | 'about' | 'projects' | 'tty' | 'contact' | 'now' | 'trash';
+type Variant = 'resume' | 'about' | 'projects' | 'tty' | 'now' | 'trash';
 
 interface Props {
   variant: Variant;
@@ -162,31 +161,6 @@ const { variant, label, href, current = false } = Astro.props;
     font-family: var(--font-mono);
     font-size: 12px;
     line-height: 1;
-  }
-
-  /* Contact — envelope with an amber flap. */
-  .desktop-icon--contact .desktop-icon__glyph::before {
-    content: '';
-    position: absolute;
-    top: 9px;
-    right: 4px;
-    bottom: 9px;
-    left: 4px;
-    background: var(--paper);
-    border: 2px solid var(--ink);
-  }
-
-  .desktop-icon--contact .desktop-icon__glyph::after {
-    content: '';
-    position: absolute;
-    top: 13px;
-    left: 10px;
-    width: 16px;
-    height: 16px;
-    border-right: 2px solid var(--ink);
-    border-bottom: 2px solid var(--ink);
-    background: var(--amber);
-    transform: rotate(45deg);
   }
 
   /* Now — square clock face: amber tick at twelve, ink hands to the centre. */
